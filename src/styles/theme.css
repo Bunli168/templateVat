@@ -1,0 +1,352 @@
+:root {
+  /* Monk's Robe Burnt Crimson-Saffron Palette (ពណ៌ក្រហមឌិត-ទឹកក្រូចចីវរលោក) */
+  --robe-950: #170602;
+  --robe-900: #2b0c04;
+  --robe-800: #571605;
+  --robe-700: #9b2b07;
+  --robe-600: #c73e08;
+  --robe-500: #e8630a;
+  --robe-400: #f78a1e;
+  --robe-100: rgba(232, 99, 10, 0.18);
+  --robe-50: rgba(255, 196, 117, 0.1);
+
+  /* Warm Amber / Saffron Glow Accents */
+  --gold-600: #d96412;
+  --gold-500: #f0821f;
+  --gold-400: #f7a23b;
+  --gold-300: #ffd08a;
+  --gold-100: rgba(255, 208, 138, 0.14);
+
+  /* Unified Beloved Warm Mahogany-Saffron Palette (#521404 -> #3D0F03) */
+  --bg-parchment: #471104;
+  --bg-soft: #421003;
+  --surface: rgba(255, 245, 235, 0.055);
+  --border-warm: rgba(255, 214, 153, 0.2);
+  --border-subtle: rgba(255, 214, 153, 0.14);
+
+  /* Typography Colors — Crisp Warm Ivory on Rich Robe Crimson */
+  --text-primary: #fff8f0;
+  --text-secondary: #f5dfd0;
+  --text-muted: #e3bfb0;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: rgba(255, 244, 235, 0.9);
+
+  /* Font Families — Self-hosted Kantumruy Pro */
+  --font-body: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 4px 16px rgba(10, 2, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(10, 2, 0, 0.4);
+  --shadow-lg: 0 24px 56px rgba(10, 2, 0, 0.56);
+
+  --container-max: 1340px;
+  --nav-height: 76px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-parchment);
+  color: var(--text-primary);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Container & Layout */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.section {
+  padding-block: 104px;
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(247, 138, 30, 0.24) 0%, transparent 46%),
+    linear-gradient(165deg, #521404 0%, #3d0f03 100%);
+}
+
+/* Crisp Luminous Golden Hairline + Centered Diamond Ornament Separating Every Section */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 214, 153, 0.22) 18%,
+    rgba(247, 146, 38, 0.72) 50%,
+    rgba(255, 214, 153, 0.22) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.section::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #f79226;
+  border: 2px solid #4b1204;
+  box-shadow: 0 0 14px rgba(247, 146, 38, 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.section--alt {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(247, 138, 30, 0.24) 0%, transparent 46%),
+    linear-gradient(165deg, #4b1204 0%, #380d03 100%);
+}
+
+.section--crimson {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(247, 138, 30, 0.26) 0%, transparent 48%),
+    linear-gradient(165deg, #561504 0%, #3d0f03 100%);
+  color: var(--text-on-dark);
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 52px;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  background: rgba(232, 99, 10, 0.16);
+  border: 1px solid rgba(255, 208, 138, 0.28);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 14px;
+}
+
+.section--crimson .section-eyebrow {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+}
+
+.section--crimson .section-subtitle {
+  color: var(--text-on-dark-muted);
+}
+
+/* Ornamental Divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+}
+
+.ornament-diamond {
+  width: 9px;
+  height: 9px;
+  background: var(--gold-400);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.96rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--robe-700), var(--robe-500));
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(155, 43, 7, 0.34);
+}
+
+.btn--primary:hover {
+  background: linear-gradient(135deg, var(--robe-600), var(--robe-400));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(199, 62, 8, 0.44);
+}
+
+.btn--gold {
+  background: #ffffff;
+  color: var(--robe-950);
+  box-shadow: 0 8px 24px rgba(15, 4, 1, 0.28);
+}
+
+.btn--gold:hover {
+  background: #fff3e5;
+  color: var(--robe-700);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 4, 1, 0.36);
+}
+
+.btn--outline-light {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 208, 138, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--gold-300);
+  border-color: rgba(255, 208, 138, 0.45);
+}
+
+.btn--outline:hover {
+  background: var(--robe-700);
+  border-color: var(--robe-700);
+  color: #ffffff;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2.5px solid var(--robe-400);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: clamp(1.45rem, 5vw, 1.9rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13.5px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .btn {
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    max-width: 100%;
+  }
+}
