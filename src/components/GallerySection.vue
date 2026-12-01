@@ -1,34 +1,90 @@
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
-import { ArrowUpRight, X, ChevronUp, ChevronDown, Maximize2 } from 'lucide-vue-next'
+import {
+  ArrowUpRight,
+  X,
+  ChevronUp,
+  ChevronDown,
+  Calendar,
+  Images,
+  LayoutGrid,
+  Maximize2,
+  Sparkles,
+} from 'lucide-vue-next'
 import { galleryItems } from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
 
 const { t } = useI18n()
 
 const activeCategory = ref('all')
-const activeIndex = ref(null)
+const activeMonth = ref('all')
+const activeAlbum = ref(null)
+const activePhotoIndex = ref(0)
+const lightboxMode = ref('scroll') // 'scroll' | 'grid'
 const scrollContainerRef = ref(null)
 const slideRefs = ref([])
-
 let observer = null
+
+const getAlbumPhotos = (album) => {
+  if (album?.photos?.length) return album.photos
+  return [{ id: `${album.id}-cover`, src: album.src, caption: album.title, captionEn: album.titleEn }]
+}
 
 const categories = computed(() => {
   const unique = [...new Set(galleryItems.map((i) => i.category))]
   return [
-    { id: 'all', label: t('រូបភាពទាំងអស់', 'All Photos'), count: galleryItems.length },
-    ...unique.map((c) => ({
-      id: c,
-      label: c,
-      count: galleryItems.filter((i) => i.category === c).length,
-    })),
+    { id: 'all', label: t('គ្រប់កម្មវិធី', 'All Events'), count: galleryItems.length },
+    ...unique.map((cat) => {
+      const sample = galleryItems.find((i) => i.category === cat)
+      return {
+        id: cat,
+        label: t(cat, sample?.categoryEn || cat),
+        count: galleryItems.filter((i) => i.category === cat).length,
+      }
+    }),
   ]
 })
 
-const filteredItems = computed(() => {
-  if (activeCategory.value === 'all') return galleryItems
-  return galleryItems.filter((item) => item.category === activeCategory.value)
+const months = computed(() => {
+  const map = new Map()
+  const sorted = [...galleryItems].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  for (const album of sorted) {
+    const key = album.monthKey || 'other'
+    if (!map.has(key)) {
+      map.set(key, {
+        id: key,
+        label: t(album.monthLabel || key, album.monthLabelEn || key),
+        count: 0,
+      })
+    }
+    map.get(key).count += 1
+  }
+  return [
+    { id: 'all', label: t('គ្រប់កាលបរិច្ឆេទ', 'All Dates'), count: galleryItems.length },
+    ...map.values(),
+  ]
 })
+
+const filteredAlbums = computed(() => {
+  return [...galleryItems]
+    .filter((album) => {
+      const matchCat = activeCategory.value === 'all' || album.category === activeCategory.value
+      const matchMonth = activeMonth.value === 'all' || album.monthKey === activeMonth.value
+      return matchCat && matchMonth
+    })
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+})
+
+const totalVisiblePhotos = computed(() =>
+  filteredAlbums.value.reduce((sum, album) => sum + getAlbumPhotos(album).length, 0)
+)
+
+const activePhotos = computed(() => (activeAlbum.value ? getAlbumPhotos(activeAlbum.value) : []))
+
+const resetFilters = () => {
+  activeCategory.value = 'all'
+  activeMonth.value = 'all'
+}
 
 const cleanupObserver = () => {
   if (observer) {
@@ -46,7 +102,7 @@ const setupObserver = () => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
           const idx = Number(entry.target.dataset.idx)
-          if (!Number.isNaN(idx)) activeIndex.value = idx
+          if (!Number.isNaN(idx)) activePhotoIndex.value = idx
         }
       }
     },
@@ -61,43 +117,62 @@ const scrollToSlide = (idx, behavior = 'smooth') => {
   const el = slideRefs.value[idx]
   if (el) {
     el.scrollIntoView({ behavior, block: 'center' })
-    activeIndex.value = idx
+    activePhotoIndex.value = idx
   }
 }
 
-const openPhoto = async (idx) => {
-  activeIndex.value = idx
+const openAlbum = async (album, startIdx = 0) => {
+  activeAlbum.value = album
+  activePhotoIndex.value = startIdx
+  lightboxMode.value = 'scroll'
+  slideRefs.value = []
   document.body.style.overflow = 'hidden'
+  await nextTick()
+  scrollToSlide(startIdx, 'instant')
+  setupObserver()
+}
+
+const closeAlbum = () => {
+  cleanupObserver()
+  activeAlbum.value = null
+  activePhotoIndex.value = 0
+  document.body.style.overflow = ''
+}
+
+const switchToScrollAt = async (idx) => {
+  lightboxMode.value = 'scroll'
+  slideRefs.value = []
   await nextTick()
   scrollToSlide(idx, 'instant')
   setupObserver()
 }
 
-const closePhoto = () => {
-  cleanupObserver()
-  activeIndex.value = null
-  document.body.style.overflow = ''
+const toggleLightboxMode = async () => {
+  if (lightboxMode.value === 'scroll') {
+    cleanupObserver()
+    lightboxMode.value = 'grid'
+  } else {
+    await switchToScrollAt(activePhotoIndex.value)
+  }
 }
 
 const prevPhoto = () => {
-  if (activeIndex.value === null) return
-  const next = Math.max(0, activeIndex.value - 1)
-  scrollToSlide(next, 'smooth')
+  if (!activeAlbum.value || activePhotoIndex.value <= 0) return
+  scrollToSlide(activePhotoIndex.value - 1, 'smooth')
 }
 
 const nextPhoto = () => {
-  if (activeIndex.value === null) return
-  const next = Math.min(filteredItems.value.length - 1, activeIndex.value + 1)
-  scrollToSlide(next, 'smooth')
+  if (!activeAlbum.value || activePhotoIndex.value >= activePhotos.value.length - 1) return
+  scrollToSlide(activePhotoIndex.value + 1, 'smooth')
 }
 
 const handleKeydown = (e) => {
-  if (activeIndex.value === null) return
-  if (e.key === 'Escape') closePhoto()
-  else if (e.key === 'ArrowUp') {
+  if (!activeAlbum.value) return
+  if (e.key === 'Escape') closeAlbum()
+  else if (lightboxMode.value === 'scroll' && (e.key === 'ArrowUp' || e.key === 'ArrowLeft')) {
     e.preventDefault()
     prevPhoto()
-  } else if (e.key === 'ArrowDown') {
+  } else if (lightboxMode.value === 'scroll' && (e.key === 'ArrowDown' || e.key === 'ArrowRight')) {
     e.preventDefault()
     nextPhoto()
   }
@@ -117,109 +192,208 @@ onUnmounted(() => {
 <template>
   <section id="gallery" class="section gallery-section">
     <div class="container">
-      <!-- Category Filter Bar -->
+      <!-- Dual Filter Toolbar: Event Category + Date / Month -->
       <div class="gallery-toolbar">
-        <div class="gallery-filters" role="group" aria-label="ច្រោះប្រភេទរូបភាព">
-          <button
-            v-for="cat in categories"
-            :key="cat.id"
-            type="button"
-            class="g-filter-pill"
-            :class="{ 'g-filter-pill--active': activeCategory === cat.id }"
-            @click="activeCategory = cat.id"
-          >
-            <span>{{ cat.label }}</span>
-            <span class="g-filter-count">{{ cat.count }}</span>
-          </button>
+        <div class="toolbar-row">
+          <div class="gallery-filters" role="group" aria-label="ច្រោះតាមប្រភេទកម្មវិធី">
+            <button
+              v-for="cat in categories"
+              :key="cat.id"
+              type="button"
+              class="g-filter-pill"
+              :class="{ 'g-filter-pill--active': activeCategory === cat.id }"
+              @click="activeCategory = cat.id"
+            >
+              <span>{{ cat.label }}</span>
+              <span class="g-filter-count">{{ cat.count }}</span>
+            </button>
+          </div>
+
+          <span class="gallery-hint">
+            <Maximize2 :size="14" />
+            <span>
+              {{
+                t(
+                  `បង្ហាញ ${filteredAlbums.length} អាល់ប៊ុម (${totalVisiblePhotos} រូបភាព)`,
+                  `Showing ${filteredAlbums.length} albums (${totalVisiblePhotos} photos)`
+                )
+              }}
+            </span>
+          </span>
         </div>
 
-        <span class="gallery-hint">
-          <Maximize2 :size="14" />
-          <span>{{ t('ចុចលើរូបភាពដើម្បីពង្រីកមើលពេញអេក្រង់', 'Click any frame to view full size') }}</span>
-        </span>
+        <div class="date-filter-row" role="group" aria-label="ច្រោះតាមកាលបរិច្ឆេទ">
+          <span class="date-filter-label">
+            <Calendar :size="14" />
+            <span>{{ t('តាមកាលបរិច្ឆេទ៖', 'By Date:') }}</span>
+          </span>
+          <div class="date-pills">
+            <button
+              v-for="m in months"
+              :key="m.id"
+              type="button"
+              class="date-pill"
+              :class="{ 'date-pill--active': activeMonth === m.id }"
+              @click="activeMonth = m.id"
+            >
+              <span>{{ m.label }}</span>
+              <span class="date-pill__count">{{ m.count }}</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Compact 3-Column Gallery Grid with Golden Light Sweep & FLIP Motion -->
-      <TransitionGroup name="gallery-morph" tag="div" class="gallery-grid">
-        <figure
-          v-for="(item, idx) in filteredItems"
-          :key="item.id"
+      <!-- Empty Filter State -->
+      <div v-if="filteredAlbums.length === 0" class="gallery-empty">
+        <Sparkles :size="24" />
+        <p>{{ t('មិនមានអាល់ប៊ុមសម្រាប់តម្រងនេះទេ។', 'No albums match the selected filters.') }}</p>
+        <button type="button" class="btn btn--gold" @click="resetFilters">
+          {{ t('បង្ហាញអាល់ប៊ុមទាំងអស់', 'Show All Albums') }}
+        </button>
+      </div>
+
+      <!-- Unified Continuous 3-Column Album Grid (Sorted by Date) -->
+      <TransitionGroup v-else name="gallery-morph" tag="div" class="gallery-grid">
+        <article
+          v-for="(album, idx) in filteredAlbums"
+          :key="album.id"
           class="g-card"
           :style="{ '--stagger': `${idx * 65}ms` }"
           tabindex="0"
           role="button"
-          :aria-label="`ពង្រីករូបភាព៖ ${item.title}`"
-          @click="openPhoto(idx)"
-          @keydown.enter.prevent="openPhoto(idx)"
+          :aria-label="`បើកអាល់ប៊ុម៖ ${t(album.title, album.titleEn)}`"
+          @click="openAlbum(album, 0)"
+          @keydown.enter.prevent="openAlbum(album, 0)"
         >
-          <!-- Image Layer -->
+          <!-- Cover Image Layer -->
           <div class="g-card__media">
-            <img :src="item.src" :alt="item.title" class="g-card__img" loading="lazy" />
+            <img
+              :src="album.src"
+              :alt="t(album.title, album.titleEn)"
+              class="g-card__img"
+              loading="lazy"
+            />
           </div>
 
-          <!-- Golden Light Sweep + Subtle Inner Frame -->
           <div class="g-card__sheen" aria-hidden="true"></div>
           <div class="g-card__frame" aria-hidden="true"></div>
           <div class="g-card__scrim" aria-hidden="true"></div>
 
-          <!-- Top Meta -->
+          <!-- Top Meta: Date + Event Category + Photo Count -->
           <div class="g-card__top">
-            <span class="g-card__index">0{{ idx + 1 }}</span>
-            <span class="g-card__cat">{{ item.category }}</span>
-            <span class="g-card__orb" aria-hidden="true">
-              <ArrowUpRight :size="15" />
+            <span class="g-card__date">
+              <Calendar :size="12" />
+              <span>{{ t(album.dateLabel, album.dateLabelEn) }}</span>
+            </span>
+            <span class="g-card__cat">{{ t(album.category, album.categoryEn) }}</span>
+            <span class="g-card__count">
+              <Images :size="12" />
+              <span>{{ getAlbumPhotos(album).length }}</span>
             </span>
           </div>
 
-          <!-- Bottom Floating Glass Dock (Expands Smoothly on Hover) -->
-          <figcaption class="g-card__dock">
-            <h3 class="g-card__title">{{ item.title }}</h3>
-            <div class="g-card__reveal">
-              <p class="g-card__desc">{{ item.description }}</p>
+          <!-- Bottom Floating Glass Dock with Mini Album Preview Strip -->
+          <div class="g-card__dock">
+            <span class="g-card__event">{{ t(album.event, album.eventEn) }}</span>
+            <h3 class="g-card__title">{{ t(album.title, album.titleEn) }}</h3>
+
+            <!-- Mini Thumbnail Preview Row -->
+            <div class="album-mini-row">
+              <div class="album-thumbs">
+                <button
+                  v-for="(photo, pIdx) in getAlbumPhotos(album).slice(0, 4)"
+                  :key="photo.id"
+                  type="button"
+                  class="album-thumb"
+                  :aria-label="`មើលរូបទី ${pIdx + 1}`"
+                  @click.stop="openAlbum(album, pIdx)"
+                >
+                  <img :src="photo.src" :alt="t(photo.caption, photo.captionEn)" loading="lazy" />
+                </button>
+                <span v-if="getAlbumPhotos(album).length > 4" class="album-thumb-more">
+                  +{{ getAlbumPhotos(album).length - 4 }}
+                </span>
+              </div>
+
               <span class="g-card__cta">
-                <span>{{ t('មើលរូបភាពធំ', 'View Full Photo') }}</span>
+                <span>{{ t('បើកអាល់ប៊ុម', 'Open Album') }}</span>
                 <ArrowUpRight :size="13" />
               </span>
             </div>
-          </figcaption>
-        </figure>
+
+            <div class="g-card__reveal">
+              <p class="g-card__desc">{{ t(album.description, album.descriptionEn) }}</p>
+            </div>
+          </div>
+        </article>
       </TransitionGroup>
     </div>
 
-    <!-- Vertical-Scroll Editorial Lightbox Modal -->
+    <!-- Multi-Photo Album Lightbox Modal -->
     <Teleport to="body">
       <transition name="lb-fade">
         <div
-          v-if="activeIndex !== null && filteredItems[activeIndex]"
+          v-if="activeAlbum"
           class="lightbox"
           role="dialog"
           aria-modal="true"
-          :aria-label="filteredItems[activeIndex].title"
-          @click.self="closePhoto"
+          :aria-label="t(activeAlbum.title, activeAlbum.titleEn)"
+          @click.self="closeAlbum"
         >
           <div class="lightbox__shell">
-            <!-- Sticky Top Bar -->
+            <!-- Top Album Bar -->
             <div class="lightbox__topbar">
               <div class="lightbox__topbar-meta">
-                <span class="lightbox__counter">0{{ activeIndex + 1 }} / 0{{ filteredItems.length }}</span>
-                <span class="lightbox__topbar-cat">{{ filteredItems[activeIndex].category }}</span>
-                <strong class="lightbox__topbar-title">{{ filteredItems[activeIndex].title }}</strong>
+                <span class="lightbox__counter">
+                  {{ String(activePhotoIndex + 1).padStart(2, '0') }} /
+                  {{ String(activePhotos.length).padStart(2, '0') }}
+                </span>
+                <span class="lightbox__topbar-date">
+                  <Calendar :size="13" />
+                  <span>{{ t(activeAlbum.dateLabel, activeAlbum.dateLabelEn) }}</span>
+                </span>
+                <strong class="lightbox__topbar-title">
+                  {{ t(activeAlbum.title, activeAlbum.titleEn) }}
+                </strong>
               </div>
 
               <div class="lightbox__topbar-actions">
                 <button
                   type="button"
+                  class="lightbox__mode-btn"
+                  :class="{ 'lightbox__mode-btn--active': lightboxMode === 'grid' }"
+                  :aria-label="
+                    lightboxMode === 'grid'
+                      ? t('រំកិលមើលលើក្រោម', 'Vertical scroll view')
+                      : t('មើលរូបទាំងអស់ក្នុងអាល់ប៊ុម', 'Grid view all photos')
+                  "
+                  @click="toggleLightboxMode"
+                >
+                  <LayoutGrid :size="16" />
+                  <span>
+                    {{
+                      lightboxMode === 'grid'
+                        ? t('រំកិលមើល', 'Scroll View')
+                        : t(`រូបទាំង ${activePhotos.length}`, `All ${activePhotos.length}`)
+                    }}
+                  </span>
+                </button>
+
+                <button
+                  v-if="lightboxMode === 'scroll'"
+                  type="button"
                   class="lightbox__ctrl"
-                  :disabled="activeIndex <= 0"
+                  :disabled="activePhotoIndex <= 0"
                   aria-label="ឡើងលើរូបភាពមុន"
                   @click="prevPhoto"
                 >
                   <ChevronUp :size="18" />
                 </button>
                 <button
+                  v-if="lightboxMode === 'scroll'"
                   type="button"
                   class="lightbox__ctrl"
-                  :disabled="activeIndex >= filteredItems.length - 1"
+                  :disabled="activePhotoIndex >= activePhotos.length - 1"
                   aria-label="ចុះក្រោមរូបភាពបន្ទាប់"
                   @click="nextPhoto"
                 >
@@ -228,49 +402,76 @@ onUnmounted(() => {
                 <button
                   type="button"
                   class="lightbox__close"
-                  aria-label="បិទរូបភាព"
-                  @click="closePhoto"
+                  aria-label="បិទអាល់ប៊ុម"
+                  @click="closeAlbum"
                 >
                   <X :size="18" />
                 </button>
               </div>
             </div>
 
-            <!-- Vertical Scrollable Photo Stream -->
-            <div ref="scrollContainerRef" class="lightbox__scroll">
-              <article
-                v-for="(photo, idx) in filteredItems"
-                :key="photo.id"
-                :ref="(el) => { slideRefs[idx] = el }"
-                :data-idx="idx"
-                class="lb-slide"
-                :class="{ 'lb-slide--active': activeIndex === idx }"
-              >
-                <div class="lb-slide__media">
-                  <img :src="photo.src" :alt="photo.title" class="lb-slide__img" />
-                </div>
-                <div class="lb-slide__info">
-                  <div class="lb-slide__meta">
-                    <span class="lb-slide__num">0{{ idx + 1 }}</span>
-                    <span class="lb-slide__cat">{{ photo.category }}</span>
+            <!-- Mode 1: Vertical Scrollable Photo Stream + Up/Down Rail -->
+            <template v-if="lightboxMode === 'scroll'">
+              <div ref="scrollContainerRef" class="lightbox__scroll">
+                <article
+                  v-for="(photo, idx) in activePhotos"
+                  :key="photo.id"
+                  :ref="(el) => { if (el) slideRefs[idx] = el }"
+                  :data-idx="idx"
+                  class="lb-slide"
+                  :class="{ 'lb-slide--active': activePhotoIndex === idx }"
+                >
+                  <div class="lb-slide__media">
+                    <img
+                      :src="photo.src"
+                      :alt="t(photo.caption, photo.captionEn)"
+                      class="lb-slide__img"
+                    />
                   </div>
-                  <h3>{{ photo.title }}</h3>
-                  <p>{{ photo.description }}</p>
-                </div>
-              </article>
-            </div>
+                  <div class="lb-slide__info">
+                    <div class="lb-slide__meta">
+                      <span class="lb-slide__num">{{ String(idx + 1).padStart(2, '0') }}</span>
+                      <span class="lb-slide__cat">{{ t(activeAlbum.event, activeAlbum.eventEn) }}</span>
+                      <span class="lb-slide__date">{{ t(activeAlbum.dateLabel, activeAlbum.dateLabelEn) }}</span>
+                    </div>
+                    <h3>{{ t(photo.caption, photo.captionEn) }}</h3>
+                  </div>
+                </article>
+              </div>
 
-            <!-- Right Vertical Progress Dots -->
-            <div class="lightbox__rail" aria-label="រំកិលទៅរូបភាព">
-              <button
-                v-for="(photo, idx) in filteredItems"
-                :key="photo.id"
-                type="button"
-                class="lb-dot"
-                :class="{ 'lb-dot--active': activeIndex === idx }"
-                :aria-label="photo.title"
-                @click="scrollToSlide(idx)"
-              ></button>
+              <!-- Right Vertical Progress Dots -->
+              <div class="lightbox__rail" aria-label="រំកិលទៅរូបភាព">
+                <button
+                  v-for="(photo, idx) in activePhotos"
+                  :key="photo.id"
+                  type="button"
+                  class="lb-dot"
+                  :class="{ 'lb-dot--active': activePhotoIndex === idx }"
+                  :aria-label="t(photo.caption, photo.captionEn)"
+                  @click="scrollToSlide(idx)"
+                ></button>
+              </div>
+            </template>
+
+            <!-- Mode 2: Full Album Grid View -->
+            <div v-else class="lb-grid-scroll">
+              <div class="lb-grid-head">
+                <p>{{ t(activeAlbum.description, activeAlbum.descriptionEn) }}</p>
+              </div>
+              <div class="lb-grid">
+                <button
+                  v-for="(photo, idx) in activePhotos"
+                  :key="photo.id"
+                  type="button"
+                  class="lb-grid__card"
+                  :class="{ 'lb-grid__card--active': idx === activePhotoIndex }"
+                  @click="switchToScrollAt(idx)"
+                >
+                  <img :src="photo.src" :alt="t(photo.caption, photo.captionEn)" loading="lazy" />
+                  <span class="lb-grid__badge">{{ String(idx + 1).padStart(2, '0') }}</span>
+                  <span class="lb-grid__cap">{{ t(photo.caption, photo.captionEn) }}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -291,11 +492,21 @@ onUnmounted(() => {
 /* Filter Toolbar */
 .gallery-toolbar {
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 34px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 245, 235, 0.04);
+  border: 1px solid rgba(255, 214, 153, 0.16);
+}
+
+.toolbar-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 30px;
+  gap: 14px;
 }
 
 .gallery-filters {
@@ -360,37 +571,137 @@ onUnmounted(() => {
   color: var(--text-muted);
 }
 
-/* =========================================================
-   COMPACT 3-COL GALLERY CARDS WITH GOLDEN LIGHT SWEEP (NO 3D)
-   ========================================================= */
+/* Date Filter Row */
+.date-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 214, 153, 0.12);
+}
+
+.date-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold-300);
+}
+
+.date-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 153, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 240, 224, 0.88);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.date-pill__count {
+  font-size: 0.7rem;
+  color: var(--gold-300);
+  opacity: 0.85;
+}
+
+.date-pill:hover {
+  border-color: rgba(255, 214, 153, 0.55);
+  color: #ffffff;
+}
+
+.date-pill--active,
+.date-pill--active:hover {
+  background: rgba(232, 99, 10, 0.32);
+  border-color: var(--gold-300);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Empty Filter State */
+.gallery-empty {
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 24px;
+  background: rgba(255, 245, 235, 0.04);
+  border: 1px dashed rgba(255, 214, 153, 0.28);
+  color: var(--gold-300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.gallery-empty p {
+  color: var(--text-secondary);
+}
+
+/* Album Cards Grid */
 .gallery-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gallery-morph-move {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-morph-enter-active {
+  transition: opacity 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-morph-leave-active {
+  transition: opacity 0.22s ease, transform 0.26s ease;
+  position: absolute;
+}
+
+.gallery-morph-enter-from {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+}
+
+.gallery-morph-leave-to {
+  opacity: 0;
+  transform: scale(0.94);
 }
 
 .g-card {
   position: relative;
   border-radius: 22px;
   overflow: hidden;
-  aspect-ratio: 4 / 3.25;
+  aspect-ratio: 4 / 3.5;
   cursor: pointer;
   background: #1d0702;
-  border: 1px solid rgba(255, 214, 153, 0.2);
-  box-shadow: 0 14px 34px rgba(10, 2, 0, 0.34);
+  border: 1px solid rgba(255, 214, 153, 0.22);
+  box-shadow:
+    0 14px 34px rgba(10, 2, 0, 0.34),
+    0 4px 0 -2px rgba(255, 214, 153, 0.12);
   transition:
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease,
     box-shadow 0.34s ease;
-  animation: cardReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: cardReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--stagger, 0ms);
 }
 
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.97);
+    transform: translateY(18px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -416,7 +727,7 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 32%;
   transform: scale(1.01);
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -425,7 +736,6 @@ onUnmounted(() => {
   transform: scale(1.08);
 }
 
-/* Signature Diagonal Golden Light Sweep */
 .g-card__sheen {
   position: absolute;
   inset: 0;
@@ -434,8 +744,8 @@ onUnmounted(() => {
   background: linear-gradient(
     115deg,
     transparent 26%,
-    rgba(255, 232, 194, 0.26) 48%,
-    rgba(255, 208, 138, 0.1) 56%,
+    rgba(255, 232, 194, 0.24) 48%,
+    rgba(255, 208, 138, 0.08) 56%,
     transparent 70%
   );
   transform: translateX(-130%);
@@ -446,7 +756,6 @@ onUnmounted(() => {
   transform: translateX(130%);
 }
 
-/* Subtle Inner Golden Hairline Frame */
 .g-card__frame {
   position: absolute;
   inset: 10px;
@@ -468,34 +777,37 @@ onUnmounted(() => {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(22, 5, 2, 0.32) 0%,
-    rgba(22, 5, 2, 0.02) 40%,
-    rgba(22, 5, 2, 0.5) 72%,
-    rgba(22, 5, 2, 0.9) 100%
+    rgba(22, 5, 2, 0.44) 0%,
+    rgba(22, 5, 2, 0.06) 38%,
+    rgba(22, 5, 2, 0.56) 66%,
+    rgba(22, 5, 2, 0.94) 100%
   );
 }
 
 /* Top Bar */
 .g-card__top {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 14px;
+  top: 13px;
+  left: 13px;
+  right: 13px;
   z-index: 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
-.g-card__index {
-  font-family: var(--font-heading);
+.g-card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--gold-300);
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 9999px;
-  background: rgba(24, 6, 2, 0.66);
-  border: 1px solid rgba(255, 214, 153, 0.34);
+  background: rgba(24, 6, 2, 0.72);
+  border: 1px solid rgba(255, 214, 153, 0.36);
   backdrop-filter: blur(10px);
 }
 
@@ -505,48 +817,37 @@ onUnmounted(() => {
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   backdrop-filter: blur(10px);
 }
 
-.g-card__orb {
+.g-card__count {
   margin-left: auto;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(24, 6, 2, 0.58);
-  border: 1px solid rgba(255, 214, 153, 0.36);
-  color: #ffffff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(12px);
-  transition:
-    background-color 0.26s ease,
-    color 0.26s ease,
-    border-color 0.26s ease,
-    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.g-card:hover .g-card__orb {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #170602;
-  transform: scale(1.08) rotate(12deg);
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(199, 62, 8, 0.9), rgba(232, 99, 10, 0.9));
+  border: 1px solid rgba(255, 214, 153, 0.45);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
 }
 
 /* Bottom Floating Glass Dock */
 .g-card__dock {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
   z-index: 3;
-  padding: 12px 15px;
-  border-radius: 15px;
-  background: rgba(24, 6, 2, 0.6);
-  border: 1px solid rgba(255, 214, 153, 0.22);
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(24, 6, 2, 0.7);
+  border: 1px solid rgba(255, 214, 153, 0.24);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition:
@@ -556,17 +857,86 @@ onUnmounted(() => {
 }
 
 .g-card:hover .g-card__dock {
-  background: rgba(24, 6, 2, 0.82);
+  background: rgba(24, 6, 2, 0.88);
   border-color: rgba(255, 214, 153, 0.44);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+}
+
+.g-card__event {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  margin-bottom: 2px;
 }
 
 .g-card__title {
   font-family: var(--font-heading);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1.4;
   color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.album-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.album-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.album-thumb {
+  width: 34px;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 153, 0.38);
+  padding: 0;
+  background: #170602;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.album-thumb:hover {
+  transform: scale(1.1);
+  border-color: #ffffff;
+}
+
+.album-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.album-thumb-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding-inline: 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--gold-300);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.g-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  white-space: nowrap;
 }
 
 .g-card__reveal {
@@ -587,57 +957,23 @@ onUnmounted(() => {
 .g-card:focus-visible .g-card__reveal {
   grid-template-rows: 1fr;
   opacity: 1;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .g-card__desc {
-  font-size: 0.8rem;
-  line-height: 1.6;
+  font-size: 0.78rem;
+  line-height: 1.58;
   color: rgba(255, 240, 224, 0.88);
-  margin-bottom: 8px;
-}
-
-.g-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--gold-300);
-}
-
-/* Vue TransitionGroup FLIP Morph Motion */
-.gallery-morph-move {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gallery-morph-enter-active {
-  transition: opacity 0.38s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gallery-morph-leave-active {
-  transition: opacity 0.24s ease, transform 0.28s ease;
-  position: absolute;
-}
-
-.gallery-morph-enter-from {
-  opacity: 0;
-  transform: translateY(16px) scale(0.95);
-}
-
-.gallery-morph-leave-to {
-  opacity: 0;
-  transform: scale(0.94);
 }
 
 /* =========================================================
-   VERTICAL-SCROLL EDITORIAL LIGHTBOX MODAL
+   MULTI-PHOTO ALBUM LIGHTBOX MODAL
    ========================================================= */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 320;
-  background: rgba(16, 4, 2, 0.9);
+  background: rgba(16, 4, 2, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: flex;
@@ -649,8 +985,8 @@ onUnmounted(() => {
 .lightbox__shell {
   position: relative;
   width: 100%;
-  max-width: 960px;
-  height: min(90svh, 860px);
+  max-width: 1040px;
+  height: min(92svh, 880px);
   background: #1b0602;
   border: 1px solid rgba(255, 208, 138, 0.28);
   border-radius: 26px;
@@ -665,12 +1001,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px 20px;
-  background: rgba(30, 8, 3, 0.92);
+  gap: 14px;
+  padding: 13px 18px;
+  background: rgba(30, 8, 3, 0.94);
   border-bottom: 1px solid rgba(255, 214, 153, 0.16);
-  backdrop-filter: blur(14px);
-  z-index: 3;
 }
 
 .lightbox__topbar-meta {
@@ -691,7 +1025,10 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-.lightbox__topbar-cat {
+.lightbox__topbar-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 0.78rem;
   color: var(--gold-300);
   font-weight: 600;
@@ -699,7 +1036,7 @@ onUnmounted(() => {
 }
 
 .lightbox__topbar-title {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -713,10 +1050,32 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
+.lightbox__mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 153, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox__mode-btn:hover,
+.lightbox__mode-btn--active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #170602;
+}
+
 .lightbox__ctrl,
 .lightbox__close {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255, 214, 153, 0.28);
   background: rgba(255, 255, 255, 0.08);
@@ -725,11 +1084,7 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.24s ease;
 }
 
 .lightbox__ctrl:disabled {
@@ -740,16 +1095,15 @@ onUnmounted(() => {
 .lightbox__ctrl:not(:disabled):hover {
   background: rgba(255, 255, 255, 0.2);
   border-color: rgba(255, 214, 153, 0.65);
-  transform: scale(1.06);
 }
 
 .lightbox__close:hover {
   background: linear-gradient(135deg, var(--robe-600), var(--robe-500));
   border-color: rgba(255, 224, 168, 0.75);
-  transform: scale(1.08) rotate(90deg);
+  transform: scale(1.06) rotate(90deg);
 }
 
-/* Smooth Vertical Scroll Feed */
+/* Vertical Scroll Feed */
 .lightbox__scroll {
   flex: 1;
   min-height: 0;
@@ -758,7 +1112,7 @@ onUnmounted(() => {
   padding: 26px 52px 36px 28px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 208, 138, 0.35) transparent;
 }
@@ -782,7 +1136,7 @@ onUnmounted(() => {
 }
 
 .lb-slide--active {
-  border-color: rgba(255, 214, 153, 0.45);
+  border-color: rgba(255, 214, 153, 0.48);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 
@@ -795,18 +1149,19 @@ onUnmounted(() => {
 
 .lb-slide__img {
   width: 100%;
-  max-height: 66svh;
+  max-height: 64svh;
   object-fit: contain;
   display: block;
 }
 
 .lb-slide__info {
-  padding: 18px 24px 22px;
+  padding: 16px 22px 20px;
   color: #ffffff;
 }
 
 .lb-slide__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-bottom: 6px;
@@ -829,17 +1184,16 @@ onUnmounted(() => {
   font-weight: 600;
 }
 
-.lb-slide__info h3 {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  margin-bottom: 6px;
-  line-height: 1.4;
+.lb-slide__date {
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
-.lb-slide__info p {
-  font-size: 0.92rem;
-  color: var(--text-on-dark-muted);
-  line-height: 1.7;
+.lb-slide__info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: #ffffff;
 }
 
 /* Right Vertical Progress Rail */
@@ -874,28 +1228,79 @@ onUnmounted(() => {
   background: var(--gold-300);
 }
 
-.lb-fade-enter-active,
-.lb-fade-leave-active {
-  transition: opacity 0.28s ease;
+/* Album Grid View Mode */
+.lb-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
 }
 
-.lb-fade-enter-active .lightbox__shell,
-.lb-fade-leave-active .lightbox__shell {
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+.lb-grid-head {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.lb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.lb-grid__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 245, 235, 0.05);
+  border: 1px solid rgba(255, 214, 153, 0.2);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.lb-grid__card:hover,
+.lb-grid__card--active {
+  transform: translateY(-3px);
+  border-color: var(--gold-300);
+}
+
+.lb-grid__card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.lb-grid__badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(20, 5, 2, 0.8);
+  color: var(--gold-300);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.lb-grid__cap {
+  padding: 9px 11px;
+  font-size: 0.8rem;
+  color: #ffffff;
+  line-height: 1.45;
+}
+
+.lb-fade-enter-active,
+.lb-fade-leave-active {
+  transition: opacity 0.26s ease;
 }
 
 .lb-fade-enter-from,
 .lb-fade-leave-to {
-  opacity: 0;
-}
-
-.lb-fade-enter-from .lightbox__shell {
-  transform: scale(0.94) translateY(20px);
-  opacity: 0;
-}
-
-.lb-fade-leave-to .lightbox__shell {
-  transform: scale(0.96) translateY(10px);
   opacity: 0;
 }
 
@@ -904,11 +1309,15 @@ onUnmounted(() => {
    ========================================================= */
 @media (max-width: 960px) {
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
+  .gallery-toolbar {
+    padding: 14px;
+  }
+
   .gallery-grid {
     grid-template-columns: 1fr;
   }
@@ -949,8 +1358,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .g-card,
   .g-card__img,
-  .g-card__sheen,
-  .gallery-morph-move {
+  .g-card__sheen {
     animation: none !important;
     transition: none !important;
     transform: none !important;

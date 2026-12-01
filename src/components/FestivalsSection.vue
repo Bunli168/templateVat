@@ -31,6 +31,7 @@ const filters = [
   { id: 'all', label: 'កម្មវិធីបុណ្យទាំងអស់', labelEn: 'All Festivals' },
   { id: 'annual', label: 'បុណ្យធំប្រចាំឆ្នាំ', labelEn: 'Annual Festivals' },
   { id: 'monthly', label: 'ថ្ងៃសីលប្រចាំខែ', labelEn: 'Monthly Holy Days' },
+  { id: 'temple', label: 'កម្មវិធីកសាងវត្ត', labelEn: 'Temple Building' },
 ]
 
 const filteredFestivals = computed(() => {
@@ -39,6 +40,7 @@ const filteredFestivals = computed(() => {
 })
 
 const annualCount = computed(() => festivals.filter((f) => f.category === 'annual').length)
+const templeCount = computed(() => festivals.filter((f) => f.category === 'temple').length)
 
 const modalDragStyle = computed(() => ({
   transform: `translate3d(${dragOffset.value.x}px, ${dragOffset.value.y}px, 0)`,
@@ -147,6 +149,10 @@ onUnmounted(() => {
               <div class="hero-stat">
                 <strong>៤ ដង/ខែ</strong>
                 <span>{{ t('ពិធីថ្ងៃសីល', 'Monthly Holy Days') }}</span>
+              </div>
+              <div class="hero-stat">
+                <strong>{{ templeCount }} កម្មវិធី</strong>
+                <span>{{ t('កម្មវិធីកសាងវត្ត', 'Temple Building') }}</span>
               </div>
             </div>
 
@@ -304,8 +310,17 @@ onUnmounted(() => {
             </div>
 
             <div class="modal-footer">
+              <RouterLink
+                v-if="selectedFestival.category === 'temple'"
+                to="/donate"
+                class="btn btn--gold"
+                @click="closeFestival"
+              >
+                <span>{{ t('ចូលរួមឧបត្ថម្ភ ($50/m²)', 'Support Temple Fund ($50/m²)') }}</span>
+                <ArrowUpRight :size="16" />
+              </RouterLink>
               <button type="button" class="btn btn--primary" @click="closeFestival">
-                បិទផ្ទាំងនេះ
+                {{ t('បិទផ្ទាំងនេះ', 'Close') }}
               </button>
             </div>
           </div>
@@ -863,7 +878,9 @@ onUnmounted(() => {
 .modal-footer {
   padding: 16px 26px 22px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
+  gap: 10px;
   border-top: 1px solid var(--border-warm);
 }
 

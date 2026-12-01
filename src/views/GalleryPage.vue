@@ -3,9 +3,11 @@ import PageBreadcrumbBanner from '../components/PageBreadcrumbBanner.vue'
 import GallerySection from '../components/GallerySection.vue'
 import { galleryItems } from '../data/pagodaData'
 
+const totalPhotos = galleryItems.reduce((sum, album) => sum + (album.photos?.length || 1), 0)
+
 const stats = [
-  { value: `${galleryItems.length} រូបភាព`, label: 'កម្រងរូបភាពទីអារាម', labelEn: 'Curated Photos' },
-  { value: 'HD', label: 'ចុចមើលរូបធំច្បាស់', labelEn: 'Full Lightbox' },
+  { value: `${galleryItems.length} អាល់ប៊ុម`, label: 'បែងចែកតាមថ្ងៃ & Event', labelEn: 'Dated Event Albums' },
+  { value: `${totalPhotos} រូបភាព`, label: 'រូបភាពក្នុងអាល់ប៊ុម', labelEn: 'Curated Photos' },
 ]
 </script>
 

@@ -132,20 +132,118 @@ export const pagodaHistory = {
   ],
 }
 
+const leadFounder = {
+  id: 'founder-1',
+  rank: 1,
+  tier: 'lead',
+  rankLabel: 'ថានុក្រមទី ១ • ព្រះគ្រូចៅអធិការស្ថាបនិក',
+  rankLabelEn: 'Rank 1 • Founding Abbot',
+  title: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+  englishName: 'Chandaravoth Hou',
+  role: 'ព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា',
+  roleEn: 'Abbot of Wat Mahasanghadhipati Iowa',
+  tenure: 'ព្រះចៅអធិការស្ថាបនិក • ប្រធានហេរញ្ញិក',
+  tenureEn: 'Founding Abbot • Treasurer',
+  vassa: 'ដឹកនាំកសាងវត្តថ្មីនៅរដ្ឋអាយអូវ៉ា',
+  education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
+  educationEn: 'Mahasanghadhipati Buddhist Society Iowa',
+  image: '/images/abbot.jpg',
+  bio: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងជាប្រធានហេរញ្ញិក ដែលកំពុងដឹកនាំផ្ទាល់ក្នុងការបង្កើត រៀបចំបង់ដី និងបន្តកសាងវត្តថ្មី រួមជាមួយពុទ្ធបរិស័ទចំណុះជើងវត្តមហាសង្ឃាធិបតីទាំងមូល។',
+  bioEn:
+    'Venerable Bhikkhu Phurivaddho Chandaravoth Hou serves as the Founding Abbot and Treasurer of Wat Mahasanghadhipati Iowa, directly leading the establishment, land acquisition, and development of the new monastery alongside the community.',
+  message:
+    'សូមព្រះគុណម្ចាស់ លោក លោកស្រី អ្នកនាង កញ្ញា ឧបាសក ឧបាសិកា ទាយក ទាយិកា និងពុទ្ធបរិស័ទគ្រប់មជ្ឈដ្ឋានទាំងអស់ មេត្តាជួយឧបត្ថម្ភបង់ដីវត្តថ្មី តាមកម្លាំងសទ្ធាជ្រះថ្លារៀងៗខ្លួន។',
+  messageEn:
+    'We respectfully invite all monks, elders, devotees, and generous supporters to contribute toward our new temple land according to your faith and goodwill.',
+}
+
 export const abbotData = {
-  current: {
-    title: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
-    englishName: 'Chandaravoth Hou',
-    role: 'ព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា',
-    tenure: 'ព្រះចៅអធិការស្ថាបនិក • ប្រធានហេរញ្ញិក',
-    vassa: 'ដឹកនាំកសាងវត្តថ្មីនៅរដ្ឋអាយអូវ៉ា',
-    education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
-    image: '/images/abbot.jpg',
-    bio: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងជាប្រធានហេរញ្ញិក ដែលកំពុងដឹកនាំផ្ទាល់ក្នុងការបង្កើត រៀបចំបង់ដី និងបន្តកសាងវត្តថ្មី រួមជាមួយពុទ្ធបរិស័ទចំណុះជើងវត្តមហាសង្ឃាធិបតីទាំងមូល។',
-    message:
-      'សូមព្រះគុណម្ចាស់ លោក លោកស្រី អ្នកនាង កញ្ញា ឧបាសក ឧបាសិកា ទាយក ទាយិកា និងពុទ្ធបរិស័ទគ្រប់មជ្ឈដ្ឋានទាំងអស់ មេត្តាជួយឧបត្ថម្ភបង់ដីវត្តថ្មី តាមកម្លាំងសទ្ធាជ្រះថ្លារៀងៗខ្លួន។',
-  },
+  current: leadFounder,
+  /**
+   * បញ្ជីអ្នកស្ថាបនាតាមលំដាប់ថានុក្រម (rank: 1, 2, 3, ...)
+   * - tier: 'lead' សម្រាប់ព្រះគ្រូចៅអធិការស្ថាបនិកកំពូល (បង្ហាញកាតធំពេញទទឹង)
+   * - tier: 'cofounder' សម្រាប់សហស្ថាបនិក និងគណៈកម្មការកសាងវត្ត (បង្ហាញជាក្រឡាពហុជួរ)
+   * - image: ដាក់រូបភាពក្នុង public/images/ រួចបញ្ចូល path ដូចជា '/images/founder-2.jpg'
+   */
+  founders: [
+    leadFounder,
+    {
+      id: 'founder-2',
+      rank: 2,
+      tier: 'cofounder',
+      rankLabel: 'ថានុក្រមទី ២ • សហស្ថាបនិក',
+      rankLabelEn: 'Rank 2 • Co-Founder',
+      title: 'ឈ្មោះអ្នកស្ថាបនាទី ២ (សូមកែប្រែ)',
+      englishName: 'Second Co-Founder (Placeholder)',
+      role: 'សហស្ថាបនិក • អនុប្រធានដឹកនាំកសាងវត្ត',
+      roleEn: 'Co-Founder • Vice Chair of Development',
+      tenure: 'សហស្ថាបនិក • គណៈកម្មការកសាងវត្ត',
+      tenureEn: 'Co-Founder • Building Committee',
+      education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
+      educationEn: 'Mahasanghadhipati Buddhist Society Iowa',
+      image: '', // ឧទាហរណ៍៖ '/images/founder-2.jpg'
+      bio: 'ព័ត៌មានសង្ខេបអំពីប្រវត្តិ តួនាទី និងការចូលរួមចំណែករបស់អ្នកស្ថាបនាទី ២ ក្នុងការផ្ដួចផ្ដើមទិញដី និងកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
+      bioEn:
+        'Placeholder summary for the second co-founder: role, background, and contributions toward Wat Mahasanghadhipati Iowa.',
+      message:
+        'សារអំពាវនាវ ឬឱវាទខ្លីៗរបស់អ្នកស្ថាបនាទី ២ ជូនចំពោះពុទ្ធបរិស័ទ និងសប្បុរសជនជិតឆ្ងាយ។',
+      messageEn:
+        'Short message or appeal from the second co-founder to devotees and supporters.',
+      facebookUrl: 'https://web.facebook.com/kud9library',
+      isPlaceholder: true,
+    },
+    {
+      id: 'founder-3',
+      rank: 3,
+      tier: 'cofounder',
+      rankLabel: 'ថានុក្រមទី ៣ • គណៈស្ថាបនិក',
+      rankLabelEn: 'Rank 3 • Founding Member',
+      title: 'ឈ្មោះអ្នកស្ថាបនាទី ៣ (សូមកែប្រែ)',
+      englishName: 'Third Co-Founder (Placeholder)',
+      role: 'សហស្ថាបនិក • សមាជិកគណៈកម្មការ',
+      roleEn: 'Co-Founder • Founding Committee',
+      tenure: 'សហស្ថាបនិក • ផ្នែកទំនាក់ទំនងពុទ្ធបរិស័ទ',
+      tenureEn: 'Co-Founder • Community Outreach',
+      education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
+      educationEn: 'Mahasanghadhipati Buddhist Society Iowa',
+      image: '', // ឧទាហរណ៍៖ '/images/founder-3.jpg'
+      bio: 'ព័ត៌មានសង្ខេបអំពីតួនាទី និងការចូលរួមចំណែករបស់អ្នកស្ថាបនាទី ៣ ក្នុងការជួយជ្រោមជ្រែងកសាងវត្តថ្មី និងរៀបចំកម្មវិធីបុណ្យផ្សេងៗ។',
+      bioEn:
+        'Placeholder summary for the third founding member supporting monastery development and community ceremonies.',
+      message:
+        'សារស្វាគមន៍ ឬទស្សនៈកសាងវត្តរបស់អ្នកស្ថាបនាទី ៣ (អាចកែប្រែ ឬបន្ថែមចំនួនអ្នកស្ថាបនាបន្តទៀតបាន)។',
+      messageEn:
+        'Welcome note or vision statement from the third founding member (easily editable or expandable).',
+      isPlaceholder: true,
+    },
+    {
+      id: 'founder-4',
+      rank: 4,
+      tier: 'cofounder',
+      rankLabel: 'ថានុក្រមទី ៤ • គណៈស្ថាបនិក',
+      rankLabelEn: 'Rank 4 • Founding Member',
+      title: 'ឈ្មោះអ្នកស្ថាបនាទី ៤ (សូមកែប្រែ)',
+      englishName: 'Fourth Co-Founder (Placeholder)',
+      role: 'សហស្ថាបនិក • គណៈកម្មការទ្រទ្រង់វត្ត',
+      roleEn: 'Co-Founder • Monastery Support Committee',
+      tenure: 'សហស្ថាបនិក • គណៈកម្មការរៀបចំទីអារាម',
+      tenureEn: 'Co-Founder • Grounds & Facilities',
+      education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
+      educationEn: 'Mahasanghadhipati Buddhist Society Iowa',
+      image: '', // ឧទាហរណ៍៖ '/images/founder-4.jpg'
+      bio: 'កន្លែងសម្រាប់បញ្ចូលឈ្មោះ រូបភាព និងប្រវត្តិសង្ខេបរបស់អ្នកស្ថាបនាបន្ថែម ដោយរៀបចំតាមលំដាប់ថានុក្រមជាស្វ័យប្រវត្តិ។',
+      bioEn:
+        'Slot for additional founding members with photo, bio, and automatic hierarchy ordering.',
+      message:
+        'អ្នកអាចបន្ថែម ឬកាត់បន្ថយចំនួនអ្នកស្ថាបនាបានយ៉ាងងាយស្រួលនៅក្នុងបញ្ជី founders។',
+      messageEn:
+        'Add or remove founding members easily inside the founders list in pagodaData.js.',
+      isPlaceholder: true,
+    },
+  ],
   president: {
+    rankLabel: 'គណៈប្រធានកិត្តិយសកំពូល',
+    rankLabelEn: 'Supreme Honorary Patron',
     title: 'ព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ)',
     role: 'ព្រះប្រធានពុទ្ធិកសមាគម ព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក និងជាព្រះប្រធានពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
     note: 'ព្រះចៅអធិការវត្ត មុនីសុតារាម — អ្នកផ្ដួចផ្ដើម និងដឹកនាំជួយជ្រោមជ្រែងកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
@@ -433,8 +531,8 @@ export const festivals = [
   {
     id: 'phka-prak',
     name: 'បុណ្យផ្កាប្រាក់សាមគ្គីកសាងវត្តថ្មី',
-    category: 'annual',
-    categoryLabel: 'បុណ្យកសាងវត្ត',
+    category: 'temple',
+    categoryLabel: 'កម្មវិធីកសាងវត្ត',
     khmerDate: 'តាមកម្មវិធីពិសេសប្រចាំឆ្នាំ',
     monthBadge: 'ពេញមួយឆ្នាំ',
     image: '/images/hero-pagoda.jpg',
@@ -449,6 +547,48 @@ export const festivals = [
       '០១:៣០ រសៀល — ស្ដាប់ធម្មទេសនា និងប្រកាសបញ្ជីនាមសប្បុរសជនឧបត្ថម្ភដីវត្ត',
     ],
     etiquette: 'ពុទ្ធបរិស័ទអាចចូលរួមផ្ទាល់នៅវត្ត ឬឧបត្ថម្ភតាមរយៈទំព័រឧបត្ថម្ភវត្ត ($50 / ម៉ែត្រការ៉េ)។',
+  },
+  {
+    id: 'land-fund-appeal',
+    name: 'កម្មវិធីសុំបិណ្ឌបាតបង់ដីវត្តថ្មី ($50/m²)',
+    category: 'temple',
+    categoryLabel: 'កម្មវិធីកសាងវត្ត',
+    khmerDate: 'ដី ១០.៧១ អេកឺ • គោលដៅ $360,000',
+    monthBadge: 'កំពុងអំពាវនាវ',
+    image: '/images/appeal-letter.jpg',
+    imageFit: 'contain',
+    imageBg: '#f6ede4',
+    buddhaAlt: 'លិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
+    shortDesc:
+      'កម្មវិធីប្រមូលបច្ច័យបង់ដីវត្តថ្មីទំហំ ១០.៧១ អេកឺ នៅ 5900 Sioux River Rd, Sioux City, IA ($50 / ម៉ែត្រការ៉េ)។',
+    fullDescription:
+      'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា សូមបិណ្ឌបាតសប្បុរសជន និងពុទ្ធបរិស័ទគ្រប់មជ្ឈដ្ឋាន ចូលរួមបច្ច័យបង់ដីវត្តថ្មី ដែលមានផ្ទះបន្ទប់គេង ២ បន្ទប់ទឹក ២ ស្រាប់ ក្នុងតម្លៃសរុប $360,000 ដោយដី ១ ម៉ែត្រការ៉េ ស្មើនឹង $50។',
+    schedule: [
+      'ទទួលបច្ច័យជារៀងរាល់ថ្ងៃ — នៅទីអារាម 5900 Sioux River Rd, Sioux City, IA 51109',
+      'តាមរយៈ Zelle / ទូរស័ព្ទ — (507) 251-2360 (ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ)',
+      'កត់ត្រាបញ្ជីកិត្តិយស — ប្រគេនបណ្ណសរសើរ និងផ្សាយមេត្តាអនុមោទនាជូនសប្បុរសជន',
+    ],
+    etiquette: 'សទ្ធា ១ ម៉ែត្រការ៉េ ស្មើនឹង $50 ឬតាមកម្លាំងសទ្ធាជ្រះថ្លារៀងៗខ្លួន។',
+  },
+  {
+    id: 'wat-masterplan-building',
+    name: 'កម្មវិធីកសាងសាលាធម្មសភា និងកុដិព្រះសង្ឃ',
+    category: 'temple',
+    categoryLabel: 'កម្មវិធីកសាងវត្ត',
+    khmerDate: 'រៀងរាល់ថ្ងៃសៅរ៍–អាទិត្យ',
+    monthBadge: 'គម្រោងកសាងវត្ត',
+    image: '/images/pagoda-masterplan.jpg',
+    buddhaAlt: 'ប្លង់មេអភិវឌ្ឍន៍វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
+    shortDesc:
+      'កម្មវិធីជួបជុំពុទ្ធបរិស័ទចុងសប្ដាហ៍ ប្រគេនភត្តាហារ រៀបចំទីធ្លាវត្ត និងរួមគំនិតកសាងសាលាធម្មសភា និងកុដិព្រះសង្ឃ។',
+    fullDescription:
+      'បន្ទាប់ពីការបង់ដីវត្តថ្មី វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា មានផែនការកសាងសាលាធម្មសភា សាលាឆាន់ កុដិព្រះសង្ឃ និងព្រះវិហារតាមប្លង់មេ 3D ដើម្បីបម្រើការប្រតិបត្តិធម៌ និងពិធីបុណ្យប្រពៃណីខ្មែរ។',
+    schedule: [
+      '០៩:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សម្អាតបរិវេណវត្ត និងទស្សនាទីតាំងកសាង',
+      '១១:០០ ថ្ងៃត្រង់ — វេរភត្តាហារប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
+      '០១:៣០ រសៀល — ពិភាក្សាផែនការកសាង និងសូត្រធម៌អនុមោទនាបុណ្យកុសល',
+    ],
+    etiquette: 'ស្វាគមន៍ពុទ្ធបរិស័ទ និងយុវជនស្ម័គ្រចិត្តចូលរួមជួយកិច្ចការវត្តរៀងរាល់ចុងសប្ដាហ៍។',
   },
   {
     id: 'thngai-sel',
@@ -472,47 +612,267 @@ export const festivals = [
   },
 ]
 
+/**
+ * កម្រងអាល់ប៊ុមរូបភាពតាមកាលបរិច្ឆេទ និងកម្មវិធី (Event Albums)
+ * អ្នកអាចបន្ថែមរូបភាពច្រើនសន្លឹកចូលក្នុងអាល់ប៊ុមនីមួយៗតាមរយៈ photos: [ ... ]
+ */
 export const galleryItems = [
   {
-    id: 'g1',
-    src: '/images/hero-pagoda.jpg',
-    title: 'ចក្ខុវិស័យព្រះវិហារ និងស្រះឈូកវត្តមហាសង្ឃាធិបតី',
-    category: 'បរិស្ថានវត្ត',
-    description: 'គម្រោងព្រះវិហារប្រពៃណីខ្មែរ អមដោយដើមឈើបៃតង និងស្រះឈូកដ៏ស្ងប់ស្ងាត់។',
-  },
-  {
-    id: 'g2',
-    src: '/images/dhamma-practice.jpg',
-    title: 'ការប្រតិបត្តិសមាធិ និងសូត្រមន្តពេលព្រឹក',
-    category: 'ការប្រតិបត្តិធម៌',
-    description: 'ព្រះសង្ឃគ្រងចីវរពណ៌ក្រហមឌិត គង់សមាធិ និងសូត្រធម៌យ៉ាងស្ងប់ស្ងាត់។',
-  },
-  {
-    id: 'g3',
-    src: '/images/buddhist-festival.jpg',
-    title: 'ពិធីដង្ហែប្រទីបក្នុងកម្មវិធីបុណ្យធំ',
-    category: 'កម្មវិធីបុណ្យ',
-    description: 'ពុទ្ធបរិស័ទជួបជុំដង្ហែទៀន និងផ្កាឈូកប្រទក្សិណដោយក្ដីជ្រះថ្លា។',
-  },
-  {
-    id: 'g4',
+    id: 'album-land-appeal',
+    date: '2026-11-15',
+    dateLabel: '១៥ វិច្ឆិកា ២០២៦',
+    dateLabelEn: 'Nov 15, 2026',
+    monthKey: '2026-11',
+    monthLabel: 'ខែវិច្ឆិកា ២០២៦',
+    monthLabelEn: 'November 2026',
+    event: 'ទិវាផ្ដួចផ្ដើម និងបង់ដីវត្តថ្មី',
+    eventEn: 'New Temple Land Appeal Launch',
+    title: 'លិខិតអំពាវនាវ ព្រះគ្រូចៅអធិការ និងទិដ្ឋភាពដីវត្តថ្មី ១០.៧១ អេកឺ',
+    titleEn: 'Official Land Appeal, Founding Abbot & 10.71-Acre Grounds',
+    category: 'ព្រះសង្ឃ និងដីវត្តថ្មី',
+    categoryEn: 'Monks & New Land',
     src: '/images/abbot.jpg',
-    title: 'ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
-    category: 'ព្រះសង្ឃ និងដីវត្តថ្មី',
-    description: 'ព្រះគ្រូចៅអធិការវត្តមហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងប្រធានហេរញ្ញិក។',
+    description:
+      'កម្រងរូបភាពព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ លិខិតអំពាវនាវផ្លូវការ និងទីតាំងដីវត្តថ្មីនៅ Sioux City, IA។',
+    descriptionEn:
+      'Photos of Founding Abbot Bhikkhu Chandaravoth Hou, the official land appeal letter, and the 10.71-acre Sioux City grounds.',
+    photos: [
+      {
+        id: 'land-1',
+        src: '/images/abbot.jpg',
+        caption: 'ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ដឹកនាំកសាងវត្តថ្មី',
+        captionEn: 'Founding Abbot Bhikkhu Phurivaddho Chandaravoth Hou',
+      },
+      {
+        id: 'land-2',
+        src: '/images/appeal-letter.jpg',
+        caption: 'លិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី ១០.៧១ អេកឺ ($360,000)',
+        captionEn: 'Official Land Fund Appeal Letter ($50/m²)',
+      },
+      {
+        id: 'land-3',
+        src: '/images/hero-pagoda.jpg',
+        caption: 'ចក្ខុវិស័យព្រះវិហារ និងស្រះឈូកវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
+        captionEn: 'Sanctuary & Lotus Pond Architectural Vision',
+      },
+      {
+        id: 'land-4',
+        src: '/images/pagoda-masterplan.jpg',
+        caption: 'ប្លង់មេអភិវឌ្ឍន៍ទីធ្លាវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
+        captionEn: 'Wat Mahasanghadhipati Masterplan Overview',
+      },
+    ],
   },
   {
-    id: 'g5',
-    src: '/images/meak-bochea.jpg',
-    title: 'សូមអនុមោទនាពិធីបុណ្យមាឃបូជា',
+    id: 'album-kathen',
+    date: '2026-11-08',
+    dateLabel: '០៨ វិច្ឆិកា ២០២៦',
+    dateLabelEn: 'Nov 08, 2026',
+    monthKey: '2026-11',
+    monthLabel: 'ខែវិច្ឆិកា ២០២៦',
+    monthLabelEn: 'November 2026',
+    event: 'បុណ្យកឋិនទានសាមគ្គី',
+    eventEn: 'Kathina Robe Offering Festival',
+    title: 'បុណ្យកឋិនទានសាមគ្គី និងដង្ហែប្រទីបបូជាព្រះរតនត្រ័យ',
+    titleEn: 'Annual Kathina Ceremony & Candlelight Procession',
     category: 'កម្មវិធីបុណ្យ',
-    description: 'ផ្ទាំងគំនូរអបអរសាទរពិធីបុណ្យមាឃបូជា ថ្ងៃ ១៥ កើត ខែមាឃ។',
+    categoryEn: 'Festivals',
+    src: '/images/kathen.jpg',
+    description:
+      'ពុទ្ធបរិស័ទជួបជុំដង្ហែអង្គកឋិនទានសាមគ្គី ប្រគេនត្រៃចីវរ និងរួមសទ្ធាបង់ដីកសាងវត្តថ្មី។',
+    descriptionEn:
+      'Devotees gathering for the Kathina procession, robe offering, and merit-making toward the new temple.',
+    photos: [
+      {
+        id: 'kathen-1',
+        src: '/images/kathen.jpg',
+        caption: 'ផ្ទាំងអបអរសាទរពិធីបុណ្យកឋិនទានសាមគ្គីវត្តមហាសង្ឃាធិបតី',
+        captionEn: 'Kathina Festival Commemorative Poster',
+      },
+      {
+        id: 'kathen-2',
+        src: '/images/buddhist-festival.jpg',
+        caption: 'ពុទ្ធបរិស័ទដង្ហែទៀន និងផ្កាឈូកប្រទក្សិណនាពេលល្ងាច',
+        captionEn: 'Evening Candlelight & Lotus Circumambulation',
+      },
+      {
+        id: 'kathen-3',
+        src: '/images/buddha-1.jpg',
+        caption: 'ព្រះពុទ្ធបដិមា និងគ្រឿងសក្ការៈបូជាក្នុងសាលាបុណ្យ',
+        captionEn: 'Sacred Buddha Shrine Prepared for Merit-Making',
+      },
+      {
+        id: 'kathen-4',
+        src: '/images/buddha-2.jpg',
+        caption: 'សកម្មភាពបូជាផ្កាឈូក និងធូបទៀនក្នុងពិធីបុណ្យ',
+        captionEn: 'Lotus & Incense Offering Ceremony',
+      },
+    ],
   },
   {
-    id: 'g6',
-    src: '/images/appeal-letter.jpg',
-    title: 'លិខិតអំពាវនាវ និងរូបភាពដីវត្តថ្មី ១០.៧១ អេកឺ',
-    category: 'ព្រះសង្ឃ និងដីវត្តថ្មី',
-    description: 'ឯកសារផ្លូវការ និងទិដ្ឋភាពដី-ផ្ទះវត្តថ្មីនៅ 5900 Sioux River Rd, Sioux City, IA 51109។',
+    id: 'album-pchum-ben',
+    date: '2026-10-10',
+    dateLabel: '១០ តុលា ២០២៦',
+    dateLabelEn: 'Oct 10, 2026',
+    monthKey: '2026-10',
+    monthLabel: 'ខែតុលា ២០២៦',
+    monthLabelEn: 'October 2026',
+    event: 'បុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ',
+    eventEn: 'Pchum Ben Ancestors Festival',
+    title: 'ពិធីបុណ្យកាន់បិណ្ឌ ភ្ជុំបិណ្ឌ និងឧទ្ទិសកុសលជូនបុព្វការីជន',
+    titleEn: 'Pchum Ben Offering & Ancestor Dedication Ceremonies',
+    category: 'កម្មវិធីបុណ្យ',
+    categoryEn: 'Festivals',
+    src: '/images/pchum-ben.jpg',
+    description:
+      'កម្រងទិដ្ឋភាពបុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ រាប់បាត្រ ប្រគេនចង្ហាន់ និងបង្សុកូលឧទ្ទិសមហាកុសល។',
+    descriptionEn:
+      'Alms-round, Bangsokol chanting, and merit dedication for ancestors during Pchum Ben.',
+    photos: [
+      {
+        id: 'pchum-1',
+        src: '/images/pchum-ben.jpg',
+        caption: 'អបអរសាទរពិធីបុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌប្រពៃណីខ្មែរ',
+        captionEn: 'Khmer Traditional Pchum Ben Banner',
+      },
+      {
+        id: 'pchum-2',
+        src: '/images/buddhist-festival.jpg',
+        caption: 'ពុទ្ធបរិស័ទអុជទៀនធូប និងដង្ហែប្រទក្សិណឧទ្ទិសកុសល',
+        captionEn: 'Community Gathering & Evening Prayer Procession',
+      },
+      {
+        id: 'pchum-3',
+        src: '/images/buddha-3.jpg',
+        caption: 'ទីសក្ការៈព្រះរតនត្រ័យនាថ្ងៃភ្ជុំបិណ្ឌធំ',
+        captionEn: 'Main Sanctuary Shrine on Pchum Ben Day',
+      },
+    ],
+  },
+  {
+    id: 'album-dhamma-retreat',
+    date: '2026-09-20',
+    dateLabel: '២០ កញ្ញា ២០២៦',
+    dateLabelEn: 'Sep 20, 2026',
+    monthKey: '2026-09',
+    monthLabel: 'ខែកញ្ញា ២០២៦',
+    monthLabelEn: 'September 2026',
+    event: 'វគ្គសមាធិ និងសូត្រមន្តថ្ងៃសីល',
+    eventEn: 'Holy Day Meditation & Chanting',
+    title: 'ការប្រតិបត្តិសមាធិ សមាទានសីល និងសូត្រមន្តពេលព្រឹក-ល្ងាច',
+    titleEn: 'Daily Chanting, Precepts & Mindfulness Meditation',
+    category: 'ការប្រតិបត្តិធម៌',
+    categoryEn: 'Dhamma Practice',
+    src: '/images/dhamma-practice.jpg',
+    description:
+      'ព្រះសង្ឃ និងឧបាសក ឧបាសិកាជួបជុំសមាទានសីល ស្ដាប់ធម្មទេសនា និងចម្រើនអានាបានស្សតិកម្មដ្ឋាន។',
+    descriptionEn:
+      'Monks and devotees practicing mindfulness breathing, Paritta chanting, and Dhamma reflection.',
+    photos: [
+      {
+        id: 'dhamma-1',
+        src: '/images/dhamma-practice.jpg',
+        caption: 'ព្រះសង្ឃគង់សមាធិ និងសូត្រធម៌នមស្ការពេលព្រឹក',
+        captionEn: 'Morning Monastic Chanting & Meditation',
+      },
+      {
+        id: 'dhamma-2',
+        src: '/images/buddha-6.jpg',
+        caption: 'ព្រះពុទ្ធរូបមាស និងភាពស្ងប់ស្ងាត់នាថ្ងៃសីល',
+        captionEn: 'Golden Buddha Statue on Monthly Holy Day',
+      },
+      {
+        id: 'dhamma-3',
+        src: '/images/buddha-4.jpg',
+        caption: 'ការរៀបចំទីធ្លាភាវនា និងតាំងសមាធិ',
+        captionEn: 'Contemplative Sanctuary Corner',
+      },
+      {
+        id: 'dhamma-4',
+        src: '/images/buddha-5.jpg',
+        caption: 'បរិយាកាសសន្តិភាពផ្លូវចិត្តក្នុងសាលាធម្មសភា',
+        captionEn: 'Peaceful Dhamma Hall Atmosphere',
+      },
+    ],
+  },
+  {
+    id: 'album-annual-sacred',
+    date: '2026-05-12',
+    dateLabel: '១២ ឧសភា ២០២៦',
+    dateLabelEn: 'May 12, 2026',
+    monthKey: '2026-05',
+    monthLabel: 'ខែឧសភា ២០២៦',
+    monthLabelEn: 'May 2026',
+    event: 'វិសាខបូជា ចូលឆ្នាំខ្មែរ និងមាឃបូជា',
+    eventEn: 'Visak, Khmer New Year & Meak Bochea',
+    title: 'កម្រងបុណ្យធំប្រចាំឆ្នាំ៖ វិសាខបូជា ចូលឆ្នាំថ្មី និងមាឃបូជា',
+    titleEn: 'Major Annual Ceremonies: Visak, New Year & Meak Bochea',
+    category: 'កម្មវិធីបុណ្យ',
+    categoryEn: 'Festivals',
+    src: '/images/visak-bochea.jpg',
+    description:
+      'ប្រមូលផ្ដុំរូបភាព និងផ្ទាំងអនុមោទនាពិធីបុណ្យពុទ្ធសាសនា និងប្រពៃណីជាតិធំៗប្រចាំឆ្នាំ។',
+    descriptionEn:
+      'Collection of sacred annual Khmer Buddhist festivals celebrated with the Iowa community.',
+    photos: [
+      {
+        id: 'annual-1',
+        src: '/images/visak-bochea.jpg',
+        caption: 'ពិធីបុណ្យវិសាខបូជា — រំឭកថ្ងៃប្រសូត ត្រាស់ដឹង និងបរិនិព្វាន',
+        captionEn: 'Visak Bochea Sacred Triple-Event Commemoration',
+      },
+      {
+        id: 'annual-2',
+        src: '/images/khmer-new-year.jpg',
+        caption: 'បុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរនៅវត្តមហាសង្ឃាធិបតី',
+        captionEn: 'Khmer New Year Celebration at the Monastery',
+      },
+      {
+        id: 'annual-3',
+        src: '/images/meak-bochea.jpg',
+        caption: 'ពិធីបុណ្យមាឃបូជា — ថ្ងៃ ១៥ កើត ខែមាឃ',
+        captionEn: 'Meak Bochea Day Celebration',
+      },
+    ],
+  },
+  {
+    id: 'album-sanctuary-vision',
+    date: '2026-04-15',
+    dateLabel: '១៥ មេសា ២០២៦',
+    dateLabelEn: 'Apr 15, 2026',
+    monthKey: '2026-04',
+    monthLabel: 'ខែមេសា ២០២៦',
+    monthLabelEn: 'April 2026',
+    event: 'ចក្ខុវិស័យបរិស្ថានវត្ត ១០.៧១ អេកឺ',
+    eventEn: '10.71-Acre Sanctuary Masterplan',
+    title: 'ចក្ខុវិស័យព្រះវិហារ ស្រះឈូក និងបរិស្ថានបៃតងវត្តអាយអូវ៉ា',
+    titleEn: 'Golden Vihear, Lotus Pond & Green Sanctuary Vision',
+    category: 'បរិស្ថានវត្ត',
+    categoryEn: 'Environment',
+    src: '/images/hero-pagoda.jpg',
+    description:
+      'ទស្សនាទិដ្ឋភាពស្ថាបត្យកម្មប្រពៃណីខ្មែរ ប្លង់មេ 3D និងធម្មជាតិបៃតងជុំវិញទីអារាម 5900 Sioux River Rd។',
+    descriptionEn:
+      'Khmer architectural concept, 3D masterplan, and serene green grounds along Sioux River Rd.',
+    photos: [
+      {
+        id: 'env-1',
+        src: '/images/hero-pagoda.jpg',
+        caption: 'ទិដ្ឋភាពព្រះវិហារមាសអមដោយដើមឈើ និងស្រះឈូក',
+        captionEn: 'Golden Vihear Surrounded by Lotus Pond',
+      },
+      {
+        id: 'env-2',
+        src: '/images/pagoda-masterplan.jpg',
+        caption: 'ប្លង់មេអភិវឌ្ឍន៍ព្រះវិហារ សាលាធម្មសភា និងសួនសមាធិ',
+        captionEn: '3D Temple Grounds & Meditation Garden Layout',
+      },
+      {
+        id: 'env-3',
+        src: '/images/buddha-6.jpg',
+        caption: 'ព្រះពុទ្ធរូបមាសជាទីគោរពសក្ការៈក្នុងព្រះវិហារ',
+        captionEn: 'Main Sanctuary Golden Buddha',
+      },
+    ],
   },
 ]

@@ -29,7 +29,7 @@ const { t } = useI18n()
 
 const featuredQuote = dhammaQuotes[0]
 const keySchedule = dailySchedule.filter((_, idx) => [1, 3, 4, 5].includes(idx))
-const annualFestivals = festivals.filter((f) => f.category === 'annual')
+const annualFestivals = festivals.filter((f) => f.category === 'annual' || f.category === 'temple')
 const marqueeFestivals = [...annualFestivals, ...annualFestivals]
 
 const progressPercent = computed(() =>
