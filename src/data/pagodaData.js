@@ -94,7 +94,9 @@ export const donationData = {
       "date": "2026-12-09",
       "dateLabel": "០៩ ធ្នូ ២០២៦",
       "photos": [
-        "/images/donors/donor-04-1.jpg"
+        "/images/donors/donor-04-1.jpg",
+        "/images/donors/donor-04-2.jpg"
+
       ]
     },
     {
@@ -1503,6 +1505,12 @@ export const galleryItems = [
       {
         "id": "donor-04-1",
         "src": "/images/donors/donor-04-1.jpg",
+        "caption": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា (Minnesota) — ឧបត្ថម្ភ $5,000",
+        "captionEn": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា • Minnesota — Donated $5,000"
+      },
+      {
+        "id": "donor-04-1",
+        "src": "/images/donors/donor-04-2.jpg",
         "caption": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា (Minnesota) — ឧបត្ថម្ភ $5,000",
         "captionEn": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា • Minnesota — Donated $5,000"
       }
