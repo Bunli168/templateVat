@@ -18,6 +18,9 @@ import {
   Plus,
   MapPin,
   ShieldCheck,
+  ChevronLeft,
+  ChevronRight,
+  Images,
 } from 'lucide-vue-next'
 import { donationData, abbotData } from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
@@ -96,6 +99,38 @@ const activePhotoIdx = ref(0)
 const zoomPhoto = ref(null)
 const selectedSqm = ref(2)
 const copiedKey = ref('')
+const donorFilter = ref('all')
+const donorPhotoIndex = ref({})
+
+const KH_DIGITS = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩']
+const toKhDigits = (val) => String(val).replace(/[0-9]/g, (d) => KH_DIGITS[Number(d)])
+
+const totalDonorCount = computed(() => donationData.honorRoll.length)
+const photoDonorCount = computed(() => donationData.honorRoll.filter((d) => d.photos?.length).length)
+const recordedTotalAmount = computed(() => {
+  const sum = donationData.honorRoll.reduce((acc, d) => acc + (d.amountValue || 0), 0)
+  return `$${sum.toLocaleString('en-US')}`
+})
+
+const filteredDonors = computed(() => {
+  const list = donationData.honorRoll
+  if (donorFilter.value === 'photos') {
+    return list.filter((d) => d.photos?.length > 0)
+  }
+  if (donorFilter.value === 'top') {
+    return [...list].sort((a, b) => (b.amountValue || 0) - (a.amountValue || 0))
+  }
+  return list
+})
+
+const getActiveDonorPhotoIdx = (donor) => {
+  const idx = donorPhotoIndex.value[donor.id] || 0
+  return donor.photos && idx < donor.photos.length ? idx : 0
+}
+
+const setDonorPhoto = (donorId, idx) => {
+  donorPhotoIndex.value = { ...donorPhotoIndex.value, [donorId]: idx }
+}
 
 const activePhoto = computed(() => showcasePhotos[activePhotoIdx.value])
 const safeSqm = computed(() => Math.max(1, Math.min(5000, Number(selectedSqm.value) || 1)))
@@ -118,6 +153,31 @@ const openZoom = (photo) => {
 
 const openAppealLetter = () => {
   openZoom(showcasePhotos[2])
+}
+
+const openDonorPhoto = (donor, explicitIdx = null) => {
+  const photos = donor.photos || []
+  if (!photos.length) return
+  const photoIdx = explicitIdx !== null ? explicitIdx : getActiveDonorPhotoIdx(donor)
+  openZoom({
+    src: photos[photoIdx],
+    photos,
+    photoIdx,
+    label: donor.name,
+    labelEn: donor.name,
+    caption: `${donor.amount} • ${donor.note}${donor.dateLabel ? ` (${donor.dateLabel})` : ''}`,
+  })
+}
+
+const stepZoomPhoto = (delta) => {
+  if (!zoomPhoto.value?.photos?.length) return
+  const total = zoomPhoto.value.photos.length
+  const nextIdx = (zoomPhoto.value.photoIdx + delta + total) % total
+  zoomPhoto.value = {
+    ...zoomPhoto.value,
+    photoIdx: nextIdx,
+    src: zoomPhoto.value.photos[nextIdx],
+  }
 }
 
 const closeZoom = () => {
@@ -152,8 +212,13 @@ const copyText = async (key, text) => {
 }
 
 const handleKeydown = (e) => {
-  if (e.key === 'Escape' && zoomPhoto.value) {
+  if (!zoomPhoto.value) return
+  if (e.key === 'Escape') {
     closeZoom()
+  } else if (zoomPhoto.value.photos?.length > 1 && e.key === 'ArrowLeft') {
+    stepZoomPhoto(-1)
+  } else if (zoomPhoto.value.photos?.length > 1 && e.key === 'ArrowRight') {
+    stepZoomPhoto(1)
   }
 }
 
@@ -612,7 +677,7 @@ onUnmounted(() => {
               <span>{{ t('សូមអនុមោទនាបុណ្យកុសល', 'With Deep Gratitude') }}</span>
             </span>
             <h2 class="editorial-title">
-              {{ t('បញ្ជីនាមសប្បុរសជនឧបត្ថម្ភដីវត្តថ្មី', 'Founding Donors Honor Roll') }}
+              {{ t('សប្បុរសជនអ្នកចូលរួមកសាង និងជាវដីវត្តថ្មី', 'Founding Donors & Contributors') }}
             </h2>
           </div>
           <p class="editorial-note">
@@ -625,14 +690,117 @@ onUnmounted(() => {
           </p>
         </div>
 
+        <div class="honor-toolbar">
+          <div class="honor-filters" role="group" aria-label="ច្រោះបញ្ជីសប្បុរសជន">
+            <button
+              type="button"
+              class="honor-filter-pill"
+              :class="{ 'honor-filter-pill--active': donorFilter === 'all' }"
+              @click="donorFilter = 'all'"
+            >
+              <span>{{ t(`ទាំងអស់ (${toKhDigits(totalDonorCount)} គ្រួសារ)`, `All (${totalDonorCount} Families)`) }}</span>
+            </button>
+            <button
+              type="button"
+              class="honor-filter-pill"
+              :class="{ 'honor-filter-pill--active': donorFilter === 'photos' }"
+              @click="donorFilter = 'photos'"
+            >
+              <Images :size="14" />
+              <span>{{ t(`មានរូបភាពគ្រួសារ (${toKhDigits(photoDonorCount)})`, `With Family Photos (${photoDonorCount})`) }}</span>
+            </button>
+            <button
+              type="button"
+              class="honor-filter-pill"
+              :class="{ 'honor-filter-pill--active': donorFilter === 'top' }"
+              @click="donorFilter = 'top'"
+            >
+              <Award :size="14" />
+              <span>{{ t('ថវិកាខ្ពស់បំផុត', 'Top Contributors') }}</span>
+            </button>
+          </div>
+
+          <div class="honor-tally">
+            <span>{{ t('សរុបក្នុងបញ្ជីនេះ៖', 'Listed Total:') }}</span>
+            <strong>{{ recordedTotalAmount }}</strong>
+          </div>
+        </div>
+
         <div class="honor-grid">
-          <article v-for="(donor, index) in donationData.honorRoll" :key="donor.name" class="honor-item">
-            <div class="honor-item__top">
-              <span class="honor-rank">#{{ index + 1 }}</span>
-              <span class="honor-note">{{ donor.note }}</span>
+          <article
+            v-for="(donor, index) in filteredDonors"
+            :key="donor.id || donor.name"
+            class="honor-item"
+            :class="{ 'honor-item--no-photo': !donor.photos?.length }"
+          >
+            <!-- Real Family Photo Header (only when family photo exists) -->
+            <template v-if="donor.photos?.length">
+              <button
+                type="button"
+                class="honor-media"
+                :aria-label="`ពង្រីករូបភាព៖ ${donor.name}`"
+                @click="openDonorPhoto(donor)"
+              >
+                <img
+                  :src="donor.photos[getActiveDonorPhotoIdx(donor)]"
+                  :alt="donor.name"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="honor-rank">#{{ index + 1 }}</span>
+                <span v-if="donor.photos.length > 1" class="honor-photo-count">
+                  {{ toKhDigits(donor.photos.length) }} {{ t('រូប', 'photos') }}
+                </span>
+                <span class="honor-zoom-hint" aria-hidden="true">
+                  <Maximize2 :size="14" />
+                </span>
+                <span class="honor-amount-badge">{{ donor.amount }}</span>
+              </button>
+
+              <div v-if="donor.photos.length > 1" class="honor-media-dots">
+                <button
+                  v-for="(_, pIdx) in donor.photos"
+                  :key="pIdx"
+                  type="button"
+                  class="honor-dot-btn"
+                  :class="{ 'honor-dot-btn--active': getActiveDonorPhotoIdx(donor) === pIdx }"
+                  @click="setDonorPhoto(donor.id, pIdx)"
+                >
+                  {{ t(`រូប ${toKhDigits(pIdx + 1)}`, `Photo ${pIdx + 1}`) }}
+                </button>
+              </div>
+            </template>
+
+            <!-- Clean Merit Header (when no family photo exists — NO white paper card) -->
+            <div v-else class="honor-crest-head">
+              <div class="honor-crest-left">
+                <img src="/images/wat-logo.png" alt="" class="honor-crest-logo" width="32" height="32" />
+                <span class="honor-rank honor-rank--inline">#{{ index + 1 }}</span>
+              </div>
+              <span v-if="donor.dateLabel" class="honor-date">{{ donor.dateLabel }}</span>
             </div>
-            <strong class="honor-amount">{{ donor.amount }}</strong>
-            <p class="honor-name">{{ donor.name }}</p>
+
+            <div class="honor-body">
+              <div class="honor-item__top">
+                <span class="honor-note">{{ donor.note }}</span>
+                <span v-if="donor.photos?.length && donor.dateLabel" class="honor-date">{{ donor.dateLabel }}</span>
+              </div>
+              <strong class="honor-amount">{{ donor.amount }}</strong>
+              <p class="honor-name">{{ donor.name }}</p>
+
+              <div v-if="donor.photos?.length" class="honor-actions">
+                <button type="button" class="honor-action-btn" @click="openDonorPhoto(donor)">
+                  <Maximize2 :size="13" />
+                  <span>
+                    {{
+                      donor.photos.length > 1
+                        ? t(`មើលរូបភាព (${toKhDigits(donor.photos.length)})`, `View Photos (${donor.photos.length})`)
+                        : t('មើលរូបភាព', 'View Photo')
+                    }}
+                  </span>
+                </button>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -652,8 +820,23 @@ onUnmounted(() => {
           </button>
           <img :src="zoomPhoto.src" :alt="zoomPhoto.label" class="zoom-img" />
           <div class="zoom-info">
-            <strong>{{ t(zoomPhoto.label, zoomPhoto.labelEn) }}</strong>
-            <p>{{ zoomPhoto.caption }}</p>
+            <div class="zoom-info__row">
+              <div>
+                <strong>{{ t(zoomPhoto.label, zoomPhoto.labelEn) }}</strong>
+                <p>{{ zoomPhoto.caption }}</p>
+              </div>
+              <div v-if="zoomPhoto.photos?.length > 1" class="zoom-nav">
+                <button type="button" class="zoom-nav-btn" aria-label="រូបមុន" @click="stepZoomPhoto(-1)">
+                  <ChevronLeft :size="18" />
+                </button>
+                <span class="zoom-nav-count">
+                  {{ zoomPhoto.photoIdx + 1 }} / {{ zoomPhoto.photos.length }}
+                </span>
+                <button type="button" class="zoom-nav-btn" aria-label="រូបបន្ទាប់" @click="stepZoomPhoto(1)">
+                  <ChevronRight :size="18" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1658,15 +1841,74 @@ onUnmounted(() => {
 /* =========================================================
    4. FOUNDING DONORS HONOR ROLL
    ========================================================= */
+.honor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.honor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.honor-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 153, 0.28);
+  background: rgba(255, 245, 235, 0.05);
+  color: #fff4e8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.honor-filter-pill:hover {
+  border-color: rgba(255, 214, 153, 0.55);
+  background: rgba(255, 214, 153, 0.12);
+}
+
+.honor-filter-pill--active {
+  background: linear-gradient(135deg, var(--gold-300) 0%, #e8a428 100%);
+  border-color: var(--gold-300);
+  color: #240802;
+}
+
+.honor-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(232, 99, 10, 0.16);
+  border: 1px solid rgba(255, 208, 138, 0.3);
+  font-size: 0.82rem;
+  color: #ffe7c2;
+}
+
+.honor-tally strong {
+  color: var(--gold-300);
+  font-size: 0.96rem;
+}
+
 .honor-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
   margin-bottom: 24px;
 }
 
 .honor-item {
-  padding: 22px 22px 24px;
+  padding: 0;
+  overflow: hidden;
   border-radius: 22px;
   background:
     radial-gradient(circle at 90% 10%, rgba(255, 208, 138, 0.1) 0%, transparent 55%),
@@ -1674,8 +1916,13 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 214, 153, 0.2);
   display: flex;
   flex-direction: column;
-  gap: 10px;
   transition: transform 0.24s ease, border-color 0.24s ease;
+}
+
+.honor-item--no-photo {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 208, 138, 0.08) 0%, transparent 60%),
+    rgba(255, 245, 235, 0.035);
 }
 
 .honor-item:hover {
@@ -1683,25 +1930,169 @@ onUnmounted(() => {
   border-color: rgba(255, 214, 153, 0.45);
 }
 
+.honor-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: #1c0702;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.honor-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.honor-item:hover .honor-media img {
+  transform: scale(1.04);
+}
+
+.honor-rank {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  min-width: 30px;
+  height: 30px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  background: rgba(28, 7, 2, 0.82);
+  border: 1px solid rgba(255, 208, 138, 0.55);
+  color: var(--gold-300);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.honor-rank--inline {
+  position: static;
+}
+
+.honor-photo-count {
+  position: absolute;
+  top: 12px;
+  right: 48px;
+  height: 30px;
+  padding-inline: 10px;
+  border-radius: 9999px;
+  background: rgba(28, 7, 2, 0.78);
+  border: 1px solid rgba(255, 208, 138, 0.38);
+  color: #ffe7c2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+
+.honor-amount-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(28, 7, 2, 0.88);
+  border: 1px solid rgba(255, 208, 138, 0.65);
+  color: var(--gold-300);
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.honor-zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(28, 7, 2, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.honor-media:hover .honor-zoom-hint {
+  background: var(--robe-500);
+  opacity: 1;
+}
+
+.honor-media-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 18px 0;
+}
+
+.honor-dot-btn {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 153, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.honor-dot-btn--active,
+.honor-dot-btn:hover {
+  background: rgba(255, 208, 138, 0.18);
+  border-color: rgba(255, 208, 138, 0.55);
+  color: var(--gold-300);
+}
+
+.honor-crest-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px 0;
+}
+
+.honor-crest-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.honor-crest-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.honor-body {
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
 .honor-item__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-}
-
-.honor-rank {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: rgba(255, 208, 138, 0.15);
-  border: 1px solid rgba(255, 208, 138, 0.35);
-  color: var(--gold-300);
-  font-size: 0.74rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .honor-note {
@@ -1715,6 +2106,13 @@ onUnmounted(() => {
   text-overflow: ellipsis;
 }
 
+.honor-date {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .honor-amount {
   font-family: var(--font-heading);
   font-size: 1.55rem;
@@ -1723,9 +2121,50 @@ onUnmounted(() => {
 }
 
 .honor-name {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: #ffffff;
   line-height: 1.65;
+  flex: 1;
+}
+
+.honor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.honor-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 214, 153, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff4e8;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.honor-action-btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #170602;
+}
+
+.honor-action-btn--gold {
+  background: rgba(232, 99, 10, 0.2);
+  border-color: rgba(255, 208, 138, 0.42);
+  color: var(--gold-300);
+}
+
+.honor-action-btn--gold:hover {
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+  color: #170602;
 }
 
 .location-footnote {
@@ -1797,6 +2236,13 @@ onUnmounted(() => {
   padding: 18px 24px 22px;
 }
 
+.zoom-info__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .zoom-info strong {
   display: block;
   color: var(--gold-300);
@@ -1806,6 +2252,41 @@ onUnmounted(() => {
 .zoom-info p {
   font-size: 0.92rem;
   color: var(--text-secondary);
+}
+
+.zoom-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.zoom-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 214, 153, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.zoom-nav-btn:hover {
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+  color: #170602;
+}
+
+.zoom-nav-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-300);
+  min-width: 42px;
+  text-align: center;
 }
 
 .photo-fade-enter-active,

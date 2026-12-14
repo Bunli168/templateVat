@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <radialGradient id="maroonBg" cx="50%" cy="44%" r="56%">
+      <stop offset="0%" stop-color="#7D141E" />
+      <stop offset="62%" stop-color="#5C0E14" />
+      <stop offset="100%" stop-color="#3C060B" />
+    </radialGradient>
+
+    <linearGradient id="goldBright" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C4" />
+      <stop offset="48%" stop-color="#F2C14B" />
+      <stop offset="100%" stop-color="#C48514" />
+    </linearGradient>
+
+    <linearGradient id="goldDeep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6CE66" />
+      <stop offset="100%" stop-color="#A86B0C" />
+    </linearGradient>
+
+    <linearGradient id="lotusCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E2" />
+      <stop offset="55%" stop-color="#F2C768" />
+      <stop offset="100%" stop-color="#C98820" />
+    </linearGradient>
+
+    <path id="topTextArc" d="M 218,470 A 282,282 0 0,1 782,470" />
+
+    <!-- Side-only mirrored ornament: top crown flanking leaves (center spire drawn seamlessly below) -->
+    <g id="crown-wing">
+      <path
+        d="M 488,92 C 464,84 442,93 430,112 C 446,110 462,113 476,121 C 484,113 489,103 488,92 Z"
+        fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.8" stroke-linejoin="round"
+      />
+      <path
+        d="M 454,106 C 430,104 410,114 398,128 C 416,125 434,126 448,131 L 474,122 Z"
+        fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.5" stroke-linejoin="round"
+      />
+    </g>
+
+    <!-- Side-only mirrored temple columns & roof chofa tips -->
+    <g id="pillars-half">
+      <rect x="352" y="518" width="15" height="56" fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.4" />
+      <rect x="394" y="518" width="15" height="56" fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.4" />
+      <rect x="436" y="518" width="14" height="56" fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.4" />
+    </g>
+
+    <!-- Side-only lotus petals (center petal drawn seamlessly) -->
+    <g id="lotus-wing">
+      <!-- Back row pointed petals -->
+      <path d="M 464,600 C 444,616 436,638 446,654 L 478,648 C 482,630 476,612 464,600 Z"
+            fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M 412,598 C 390,614 382,638 394,654 L 434,648 C 436,628 428,610 412,598 Z"
+            fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M 358,596 C 334,612 328,634 340,650 L 384,646 C 384,626 374,608 358,596 Z"
+            fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.4" stroke-linejoin="round" />
+      <!-- Front row sharp Khmer lotus petals -->
+      <path d="M 442,596 C 422,616 418,642 430,660 C 448,660 464,658 476,657 C 470,636 458,614 442,596 Z"
+            fill="url(#lotusCream)" stroke="#3A060B" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M 384,598 C 362,616 358,640 374,659 C 396,659 414,658 428,657 C 418,636 404,616 384,598 Z"
+            fill="url(#lotusCream)" stroke="#3A060B" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M 326,598 C 302,612 300,636 318,654 C 340,656 358,656 372,656 C 360,634 344,614 326,598 Z"
+            fill="url(#lotusCream)" stroke="#3A060B" stroke-width="2.8" stroke-linejoin="round" />
+    </g>
+
+    <!-- Traditional Khmer Kbach Phni Phleung (flame-leaf scroll) flanking seal -->
+    <g id="kbach-side-half">
+      <path
+        d="M 140,516 C 122,538 114,568 124,596 C 110,582 104,562 108,540 C 90,568 88,604 106,634 C 92,626 84,612 82,594 C 70,626 78,664 106,688 C 94,686 84,680 76,670 C 82,700 104,722 134,728 C 154,718 168,704 176,688 C 154,688 140,674 136,654 C 148,658 160,654 166,644 C 146,638 136,618 140,596 C 148,602 158,602 164,596 C 148,582 140,554 140,516 Z"
+        fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+      />
+      <path
+        d="M 118,690 C 126,668 124,642 114,618"
+        fill="none" stroke="#8F5508" stroke-width="2.4" stroke-linecap="round"
+      />
+      <path
+        d="M 136,650 C 128,628 126,604 128,576"
+        fill="none" stroke="#8F5508" stroke-width="2" stroke-linecap="round"
+      />
+    </g>
+
+    <!-- Side-only bottom lotus pendant petals -->
+    <g id="bottom-lotus-wing">
+      <path d="M 480,850 C 454,864 442,888 448,914 C 464,906 476,892 484,876 Z"
+            fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M 454,850 C 424,856 404,874 400,898 C 420,892 438,880 452,864 Z"
+            fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.6" stroke-linejoin="round" />
+    </g>
+  </defs>
+
+  <!-- Clean white background artboard -->
+  <rect width="1000" height="1000" fill="#FFFFFF" />
+
+  <!-- Outer Circular Crest Base -->
+  <circle cx="500" cy="470" r="362" fill="url(#maroonBg)" stroke="#3A060B" stroke-width="5" />
+  <circle cx="500" cy="470" r="354" fill="none" stroke="url(#goldBright)" stroke-width="7" />
+  <circle cx="500" cy="470" r="340" fill="none" stroke="#C68816" stroke-width="2.5" />
+  <circle cx="500" cy="470" r="316" fill="none" stroke="url(#goldBright)" stroke-width="4" />
+
+  <!-- Exact 48-bead Khmer ring -->
+  <g fill="#FCE397">
+    <circle cx="500.0" cy="142.0" r="4.2" />
+    <circle cx="542.8" cy="144.8" r="4.2" />
+    <circle cx="584.9" cy="153.2" r="4.2" />
+    <circle cx="625.5" cy="167.0" r="4.2" />
+    <circle cx="664.0" cy="185.9" r="4.2" />
+    <circle cx="699.7" cy="209.8" r="4.2" />
+    <circle cx="731.9" cy="238.1" r="4.2" />
+    <circle cx="760.2" cy="270.3" r="4.2" />
+    <circle cx="784.1" cy="306.0" r="4.2" />
+    <circle cx="803.0" cy="344.5" r="4.2" />
+    <circle cx="816.8" cy="385.1" r="4.2" />
+    <circle cx="825.2" cy="427.2" r="4.2" />
+    <circle cx="828.0" cy="470.0" r="4.2" />
+    <circle cx="825.2" cy="512.8" r="4.2" />
+    <circle cx="816.8" cy="554.9" r="4.2" />
+    <circle cx="803.0" cy="595.5" r="4.2" />
+    <circle cx="784.1" cy="634.0" r="4.2" />
+    <circle cx="760.2" cy="669.7" r="4.2" />
+    <circle cx="731.9" cy="701.9" r="4.2" />
+    <circle cx="699.7" cy="730.2" r="4.2" />
+    <circle cx="664.0" cy="754.1" r="4.2" />
+    <circle cx="625.5" cy="773.0" r="4.2" />
+    <circle cx="584.9" cy="786.8" r="4.2" />
+    <circle cx="542.8" cy="795.2" r="4.2" />
+    <circle cx="500.0" cy="798.0" r="4.2" />
+    <circle cx="457.2" cy="795.2" r="4.2" />
+    <circle cx="415.1" cy="786.8" r="4.2" />
+    <circle cx="374.5" cy="773.0" r="4.2" />
+    <circle cx="336.0" cy="754.1" r="4.2" />
+    <circle cx="300.3" cy="730.2" r="4.2" />
+    <circle cx="268.1" cy="701.9" r="4.2" />
+    <circle cx="239.8" cy="669.7" r="4.2" />
+    <circle cx="215.9" cy="634.0" r="4.2" />
+    <circle cx="197.0" cy="595.5" r="4.2" />
+    <circle cx="183.2" cy="554.9" r="4.2" />
+    <circle cx="174.8" cy="512.8" r="4.2" />
+    <circle cx="172.0" cy="470.0" r="4.2" />
+    <circle cx="174.8" cy="427.2" r="4.2" />
+    <circle cx="183.2" cy="385.1" r="4.2" />
+    <circle cx="197.0" cy="344.5" r="4.2" />
+    <circle cx="215.9" cy="306.0" r="4.2" />
+    <circle cx="239.8" cy="270.3" r="4.2" />
+    <circle cx="268.1" cy="238.1" r="4.2" />
+    <circle cx="300.3" cy="209.8" r="4.2" />
+    <circle cx="336.0" cy="185.9" r="4.2" />
+    <circle cx="374.5" cy="167.0" r="4.2" />
+    <circle cx="415.1" cy="153.2" r="4.2" />
+    <circle cx="457.2" cy="144.8" r="4.2" />
+  </g>
+
+  <!-- 24-ray sacred gold aura -->
+  <g stroke="#F4C44E" stroke-width="1.4" opacity="0.20">
+    <line x1="500.0" y1="380.0" x2="500.0" y2="145.0" />
+    <line x1="515.5" y1="382.0" x2="576.4" y2="155.1" />
+    <line x1="530.0" y1="388.0" x2="647.5" y2="184.5" />
+    <line x1="542.4" y1="397.6" x2="708.6" y2="231.4" />
+    <line x1="552.0" y1="410.0" x2="755.5" y2="292.5" />
+    <line x1="558.0" y1="424.5" x2="784.9" y2="363.6" />
+    <line x1="560.0" y1="440.0" x2="795.0" y2="440.0" />
+    <line x1="558.0" y1="455.5" x2="784.9" y2="516.4" />
+    <line x1="552.0" y1="470.0" x2="755.5" y2="587.5" />
+    <line x1="542.4" y1="482.4" x2="708.6" y2="648.6" />
+    <line x1="530.0" y1="492.0" x2="647.5" y2="695.5" />
+    <line x1="515.5" y1="498.0" x2="576.4" y2="724.9" />
+    <line x1="500.0" y1="500.0" x2="500.0" y2="735.0" />
+    <line x1="484.5" y1="498.0" x2="423.6" y2="724.9" />
+    <line x1="470.0" y1="492.0" x2="352.5" y2="695.5" />
+    <line x1="457.6" y1="482.4" x2="291.4" y2="648.6" />
+    <line x1="448.0" y1="470.0" x2="244.5" y2="587.5" />
+    <line x1="442.0" y1="455.5" x2="215.1" y2="516.4" />
+    <line x1="440.0" y1="440.0" x2="205.0" y2="440.0" />
+    <line x1="442.0" y1="424.5" x2="215.1" y2="363.6" />
+    <line x1="448.0" y1="410.0" x2="244.5" y2="292.5" />
+    <line x1="457.6" y1="397.6" x2="291.4" y2="231.4" />
+    <line x1="470.0" y1="388.0" x2="352.5" y2="184.5" />
+    <line x1="484.5" y1="382.0" x2="423.6" y2="155.1" />
+  </g>
+
+  <circle cx="500" cy="465" r="245" fill="none" stroke="#F4C44E" stroke-width="1.5" opacity="0.30" />
+
+  <!-- Top curved English subtitle -->
+  <text fill="#FCE397" font-family="'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4.5">
+    <textPath href="#topTextArc" startOffset="50%" text-anchor="middle">WAT MAHASANGHADHIPATI • IOWA</textPath>
+  </text>
+
+  <!-- Top Khmer Crown Finial (wings + seamless center spire) -->
+  <use href="#crown-wing" />
+  <use href="#crown-wing" transform="translate(1000,0) scale(-1,1)" />
+  <path
+    d="M 500,42 C 493,66 484,88 472,106 C 482,109 492,116 500,126 C 508,116 518,109 528,106 C 516,88 507,66 500,42 Z"
+    fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+  />
+
+  <!-- Seamless Central Preah Vihear Temple -->
+  <!-- Spire (kampuol) -->
+  <path
+    d="M 500,214 C 495,244 486,274 472,298 L 528,298 C 514,274 505,244 500,214 Z"
+    fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+  />
+  <rect x="480" y="294" width="40" height="7" rx="2" fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.4" />
+  <rect x="472" y="302" width="56" height="8" rx="2" fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.4" />
+
+  <!-- Upper roof tier + upturned chofa horns -->
+  <path
+    d="M 456,310 L 544,310 C 566,335 596,358 630,372 C 638,366 643,356 646,342 C 651,356 651,372 642,382 C 632,388 614,386 596,382 L 404,382 C 386,386 368,388 358,382 C 349,372 349,356 354,342 C 357,356 362,366 370,372 C 404,358 434,335 456,310 Z"
+    fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+  />
+  <!-- Middle roof tier + upturned chofa horns -->
+  <path
+    d="M 418,376 L 582,376 C 608,402 644,426 682,438 C 692,431 697,419 700,404 C 706,419 706,437 696,448 C 684,456 662,454 638,449 L 362,449 C 338,454 316,456 304,448 C 294,437 294,419 300,404 C 303,419 308,431 318,438 C 356,426 392,402 418,376 Z"
+    fill="url(#goldDeep)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+  />
+  <!-- Lower main roof tier + upturned chofa horns -->
+  <path
+    d="M 378,442 L 622,442 C 654,470 698,494 744,506 C 755,498 761,484 764,466 C 771,484 771,504 759,517 C 745,526 719,523 691,518 L 309,518 C 281,523 255,526 241,517 C 229,504 229,484 236,466 C 239,484 245,498 256,506 C 302,494 346,470 378,442 Z"
+    fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round"
+  />
+
+  <!-- Seamless Gable Pediment (Ho Jeang) -->
+  <path d="M 500,334 L 422,446 L 578,446 Z" fill="#5C0E14" stroke="#F4C44E" stroke-width="3" stroke-linejoin="round" />
+  <path d="M 500,354 L 442,438 L 558,438 Z" fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.2" stroke-linejoin="round" />
+
+  <!-- Sanctuary Base & Pillars -->
+  <rect x="336" y="518" width="328" height="56" fill="#4A090F" stroke="#F4C44E" stroke-width="2.5" />
+  <use href="#pillars-half" />
+  <use href="#pillars-half" transform="translate(1000,0) scale(-1,1)" />
+  <!-- Central golden doorway arch -->
+  <path d="M 468,574 L 468,554 C 468,535 482,522 500,522 C 518,522 532,535 532,554 L 532,574 Z"
+        fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.5" />
+  <!-- Seamless Tiered Plinth -->
+  <rect x="314" y="574" width="372" height="14" rx="2" fill="url(#goldBright)" stroke="#3A060B" stroke-width="2.5" />
+  <rect x="296" y="588" width="408" height="14" rx="2" fill="url(#goldDeep)" stroke="#3A060B" stroke-width="2.5" />
+
+  <!-- Symmetrical Khmer Lotus Pedestal (wings + seamless center petal) -->
+  <use href="#lotus-wing" />
+  <use href="#lotus-wing" transform="translate(1000,0) scale(-1,1)" />
+  <path d="M 500,588 C 476,610 470,638 482,660 C 492,662 508,662 518,660 C 530,638 524,610 500,588 Z"
+        fill="url(#lotusCream)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Flanking Khmer Kbach Scrolls -->
+  <use href="#kbach-side-half" />
+  <use href="#kbach-side-half" transform="translate(1000,0) scale(-1,1)" />
+
+  <!-- Bottom Lotus Pendant Finial (wings + seamless center petal) -->
+  <use href="#bottom-lotus-wing" />
+  <use href="#bottom-lotus-wing" transform="translate(1000,0) scale(-1,1)" />
+  <path d="M 500,850 C 483,872 478,900 488,926 L 500,940 L 512,926 C 522,900 517,872 500,850 Z"
+        fill="url(#goldBright)" stroke="#3A060B" stroke-width="3" stroke-linejoin="round" />
+
+  <!-- Seamless Bottom Khmer Ribbon Cartouche -->
+  <path
+    d="M 174,722 L 826,722 C 856,722 874,740 892,756 C 910,772 928,782 946,786 C 928,790 910,800 892,816 C 874,832 856,850 826,850 L 174,850 C 144,850 126,832 108,816 C 90,800 72,790 54,786 C 72,782 90,772 108,756 C 126,740 144,722 174,722 Z"
+    fill="url(#goldBright)" stroke="#3A060B" stroke-width="4" stroke-linejoin="round"
+  />
+  <path
+    d="M 178,733 L 822,733 C 846,733 862,747 878,762 C 893,775 906,783 922,786 C 906,789 893,797 878,810 C 862,825 846,839 822,839 L 178,839 C 154,839 138,825 122,810 C 107,797 94,789 78,786 C 94,783 107,775 122,762 C 138,747 154,733 178,733 Z"
+    fill="#5C0E14" stroke="#C68816" stroke-width="2.5" stroke-linejoin="round"
+  />
+
+  <!-- Real Khmer Moul Typography Centered Inside Banner -->
+  <text
+    x="500"
+    y="804"
+    text-anchor="middle"
+    font-family="'Khmer OS Muol Light', 'Khmer OS Muol', 'Moul', serif"
+    font-size="56"
+    fill="url(#goldBright)"
+    stroke="#3A060B"
+    stroke-width="3.5"
+    paint-order="stroke fill"
+  >វត្តមហាសង្ឃាធិបតី</text>
+</svg>

@@ -16,23 +16,7 @@ const { t } = useI18n()
         <div class="footer-col footer-col--brand">
           <div class="brand-lockup">
             <span class="brand-icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M18 6.5C15.2 11.4 12.6 15.2 12.6 19.6C12.6 22.8 15 25.2 18 25.2C21 25.2 23.4 22.8 23.4 19.6C23.4 15.2 20.8 11.4 18 6.5Z"
-                  fill="currentColor"
-                />
-                <path
-                  d="M11.8 13.6C8.6 15.5 6.8 18.3 7.6 21.7C8.2 24.3 10.8 25.8 14 25.1C12.1 23 11.4 18.8 11.8 13.6Z"
-                  fill="currentColor"
-                  opacity="0.78"
-                />
-                <path
-                  d="M24.2 13.6C27.4 15.5 29.2 18.3 28.4 21.7C27.8 24.3 25.2 25.8 22 25.1C23.9 23 24.6 18.8 24.2 13.6Z"
-                  fill="currentColor"
-                  opacity="0.78"
-                />
-                <path d="M11.5 28.2H24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg>
+              <img src="/images/wat-logo.png" alt="" class="brand-logo" width="56" height="56" />
             </span>
             <div>
               <strong class="brand-title">{{ pagodaInfo.name }}</strong>
@@ -164,16 +148,23 @@ const { t } = useI18n()
 }
 
 .brand-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--robe-600), var(--robe-400));
-  color: #ffffff;
+  width: 56px;
+  height: 56px;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
   flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
 }
 
 .brand-title {

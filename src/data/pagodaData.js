@@ -40,25 +40,800 @@ export const donationData = {
   ],
   honorRoll: [
     {
-      name: 'ព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង និងពុទ្ធបរិស័ទវត្តមុនីសុតារាម',
-      amount: '$5,000',
-      note: 'ផ្ដួចផ្ដើមឧបត្ថម្ភដីវត្តថ្មី',
+      "id": "donor-01",
+      "name": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ",
+      "location": "Sioux City, IA",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ • Sioux City, IA",
+      "date": "2026-12-14",
+      "dateLabel": "១៤ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-01-1.jpg",
+        "/images/donors/donor-01-2.jpg"
+      ]
     },
     {
-      name: 'គ្រួសារឧបាសក ឧបាសិកា ចំណុះជើងវត្តរដ្ឋអាយអូវ៉ា',
-      amount: '$2,500',
-      note: 'បច្ច័យបង់ដី ៥០ ម៉ែត្រការ៉េ',
+      "id": "donor-02",
+      "name": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ",
+      "location": "Minnesota",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ • Minnesota",
+      "date": "2026-12-13",
+      "dateLabel": "១៣ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-02-1.jpg",
+        "/images/donors/donor-02-2.jpg"
+      ]
     },
     {
-      name: 'សប្បុរសជនពុទ្ធបរិស័ទជិតឆ្ងាយ (បុណ្យកឋិនទានសាមគ្គី)',
-      amount: '$1,000',
-      note: 'បច្ច័យបង់ដី ២០ ម៉ែត្រការ៉េ',
+      "id": "donor-03",
+      "name": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ",
+      "location": "Rochester, Minnesota",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ • Rochester, Minnesota",
+      "date": "2026-12-13",
+      "dateLabel": "១៣ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-03-1.jpg"
+      ]
     },
     {
-      name: 'ទាយក ទាយិកា និងយុវជនខ្មែររដ្ឋអាយអូវ៉ា',
-      amount: '$500',
-      note: 'បច្ច័យបង់ដី ១០ ម៉ែត្រការ៉េ',
+      "id": "donor-04",
+      "name": "លោកស្រី រស់នៅរដ្ឋមីនីសូតា",
+      "location": "Minnesota",
+      "sqm": "",
+      "amount": "$5,000",
+      "amountValue": 5000,
+      "note": "ជាវដីធ្វើវត្តថ្មី • Minnesota",
+      "date": "2026-12-09",
+      "dateLabel": "០៩ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-04-1.jpg"
+      ]
     },
+    {
+      "id": "donor-05",
+      "name": "Mrs. Srey Neang Khuon and family",
+      "location": "Minnesota",
+      "sqm": "៤ ការ៉េ",
+      "amount": "$200",
+      "amountValue": 200,
+      "note": "ជាវដី ៤ ការ៉េ • Minnesota",
+      "date": "2026-12-07",
+      "dateLabel": "០៧ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-05-1.jpg",
+        "/images/donors/donor-05-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-06",
+      "name": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ",
+      "location": "Ohio",
+      "sqm": "៧ ការ៉េ",
+      "amount": "$350",
+      "amountValue": 350,
+      "note": "ជាវដី ៧ ការ៉េ • Ohio",
+      "date": "2026-12-06",
+      "dateLabel": "០៦ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-06-1.jpg",
+        "/images/donors/donor-06-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-07",
+      "name": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល",
+      "location": "Long Beach, CA",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ • Long Beach, CA",
+      "date": "2026-12-05",
+      "dateLabel": "០៥ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-07-1.jpg",
+        "/images/donors/donor-07-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-08",
+      "name": "Mrs. Theany Neak and family",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-04",
+      "dateLabel": "០៤ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-08-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-09",
+      "name": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-04",
+      "dateLabel": "០៤ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-09-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-10",
+      "name": "Sarin mom + family",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-01",
+      "dateLabel": "០១ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-11",
+      "name": "ឧ.សិ សុខ សៀម និងគ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-01",
+      "dateLabel": "០១ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-12",
+      "name": "Thavy Say + family",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-01",
+      "dateLabel": "០១ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-13",
+      "name": "Tin Leam + Vathana Leam family",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-01",
+      "dateLabel": "០១ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-14",
+      "name": "Hout Leam + Tylin family",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-30",
+      "dateLabel": "៣០ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-15",
+      "name": "Bakke Kou + Alysa Leam and family",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-30",
+      "dateLabel": "៣០ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-16",
+      "name": "ឧបាសិកា គង់ លីម ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-29",
+      "dateLabel": "២៩ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-17",
+      "name": "ឧបាសិកា សំបូរ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-29",
+      "dateLabel": "២៩ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-18",
+      "name": "ឧ.ស ពៅ ឃុន និងឧ.សិ ឃុន ហាន",
+      "location": "",
+      "sqm": "៥ ការ៉េ",
+      "amount": "$250",
+      "amountValue": 250,
+      "note": "ជាវដី ៥ ការ៉េ",
+      "date": "2026-11-29",
+      "dateLabel": "២៩ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-19",
+      "name": "Samnang Kong + Sokunthea Tong ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-29",
+      "dateLabel": "២៩ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-20",
+      "name": "ម៉ៅ រ៉ាវុធ និងភរិយា ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-28",
+      "dateLabel": "២៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-21",
+      "name": "ឧបាសិកា អ៊ុំ វ៉ើ និងកូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-28",
+      "dateLabel": "២៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-22",
+      "name": "Sarth and Chanlor",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-28",
+      "dateLabel": "២៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-23",
+      "name": "ឧបាសិកា ឃុន ឡាវ និងចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$60",
+      "amountValue": 60,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-28",
+      "dateLabel": "២៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-24",
+      "name": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "១០ ការ៉េ",
+      "amount": "$500",
+      "amountValue": 500,
+      "note": "ជាវដី ១០ ការ៉េ",
+      "date": "2026-11-27",
+      "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-24-1.jpg",
+        "/images/donors/donor-24-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-25",
+      "name": "Mr. Sat Khourn and family",
+      "location": "",
+      "sqm": "",
+      "amount": "$30",
+      "amountValue": 30,
+      "note": "ជាវដីធ្វើវត្តថ្មី",
+      "date": "2026-11-27",
+      "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-25-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-26",
+      "name": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម",
+      "location": "វត្តមុនីសុតារាម",
+      "sqm": "១៦ ម៉ែត្រការ៉េ",
+      "amount": "$800",
+      "amountValue": 800,
+      "note": "ជាវដី ១៦ ម៉ែត្រការ៉េ • វត្តមុនីសុតារាម",
+      "date": "2026-11-27",
+      "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-26-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-27",
+      "name": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-26",
+      "dateLabel": "២៦ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-27-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-28",
+      "name": "អ្នកនាង Mony Pen + គ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-26",
+      "dateLabel": "២៦ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-28-1.jpg"
+      ]
+    },
+    {
+      "id": "donor-29",
+      "name": "ឧ.ស ម៉ែន លាភ ឧ.សិ សាម សំបូរ",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-30",
+      "name": "ញ៉ែប សុខុម និងគ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-31",
+      "name": "ស៊ី ណាត ខៀវ",
+      "location": "",
+      "sqm": "",
+      "amount": "$20",
+      "amountValue": 20,
+      "note": "ជាវដីធ្វើវត្តថ្មី",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-32",
+      "name": "សំណាង សុខនី ខៀវ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-33",
+      "name": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ",
+      "location": "Rochester, Minnesota",
+      "sqm": "៤ ការ៉េ",
+      "amount": "$200",
+      "amountValue": 200,
+      "note": "ជាវដី ៤ ការ៉េ • Rochester, Minnesota",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-33-1.jpg",
+        "/images/donors/donor-33-2.jpg",
+        "/images/donors/donor-33-3.jpg"
+      ]
+    },
+    {
+      "id": "donor-34",
+      "name": "Kimneng Heng",
+      "location": "Rochester, Minnesota",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ • Rochester, Minnesota",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-35",
+      "name": "Jan Nop",
+      "location": "Rochester, Minnesota",
+      "sqm": "",
+      "amount": "$40",
+      "amountValue": 40,
+      "note": "ជាវដីធ្វើវត្តថ្មី • Rochester, Minnesota",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-36",
+      "name": "ឧបាសិកា អុល",
+      "location": "Rochester, Minnesota",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ • Rochester, Minnesota",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-37",
+      "name": "ឧបាសិកា ហ៊យ",
+      "location": "Rochester, Minnesota",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ • Rochester, Minnesota",
+      "date": "2026-11-25",
+      "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-38",
+      "name": "Ret Chin , Hiemolly Thach",
+      "location": "Des Moines, IA",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ • Des Moines, IA",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-38-1.jpg",
+        "/images/donors/donor-38-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-39",
+      "name": "លោក ស៊ីណាត និង ចាន់ថុល",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-40",
+      "name": "អ្នកស្រី ខៀវ ណារី",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$60",
+      "amountValue": 60,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-41",
+      "name": "ឧត្តម ម៉េង និងអ្នកម្តាយ ឆាយ សុផល",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-42",
+      "name": "San Bend ព្រមទាំងគ្រួសារ",
+      "location": "Des Moines, IA",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ • Des Moines, IA",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-42-1.jpg",
+        "/images/donors/donor-42-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-43",
+      "name": "Chhoum Cheakong ព្រមទាំងគ្រួសារ",
+      "location": "Des Moines, IA",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ • Des Moines, IA",
+      "date": "2026-11-24",
+      "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-43-1.jpg",
+        "/images/donors/donor-43-2.jpg",
+        "/images/donors/donor-43-3.jpg"
+      ]
+    },
+    {
+      "id": "donor-44",
+      "name": "នឹមហាន រ័ត្ន ព្រមទាំងគ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-23",
+      "dateLabel": "២៣ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-45",
+      "name": "ឧ.សិ ទុយ ជ្រឹង និងឧ.សិ ប៉ិច ង៉ែត កូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-23",
+      "dateLabel": "២៣ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-46",
+      "name": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ",
+      "location": "Rochester, MN",
+      "sqm": "",
+      "amount": "$40",
+      "amountValue": 40,
+      "note": "ជាវដីធ្វើវត្តថ្មី • Rochester, MN",
+      "date": "2026-11-23",
+      "dateLabel": "២៣ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-46-1.jpg",
+        "/images/donors/donor-46-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-47",
+      "name": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ",
+      "location": "",
+      "sqm": "២០ ការ៉េ",
+      "amount": "$1,000",
+      "amountValue": 1000,
+      "note": "ជាវដី ២០ ការ៉េ",
+      "date": "2026-11-21",
+      "dateLabel": "២១ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-47-1.jpg",
+        "/images/donors/donor-47-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-48",
+      "name": "បង ចាន់ សេង និងគ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-21",
+      "dateLabel": "២១ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-49",
+      "name": "ឧ.សិ ថោ ពូន ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-20",
+      "dateLabel": "២០ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-50",
+      "name": "Yorn Yan ប្រធាន UCAM and family",
+      "location": "",
+      "sqm": "១០ ការ៉េ",
+      "amount": "$500",
+      "amountValue": 500,
+      "note": "ជាវដី ១០ ការ៉េ",
+      "date": "2026-11-19",
+      "dateLabel": "១៩ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-50-1.jpg",
+        "/images/donors/donor-50-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-51",
+      "name": "នីសារ៉ុន និងគ្រួសារ",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-19",
+      "dateLabel": "១៩ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-52",
+      "name": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ",
+      "location": "ប្រទេសអូស្ត្រាលី (Australia)",
+      "sqm": "១០ ការ៉េ",
+      "amount": "$500",
+      "amountValue": 500,
+      "note": "ជាវដី ១០ ការ៉េ • ប្រទេសអូស្ត្រាលី (Australia)",
+      "date": "2026-11-19",
+      "dateLabel": "១៩ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-52-1.jpg",
+        "/images/donors/donor-52-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-53",
+      "name": "Sapaula Hengbun Mao",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-54",
+      "name": "កែវ សាមិត្ត និងគ្រួសារ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-55",
+      "name": "កែវ ហ៊ាង",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-56",
+      "name": "Sony and family",
+      "location": "",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-57",
+      "name": "លោកម្ចាស់តា សាវេត គង់នៅវត្តមុនីសុតារាម",
+      "location": "វត្តមុនីសុតារាម",
+      "sqm": "១៤ ការ៉េ",
+      "amount": "$700",
+      "amountValue": 700,
+      "note": "ជាវដី ១៤ ការ៉េ • វត្តមុនីសុតារាម",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-58",
+      "name": "Adam thlang and Kunnang Lo",
+      "location": "",
+      "sqm": "១០ ការ៉េ",
+      "amount": "$500",
+      "amountValue": 500,
+      "note": "ជាវដី ១០ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-59",
+      "name": "Anita Kim and Phalla Danet",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-11-18",
+      "dateLabel": "១៨ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-60",
+      "name": "លោក ក្រាច ភាព និងអ្នកស្រី ហូ ចន្ទី ព្រមទាំងកូន",
+      "location": "ខេត្តកំពង់ធំ ប្រទេសកម្ពុជា (Kampong Thom, Cambodia)",
+      "sqm": "",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដីធ្វើវត្តថ្មី • ខេត្តកំពង់ធំ ប្រទេសកម្ពុជា (Kampong Thom, Cambodia)",
+      "date": "2026-11-11",
+      "dateLabel": "១១ វិច្ឆិកា ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-61",
+      "name": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ",
+      "location": "Sioux City, IA",
+      "sqm": "",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដីធ្វើវត្តថ្មី • Sioux City, IA",
+      "date": "2026-11-01",
+      "dateLabel": "០១ វិច្ឆិកា ២០២៦",
+      "photos": [
+        "/images/donors/donor-61-1.jpg",
+        "/images/donors/donor-61-2.jpg"
+      ]
+    }
   ],
 }
 
@@ -141,7 +916,7 @@ const leadFounder = {
   title: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
   englishName: 'Chandaravoth Hou',
   role: 'ព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា',
-  roleEn: 'Abbot of Wat Mahasanghadhipati Iowa',
+  roleEn: 'Abbot of Watt Mahasanghadhipati Iowa',
   tenure: 'ព្រះចៅអធិការស្ថាបនិក • ប្រធានហេរញ្ញិក',
   tenureEn: 'Founding Abbot • Treasurer',
   vassa: 'ដឹកនាំកសាងវត្តថ្មីនៅរដ្ឋអាយអូវ៉ា',
@@ -150,7 +925,7 @@ const leadFounder = {
   image: '/images/abbot.jpg',
   bio: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងជាប្រធានហេរញ្ញិក ដែលកំពុងដឹកនាំផ្ទាល់ក្នុងការបង្កើត រៀបចំបង់ដី និងបន្តកសាងវត្តថ្មី រួមជាមួយពុទ្ធបរិស័ទចំណុះជើងវត្តមហាសង្ឃាធិបតីទាំងមូល។',
   bioEn:
-    'Venerable Bhikkhu Phurivaddho Chandaravoth Hou serves as the Founding Abbot and Treasurer of Wat Mahasanghadhipati Iowa, directly leading the establishment, land acquisition, and development of the new monastery alongside the community.',
+    'Venerable Bhikkhu Phurivaddho Chandaravoth Hou serves as the Founding Abbot and Treasurer of Watt Mahasanghadhipati Iowa, directly leading the establishment, land acquisition, and development of the new monastery alongside the community.',
   message:
     'សូមព្រះគុណម្ចាស់ លោក លោកស្រី អ្នកនាង កញ្ញា ឧបាសក ឧបាសិកា ទាយក ទាយិកា និងពុទ្ធបរិស័ទគ្រប់មជ្ឈដ្ឋានទាំងអស់ មេត្តាជួយឧបត្ថម្ភបង់ដីវត្តថ្មី តាមកម្លាំងសទ្ធាជ្រះថ្លារៀងៗខ្លួន។',
   messageEn:
@@ -184,7 +959,7 @@ export const abbotData = {
       image: '', // ឧទាហរណ៍៖ '/images/founder-2.jpg'
       bio: 'ព័ត៌មានសង្ខេបអំពីប្រវត្តិ តួនាទី និងការចូលរួមចំណែករបស់អ្នកស្ថាបនាទី ២ ក្នុងការផ្ដួចផ្ដើមទិញដី និងកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
       bioEn:
-        'Placeholder summary for the second co-founder: role, background, and contributions toward Wat Mahasanghadhipati Iowa.',
+        'Placeholder summary for the second co-founder: role, background, and contributions toward Watt Mahasanghadhipati Iowa.',
       message:
         'សារអំពាវនាវ ឬឱវាទខ្លីៗរបស់អ្នកស្ថាបនាទី ២ ជូនចំពោះពុទ្ធបរិស័ទ និងសប្បុរសជនជិតឆ្ងាយ។',
       messageEn:
@@ -618,6 +1393,706 @@ export const festivals = [
  */
 export const galleryItems = [
   {
+    "id": "album-donor-01",
+    "date": "2026-12-14",
+    "dateLabel": "១៤ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 14, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • Sioux City, IA",
+    "title": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ",
+    "titleEn": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-01-1.jpg",
+    "description": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ (Sioux City, IA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ១៤ ធ្នូ ២០២៦។",
+    "descriptionEn": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ • Sioux City, IA contributed $100 toward the new Watt Mahasanghadhipati land fund on Dec 14, 2026.",
+    "photos": [
+      {
+        "id": "donor-01-1",
+        "src": "/images/donors/donor-01-1.jpg",
+        "caption": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ (Sioux City, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ • Sioux City, IA — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-01-2",
+        "src": "/images/donors/donor-01-2.jpg",
+        "caption": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ (Sioux City, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ • Sioux City, IA — Donated $100 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-02",
+    "date": "2026-12-13",
+    "dateLabel": "១៣ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 13, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • Minnesota",
+    "title": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ",
+    "titleEn": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-02-1.jpg",
+    "description": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ (Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ១៣ ធ្នូ ២០២៦។",
+    "descriptionEn": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ • Minnesota contributed $100 toward the new Watt Mahasanghadhipati land fund on Dec 13, 2026.",
+    "photos": [
+      {
+        "id": "donor-02-1",
+        "src": "/images/donors/donor-02-1.jpg",
+        "caption": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ (Minnesota) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ • Minnesota — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-02-2",
+        "src": "/images/donors/donor-02-2.jpg",
+        "caption": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ (Minnesota) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "អ្នកស្រី ជឿប ឈាន ព្រមទាំងគ្រួសារ • Minnesota — Donated $100 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-03",
+    "date": "2026-12-13",
+    "dateLabel": "១៣ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 13, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $150 • ៣ ការ៉េ",
+    "eventEn": "Donated $150 • Rochester, Minnesota",
+    "title": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-03-1.jpg",
+    "description": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ (Rochester, Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $150 • ៣ ការ៉េ នៅថ្ងៃទី ១៣ ធ្នូ ២០២៦។",
+    "descriptionEn": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ • Rochester, Minnesota contributed $150 toward the new Watt Mahasanghadhipati land fund on Dec 13, 2026.",
+    "photos": [
+      {
+        "id": "donor-03-1",
+        "src": "/images/donors/donor-03-1.jpg",
+        "caption": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ (Rochester, Minnesota) — ឧបត្ថម្ភ $150 • ៣ ការ៉េ",
+        "captionEn": "ឧបាសិកា ធឹម ធឿន ព្រមទាំងកូនចៅ • Rochester, Minnesota — Donated $150"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-04",
+    "date": "2026-12-09",
+    "dateLabel": "០៩ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 9, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $5,000",
+    "eventEn": "Donated $5,000 • Minnesota",
+    "title": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា",
+    "titleEn": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-04-1.jpg",
+    "description": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា (Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $5,000 នៅថ្ងៃទី ០៩ ធ្នូ ២០២៦។",
+    "descriptionEn": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា • Minnesota contributed $5,000 toward the new Watt Mahasanghadhipati land fund on Dec 9, 2026.",
+    "photos": [
+      {
+        "id": "donor-04-1",
+        "src": "/images/donors/donor-04-1.jpg",
+        "caption": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា (Minnesota) — ឧបត្ថម្ភ $5,000",
+        "captionEn": "លោក លោកស្រី រស់នៅរដ្ឋមីនីសូតា • Minnesota — Donated $5,000"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-05",
+    "date": "2026-12-07",
+    "dateLabel": "០៧ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 7, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $200 • ៤ ការ៉េ",
+    "eventEn": "Donated $200 • Minnesota",
+    "title": "Mrs. Srey Neang Khuon and family",
+    "titleEn": "Mrs. Srey Neang Khuon and family",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-05-1.jpg",
+    "description": "Mrs. Srey Neang Khuon and family (Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $200 • ៤ ការ៉េ នៅថ្ងៃទី ០៧ ធ្នូ ២០២៦។",
+    "descriptionEn": "Mrs. Srey Neang Khuon and family • Minnesota contributed $200 toward the new Watt Mahasanghadhipati land fund on Dec 7, 2026.",
+    "photos": [
+      {
+        "id": "donor-05-1",
+        "src": "/images/donors/donor-05-1.jpg",
+        "caption": "Mrs. Srey Neang Khuon and family (Minnesota) — ឧបត្ថម្ភ $200 • ៤ ការ៉េ (រូបទី ១)",
+        "captionEn": "Mrs. Srey Neang Khuon and family • Minnesota — Donated $200 (Photo 1)"
+      },
+      {
+        "id": "donor-05-2",
+        "src": "/images/donors/donor-05-2.jpg",
+        "caption": "Mrs. Srey Neang Khuon and family (Minnesota) — ឧបត្ថម្ភ $200 • ៤ ការ៉េ (រូបទី ២)",
+        "captionEn": "Mrs. Srey Neang Khuon and family • Minnesota — Donated $200 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-06",
+    "date": "2026-12-06",
+    "dateLabel": "០៦ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 6, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $350 • ៧ ការ៉េ",
+    "eventEn": "Donated $350 • Ohio",
+    "title": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-06-1.jpg",
+    "description": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ (Ohio) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $350 • ៧ ការ៉េ នៅថ្ងៃទី ០៦ ធ្នូ ២០២៦។",
+    "descriptionEn": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ • Ohio contributed $350 toward the new Watt Mahasanghadhipati land fund on Dec 6, 2026.",
+    "photos": [
+      {
+        "id": "donor-06-1",
+        "src": "/images/donors/donor-06-1.jpg",
+        "caption": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ (Ohio) — ឧបត្ថម្ភ $350 • ៧ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ • Ohio — Donated $350 (Photo 1)"
+      },
+      {
+        "id": "donor-06-2",
+        "src": "/images/donors/donor-06-2.jpg",
+        "caption": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ (Ohio) — ឧបត្ថម្ភ $350 • ៧ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧបាសិកា ហែម ញឹម (Gnism Hem / ញោម រួន) ព្រមទាំងកូនចៅ • Ohio — Donated $350 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-07",
+    "date": "2026-12-05",
+    "dateLabel": "០៥ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 5, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • Long Beach, CA",
+    "title": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល",
+    "titleEn": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-07-1.jpg",
+    "description": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល (Long Beach, CA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ០៥ ធ្នូ ២០២៦។",
+    "descriptionEn": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល • Long Beach, CA contributed $100 toward the new Watt Mahasanghadhipati land fund on Dec 5, 2026.",
+    "photos": [
+      {
+        "id": "donor-07-1",
+        "src": "/images/donors/donor-07-1.jpg",
+        "caption": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល (Long Beach, CA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល • Long Beach, CA — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-07-2",
+        "src": "/images/donors/donor-07-2.jpg",
+        "caption": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល (Long Beach, CA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "លោកម្ចាស់ វ៉ែន សុភារិន គង់នៅវត្តសន្សំកុសល • Long Beach, CA — Donated $100 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-08",
+    "date": "2026-12-04",
+    "dateLabel": "០៤ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 4, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100",
+    "title": "Mrs. Theany Neak and family",
+    "titleEn": "Mrs. Theany Neak and family",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-08-1.jpg",
+    "description": "Mrs. Theany Neak and family បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ០៤ ធ្នូ ២០២៦។",
+    "descriptionEn": "Mrs. Theany Neak and family contributed $100 toward the new Watt Mahasanghadhipati land fund on Dec 4, 2026.",
+    "photos": [
+      {
+        "id": "donor-08-1",
+        "src": "/images/donors/donor-08-1.jpg",
+        "caption": "Mrs. Theany Neak and family — ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+        "captionEn": "Mrs. Theany Neak and family — Donated $100"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-09",
+    "date": "2026-12-04",
+    "dateLabel": "០៤ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 4, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+    "eventEn": "Donated $50",
+    "title": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-09-1.jpg",
+    "description": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $50 • ១ ការ៉េ នៅថ្ងៃទី ០៤ ធ្នូ ២០២៦។",
+    "descriptionEn": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ contributed $50 toward the new Watt Mahasanghadhipati land fund on Dec 4, 2026.",
+    "photos": [
+      {
+        "id": "donor-09-1",
+        "src": "/images/donors/donor-09-1.jpg",
+        "caption": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ — ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+        "captionEn": "ឧបាសិកា ដូត ធី (ជូត ធី) និងកូនស្រី Nicki Cheak ព្រមទាំងកូនចៅ — Donated $50"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-24",
+    "date": "2026-11-27",
+    "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 27, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $500 • ១០ ការ៉េ",
+    "eventEn": "Donated $500",
+    "title": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-24-1.jpg",
+    "description": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $500 • ១០ ការ៉េ នៅថ្ងៃទី ២៧ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ contributed $500 toward the new Watt Mahasanghadhipati land fund on Nov 27, 2026.",
+    "photos": [
+      {
+        "id": "donor-24-1",
+        "src": "/images/donors/donor-24-1.jpg",
+        "caption": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ — Donated $500 (Photo 1)"
+      },
+      {
+        "id": "donor-24-2",
+        "src": "/images/donors/donor-24-2.jpg",
+        "caption": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧ.ស ហែម ហេង និងឧ.សិ យក់ ហ៊ន ព្រមទាំងកូនចៅ — Donated $500 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-25",
+    "date": "2026-11-27",
+    "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 27, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $30",
+    "eventEn": "Donated $30",
+    "title": "Mr. Sat Khourn and family",
+    "titleEn": "Mr. Sat Khourn and family",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-25-1.jpg",
+    "description": "Mr. Sat Khourn and family បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $30 នៅថ្ងៃទី ២៧ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "Mr. Sat Khourn and family contributed $30 toward the new Watt Mahasanghadhipati land fund on Nov 27, 2026.",
+    "photos": [
+      {
+        "id": "donor-25-1",
+        "src": "/images/donors/donor-25-1.jpg",
+        "caption": "Mr. Sat Khourn and family — ឧបត្ថម្ភ $30",
+        "captionEn": "Mr. Sat Khourn and family — Donated $30"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-26",
+    "date": "2026-11-27",
+    "dateLabel": "២៧ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 27, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $800 • ១៦ ម៉ែត្រការ៉េ",
+    "eventEn": "Donated $800 • វត្តមុនីសុតារាម",
+    "title": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម",
+    "titleEn": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-26-1.jpg",
+    "description": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម (វត្តមុនីសុតារាម) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $800 • ១៦ ម៉ែត្រការ៉េ នៅថ្ងៃទី ២៧ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម • វត្តមុនីសុតារាម contributed $800 toward the new Watt Mahasanghadhipati land fund on Nov 27, 2026.",
+    "photos": [
+      {
+        "id": "donor-26-1",
+        "src": "/images/donors/donor-26-1.jpg",
+        "caption": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម (វត្តមុនីសុតារាម) — ឧបត្ថម្ភ $800 • ១៦ ម៉ែត្រការ៉េ",
+        "captionEn": "ភិក្ខុ អគ្គធីរោ ផិត សាវ៉េត គង់នៅវត្តមុនីសុតារាម • វត្តមុនីសុតារាម — Donated $800"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-27",
+    "date": "2026-11-26",
+    "dateLabel": "២៦ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 26, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+    "eventEn": "Donated $50",
+    "title": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា",
+    "titleEn": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-27-1.jpg",
+    "description": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $50 • ១ ការ៉េ នៅថ្ងៃទី ២៦ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា contributed $50 toward the new Watt Mahasanghadhipati land fund on Nov 26, 2026.",
+    "photos": [
+      {
+        "id": "donor-27-1",
+        "src": "/images/donors/donor-27-1.jpg",
+        "caption": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា — ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+        "captionEn": "ឧ.សិ សេង ជីវ៉ា និង ចេនណា — Donated $50"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-28",
+    "date": "2026-11-26",
+    "dateLabel": "២៦ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 26, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+    "eventEn": "Donated $50",
+    "title": "អ្នកនាង Mony Pen + គ្រួសារ",
+    "titleEn": "អ្នកនាង Mony Pen + គ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-28-1.jpg",
+    "description": "អ្នកនាង Mony Pen + គ្រួសារ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $50 • ១ ការ៉េ នៅថ្ងៃទី ២៦ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "អ្នកនាង Mony Pen + គ្រួសារ contributed $50 toward the new Watt Mahasanghadhipati land fund on Nov 26, 2026.",
+    "photos": [
+      {
+        "id": "donor-28-1",
+        "src": "/images/donors/donor-28-1.jpg",
+        "caption": "អ្នកនាង Mony Pen + គ្រួសារ — ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+        "captionEn": "អ្នកនាង Mony Pen + គ្រួសារ — Donated $50"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-33",
+    "date": "2026-11-25",
+    "dateLabel": "២៥ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 25, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $200 • ៤ ការ៉េ",
+    "eventEn": "Donated $200 • Rochester, Minnesota",
+    "title": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ",
+    "titleEn": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-33-1.jpg",
+    "description": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ (Rochester, Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $200 • ៤ ការ៉េ នៅថ្ងៃទី ២៥ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ • Rochester, Minnesota contributed $200 toward the new Watt Mahasanghadhipati land fund on Nov 25, 2026.",
+    "photos": [
+      {
+        "id": "donor-33-1",
+        "src": "/images/donors/donor-33-1.jpg",
+        "caption": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ (Rochester, Minnesota) — ឧបត្ថម្ភ $200 • ៤ ការ៉េ (រូបទី ១)",
+        "captionEn": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ • Rochester, Minnesota — Donated $200 (Photo 1)"
+      },
+      {
+        "id": "donor-33-2",
+        "src": "/images/donors/donor-33-2.jpg",
+        "caption": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ (Rochester, Minnesota) — ឧបត្ថម្ភ $200 • ៤ ការ៉េ (រូបទី ២)",
+        "captionEn": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ • Rochester, Minnesota — Donated $200 (Photo 2)"
+      },
+      {
+        "id": "donor-33-3",
+        "src": "/images/donors/donor-33-3.jpg",
+        "caption": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ (Rochester, Minnesota) — ឧបត្ថម្ភ $200 • ៤ ការ៉េ (រូបទី ៣)",
+        "captionEn": "អ្នកស្រី សុខជា ព្រមទាំងគ្រួសារ • Rochester, Minnesota — Donated $200 (Photo 3)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-38",
+    "date": "2026-11-24",
+    "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 24, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • Des Moines, IA",
+    "title": "Ret Chin , Hiemolly Thach",
+    "titleEn": "Ret Chin , Hiemolly Thach",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-38-1.jpg",
+    "description": "Ret Chin , Hiemolly Thach (Des Moines, IA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ២៤ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "Ret Chin , Hiemolly Thach • Des Moines, IA contributed $100 toward the new Watt Mahasanghadhipati land fund on Nov 24, 2026.",
+    "photos": [
+      {
+        "id": "donor-38-1",
+        "src": "/images/donors/donor-38-1.jpg",
+        "caption": "Ret Chin , Hiemolly Thach (Des Moines, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "Ret Chin , Hiemolly Thach • Des Moines, IA — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-38-2",
+        "src": "/images/donors/donor-38-2.jpg",
+        "caption": "Ret Chin , Hiemolly Thach (Des Moines, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "Ret Chin , Hiemolly Thach • Des Moines, IA — Donated $100 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-42",
+    "date": "2026-11-24",
+    "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 24, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $50 • ១ ការ៉េ",
+    "eventEn": "Donated $50 • Des Moines, IA",
+    "title": "San Bend ព្រមទាំងគ្រួសារ",
+    "titleEn": "San Bend ព្រមទាំងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-42-1.jpg",
+    "description": "San Bend ព្រមទាំងគ្រួសារ (Des Moines, IA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $50 • ១ ការ៉េ នៅថ្ងៃទី ២៤ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "San Bend ព្រមទាំងគ្រួសារ • Des Moines, IA contributed $50 toward the new Watt Mahasanghadhipati land fund on Nov 24, 2026.",
+    "photos": [
+      {
+        "id": "donor-42-1",
+        "src": "/images/donors/donor-42-1.jpg",
+        "caption": "San Bend ព្រមទាំងគ្រួសារ (Des Moines, IA) — ឧបត្ថម្ភ $50 • ១ ការ៉េ (រូបទី ១)",
+        "captionEn": "San Bend ព្រមទាំងគ្រួសារ • Des Moines, IA — Donated $50 (Photo 1)"
+      },
+      {
+        "id": "donor-42-2",
+        "src": "/images/donors/donor-42-2.jpg",
+        "caption": "San Bend ព្រមទាំងគ្រួសារ (Des Moines, IA) — ឧបត្ថម្ភ $50 • ១ ការ៉េ (រូបទី ២)",
+        "captionEn": "San Bend ព្រមទាំងគ្រួសារ • Des Moines, IA — Donated $50 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-43",
+    "date": "2026-11-24",
+    "dateLabel": "២៤ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 24, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • Des Moines, IA",
+    "title": "Chhoum Cheakong ព្រមទាំងគ្រួសារ",
+    "titleEn": "Chhoum Cheakong ព្រមទាំងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-43-1.jpg",
+    "description": "Chhoum Cheakong ព្រមទាំងគ្រួសារ (Des Moines, IA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ២៤ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "Chhoum Cheakong ព្រមទាំងគ្រួសារ • Des Moines, IA contributed $100 toward the new Watt Mahasanghadhipati land fund on Nov 24, 2026.",
+    "photos": [
+      {
+        "id": "donor-43-1",
+        "src": "/images/donors/donor-43-1.jpg",
+        "caption": "Chhoum Cheakong ព្រមទាំងគ្រួសារ (Des Moines, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "Chhoum Cheakong ព្រមទាំងគ្រួសារ • Des Moines, IA — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-43-2",
+        "src": "/images/donors/donor-43-2.jpg",
+        "caption": "Chhoum Cheakong ព្រមទាំងគ្រួសារ (Des Moines, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "Chhoum Cheakong ព្រមទាំងគ្រួសារ • Des Moines, IA — Donated $100 (Photo 2)"
+      },
+      {
+        "id": "donor-43-3",
+        "src": "/images/donors/donor-43-3.jpg",
+        "caption": "Chhoum Cheakong ព្រមទាំងគ្រួសារ (Des Moines, IA) — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ៣)",
+        "captionEn": "Chhoum Cheakong ព្រមទាំងគ្រួសារ • Des Moines, IA — Donated $100 (Photo 3)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-46",
+    "date": "2026-11-23",
+    "dateLabel": "២៣ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 23, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $40",
+    "eventEn": "Donated $40 • Rochester, MN",
+    "title": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ",
+    "titleEn": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-46-1.jpg",
+    "description": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ (Rochester, MN) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $40 នៅថ្ងៃទី ២៣ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ • Rochester, MN contributed $40 toward the new Watt Mahasanghadhipati land fund on Nov 23, 2026.",
+    "photos": [
+      {
+        "id": "donor-46-1",
+        "src": "/images/donors/donor-46-1.jpg",
+        "caption": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ (Rochester, MN) — ឧបត្ថម្ភ $40 (រូបទី ១)",
+        "captionEn": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ • Rochester, MN — Donated $40 (Photo 1)"
+      },
+      {
+        "id": "donor-46-2",
+        "src": "/images/donors/donor-46-2.jpg",
+        "caption": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ (Rochester, MN) — ឧបត្ថម្ភ $40 (រូបទី ២)",
+        "captionEn": "លោក ផ្លុង ខន និងអ្នកស្រី អែម ផានន្នី ព្រមទាំងគ្រួសារ • Rochester, MN — Donated $40 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-47",
+    "date": "2026-11-21",
+    "dateLabel": "២១ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 21, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $1,000 • ២០ ការ៉េ",
+    "eventEn": "Donated $1,000",
+    "title": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ",
+    "titleEn": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-47-1.jpg",
+    "description": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $1,000 • ២០ ការ៉េ នៅថ្ងៃទី ២១ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ contributed $1,000 toward the new Watt Mahasanghadhipati land fund on Nov 21, 2026.",
+    "photos": [
+      {
+        "id": "donor-47-1",
+        "src": "/images/donors/donor-47-1.jpg",
+        "caption": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ — ឧបត្ថម្ភ $1,000 • ២០ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ — Donated $1,000 (Photo 1)"
+      },
+      {
+        "id": "donor-47-2",
+        "src": "/images/donors/donor-47-2.jpg",
+        "caption": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ — ឧបត្ថម្ភ $1,000 • ២០ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧ.ស បួ សំណាង និងឧ.សិ លឹម រ៉ើន និងកូនចៅ — Donated $1,000 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-50",
+    "date": "2026-11-19",
+    "dateLabel": "១៩ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 19, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $500 • ១០ ការ៉េ",
+    "eventEn": "Donated $500",
+    "title": "Yorn Yan ប្រធាន UCAM and family",
+    "titleEn": "Yorn Yan ប្រធាន UCAM and family",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-50-1.jpg",
+    "description": "Yorn Yan ប្រធាន UCAM and family បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $500 • ១០ ការ៉េ នៅថ្ងៃទី ១៩ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "Yorn Yan ប្រធាន UCAM and family contributed $500 toward the new Watt Mahasanghadhipati land fund on Nov 19, 2026.",
+    "photos": [
+      {
+        "id": "donor-50-1",
+        "src": "/images/donors/donor-50-1.jpg",
+        "caption": "Yorn Yan ប្រធាន UCAM and family — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ១)",
+        "captionEn": "Yorn Yan ប្រធាន UCAM and family — Donated $500 (Photo 1)"
+      },
+      {
+        "id": "donor-50-2",
+        "src": "/images/donors/donor-50-2.jpg",
+        "caption": "Yorn Yan ប្រធាន UCAM and family — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ២)",
+        "captionEn": "Yorn Yan ប្រធាន UCAM and family — Donated $500 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-52",
+    "date": "2026-11-19",
+    "dateLabel": "១៩ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 19, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $500 • ១០ ការ៉េ",
+    "eventEn": "Donated $500 • ប្រទេសអូស្ត្រាលី (Australia)",
+    "title": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-52-1.jpg",
+    "description": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ (ប្រទេសអូស្ត្រាលី (Australia)) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $500 • ១០ ការ៉េ នៅថ្ងៃទី ១៩ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ • ប្រទេសអូស្ត្រាលី (Australia) contributed $500 toward the new Watt Mahasanghadhipati land fund on Nov 19, 2026.",
+    "photos": [
+      {
+        "id": "donor-52-1",
+        "src": "/images/donors/donor-52-1.jpg",
+        "caption": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ (ប្រទេសអូស្ត្រាលី (Australia)) — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ • ប្រទេសអូស្ត្រាលី (Australia) — Donated $500 (Photo 1)"
+      },
+      {
+        "id": "donor-52-2",
+        "src": "/images/donors/donor-52-2.jpg",
+        "caption": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ (ប្រទេសអូស្ត្រាលី (Australia)) — ឧបត្ថម្ភ $500 • ១០ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧ.ស កែវ រេយ៏ និងឧ.សិ ត្រាមុជ នារីរ័ត្ន ព្រមទាំងកូនចៅ • ប្រទេសអូស្ត្រាលី (Australia) — Donated $500 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-61",
+    "date": "2026-11-01",
+    "dateLabel": "០១ វិច្ឆិកា ២០២៦",
+    "dateLabelEn": "Nov 1, 2026",
+    "monthKey": "2026-11",
+    "monthLabel": "ខែវិច្ឆិកា ២០២៦",
+    "monthLabelEn": "November 2026",
+    "event": "ឧបត្ថម្ភ $150",
+    "eventEn": "Donated $150 • Sioux City, IA",
+    "title": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ",
+    "titleEn": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-61-1.jpg",
+    "description": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ (Sioux City, IA) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $150 នៅថ្ងៃទី ០១ វិច្ឆិកា ២០២៦។",
+    "descriptionEn": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ • Sioux City, IA contributed $150 toward the new Watt Mahasanghadhipati land fund on Nov 1, 2026.",
+    "photos": [
+      {
+        "id": "donor-61-1",
+        "src": "/images/donors/donor-61-1.jpg",
+        "caption": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ (Sioux City, IA) — ឧបត្ថម្ភ $150 (រូបទី ១)",
+        "captionEn": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ • Sioux City, IA — Donated $150 (Photo 1)"
+      },
+      {
+        "id": "donor-61-2",
+        "src": "/images/donors/donor-61-2.jpg",
+        "caption": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ (Sioux City, IA) — ឧបត្ថម្ភ $150 (រូបទី ២)",
+        "captionEn": "បងស្រី នង នីន (Nin Norng) និងកូនចៅ • Sioux City, IA — Donated $150 (Photo 2)"
+      }
+    ]
+  },
+  {
     id: 'album-land-appeal',
     date: '2026-11-15',
     dateLabel: '១៥ វិច្ឆិកា ២០២៦',
@@ -659,93 +2134,7 @@ export const galleryItems = [
         id: 'land-4',
         src: '/images/pagoda-masterplan.jpg',
         caption: 'ប្លង់មេអភិវឌ្ឍន៍ទីធ្លាវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
-        captionEn: 'Wat Mahasanghadhipati Masterplan Overview',
-      },
-    ],
-  },
-  {
-    id: 'album-kathen',
-    date: '2026-11-08',
-    dateLabel: '០៨ វិច្ឆិកា ២០២៦',
-    dateLabelEn: 'Nov 08, 2026',
-    monthKey: '2026-11',
-    monthLabel: 'ខែវិច្ឆិកា ២០២៦',
-    monthLabelEn: 'November 2026',
-    event: 'បុណ្យកឋិនទានសាមគ្គី',
-    eventEn: 'Kathina Robe Offering Festival',
-    title: 'បុណ្យកឋិនទានសាមគ្គី និងដង្ហែប្រទីបបូជាព្រះរតនត្រ័យ',
-    titleEn: 'Annual Kathina Ceremony & Candlelight Procession',
-    category: 'កម្មវិធីបុណ្យ',
-    categoryEn: 'Festivals',
-    src: '/images/kathen.jpg',
-    description:
-      'ពុទ្ធបរិស័ទជួបជុំដង្ហែអង្គកឋិនទានសាមគ្គី ប្រគេនត្រៃចីវរ និងរួមសទ្ធាបង់ដីកសាងវត្តថ្មី។',
-    descriptionEn:
-      'Devotees gathering for the Kathina procession, robe offering, and merit-making toward the new temple.',
-    photos: [
-      {
-        id: 'kathen-1',
-        src: '/images/kathen.jpg',
-        caption: 'ផ្ទាំងអបអរសាទរពិធីបុណ្យកឋិនទានសាមគ្គីវត្តមហាសង្ឃាធិបតី',
-        captionEn: 'Kathina Festival Commemorative Poster',
-      },
-      {
-        id: 'kathen-2',
-        src: '/images/buddhist-festival.jpg',
-        caption: 'ពុទ្ធបរិស័ទដង្ហែទៀន និងផ្កាឈូកប្រទក្សិណនាពេលល្ងាច',
-        captionEn: 'Evening Candlelight & Lotus Circumambulation',
-      },
-      {
-        id: 'kathen-3',
-        src: '/images/buddha-1.jpg',
-        caption: 'ព្រះពុទ្ធបដិមា និងគ្រឿងសក្ការៈបូជាក្នុងសាលាបុណ្យ',
-        captionEn: 'Sacred Buddha Shrine Prepared for Merit-Making',
-      },
-      {
-        id: 'kathen-4',
-        src: '/images/buddha-2.jpg',
-        caption: 'សកម្មភាពបូជាផ្កាឈូក និងធូបទៀនក្នុងពិធីបុណ្យ',
-        captionEn: 'Lotus & Incense Offering Ceremony',
-      },
-    ],
-  },
-  {
-    id: 'album-pchum-ben',
-    date: '2026-10-10',
-    dateLabel: '១០ តុលា ២០២៦',
-    dateLabelEn: 'Oct 10, 2026',
-    monthKey: '2026-10',
-    monthLabel: 'ខែតុលា ២០២៦',
-    monthLabelEn: 'October 2026',
-    event: 'បុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ',
-    eventEn: 'Pchum Ben Ancestors Festival',
-    title: 'ពិធីបុណ្យកាន់បិណ្ឌ ភ្ជុំបិណ្ឌ និងឧទ្ទិសកុសលជូនបុព្វការីជន',
-    titleEn: 'Pchum Ben Offering & Ancestor Dedication Ceremonies',
-    category: 'កម្មវិធីបុណ្យ',
-    categoryEn: 'Festivals',
-    src: '/images/pchum-ben.jpg',
-    description:
-      'កម្រងទិដ្ឋភាពបុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ រាប់បាត្រ ប្រគេនចង្ហាន់ និងបង្សុកូលឧទ្ទិសមហាកុសល។',
-    descriptionEn:
-      'Alms-round, Bangsokol chanting, and merit dedication for ancestors during Pchum Ben.',
-    photos: [
-      {
-        id: 'pchum-1',
-        src: '/images/pchum-ben.jpg',
-        caption: 'អបអរសាទរពិធីបុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌប្រពៃណីខ្មែរ',
-        captionEn: 'Khmer Traditional Pchum Ben Banner',
-      },
-      {
-        id: 'pchum-2',
-        src: '/images/buddhist-festival.jpg',
-        caption: 'ពុទ្ធបរិស័ទអុជទៀនធូប និងដង្ហែប្រទក្សិណឧទ្ទិសកុសល',
-        captionEn: 'Community Gathering & Evening Prayer Procession',
-      },
-      {
-        id: 'pchum-3',
-        src: '/images/buddha-3.jpg',
-        caption: 'ទីសក្ការៈព្រះរតនត្រ័យនាថ្ងៃភ្ជុំបិណ្ឌធំ',
-        captionEn: 'Main Sanctuary Shrine on Pchum Ben Day',
+        captionEn: 'Watt Mahasanghadhipati Masterplan Overview',
       },
     ],
   },
@@ -792,86 +2181,6 @@ export const galleryItems = [
         src: '/images/buddha-5.jpg',
         caption: 'បរិយាកាសសន្តិភាពផ្លូវចិត្តក្នុងសាលាធម្មសភា',
         captionEn: 'Peaceful Dhamma Hall Atmosphere',
-      },
-    ],
-  },
-  {
-    id: 'album-annual-sacred',
-    date: '2026-05-12',
-    dateLabel: '១២ ឧសភា ២០២៦',
-    dateLabelEn: 'May 12, 2026',
-    monthKey: '2026-05',
-    monthLabel: 'ខែឧសភា ២០២៦',
-    monthLabelEn: 'May 2026',
-    event: 'វិសាខបូជា ចូលឆ្នាំខ្មែរ និងមាឃបូជា',
-    eventEn: 'Visak, Khmer New Year & Meak Bochea',
-    title: 'កម្រងបុណ្យធំប្រចាំឆ្នាំ៖ វិសាខបូជា ចូលឆ្នាំថ្មី និងមាឃបូជា',
-    titleEn: 'Major Annual Ceremonies: Visak, New Year & Meak Bochea',
-    category: 'កម្មវិធីបុណ្យ',
-    categoryEn: 'Festivals',
-    src: '/images/visak-bochea.jpg',
-    description:
-      'ប្រមូលផ្ដុំរូបភាព និងផ្ទាំងអនុមោទនាពិធីបុណ្យពុទ្ធសាសនា និងប្រពៃណីជាតិធំៗប្រចាំឆ្នាំ។',
-    descriptionEn:
-      'Collection of sacred annual Khmer Buddhist festivals celebrated with the Iowa community.',
-    photos: [
-      {
-        id: 'annual-1',
-        src: '/images/visak-bochea.jpg',
-        caption: 'ពិធីបុណ្យវិសាខបូជា — រំឭកថ្ងៃប្រសូត ត្រាស់ដឹង និងបរិនិព្វាន',
-        captionEn: 'Visak Bochea Sacred Triple-Event Commemoration',
-      },
-      {
-        id: 'annual-2',
-        src: '/images/khmer-new-year.jpg',
-        caption: 'បុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរនៅវត្តមហាសង្ឃាធិបតី',
-        captionEn: 'Khmer New Year Celebration at the Monastery',
-      },
-      {
-        id: 'annual-3',
-        src: '/images/meak-bochea.jpg',
-        caption: 'ពិធីបុណ្យមាឃបូជា — ថ្ងៃ ១៥ កើត ខែមាឃ',
-        captionEn: 'Meak Bochea Day Celebration',
-      },
-    ],
-  },
-  {
-    id: 'album-sanctuary-vision',
-    date: '2026-04-15',
-    dateLabel: '១៥ មេសា ២០២៦',
-    dateLabelEn: 'Apr 15, 2026',
-    monthKey: '2026-04',
-    monthLabel: 'ខែមេសា ២០២៦',
-    monthLabelEn: 'April 2026',
-    event: 'ចក្ខុវិស័យបរិស្ថានវត្ត ១០.៧១ អេកឺ',
-    eventEn: '10.71-Acre Sanctuary Masterplan',
-    title: 'ចក្ខុវិស័យព្រះវិហារ ស្រះឈូក និងបរិស្ថានបៃតងវត្តអាយអូវ៉ា',
-    titleEn: 'Golden Vihear, Lotus Pond & Green Sanctuary Vision',
-    category: 'បរិស្ថានវត្ត',
-    categoryEn: 'Environment',
-    src: '/images/hero-pagoda.jpg',
-    description:
-      'ទស្សនាទិដ្ឋភាពស្ថាបត្យកម្មប្រពៃណីខ្មែរ ប្លង់មេ 3D និងធម្មជាតិបៃតងជុំវិញទីអារាម 5900 Sioux River Rd។',
-    descriptionEn:
-      'Khmer architectural concept, 3D masterplan, and serene green grounds along Sioux River Rd.',
-    photos: [
-      {
-        id: 'env-1',
-        src: '/images/hero-pagoda.jpg',
-        caption: 'ទិដ្ឋភាពព្រះវិហារមាសអមដោយដើមឈើ និងស្រះឈូក',
-        captionEn: 'Golden Vihear Surrounded by Lotus Pond',
-      },
-      {
-        id: 'env-2',
-        src: '/images/pagoda-masterplan.jpg',
-        caption: 'ប្លង់មេអភិវឌ្ឍន៍ព្រះវិហារ សាលាធម្មសភា និងសួនសមាធិ',
-        captionEn: '3D Temple Grounds & Meditation Garden Layout',
-      },
-      {
-        id: 'env-3',
-        src: '/images/buddha-6.jpg',
-        caption: 'ព្រះពុទ្ធរូបមាសជាទីគោរពសក្ការៈក្នុងព្រះវិហារ',
-        captionEn: 'Main Sanctuary Golden Buddha',
       },
     ],
   },
