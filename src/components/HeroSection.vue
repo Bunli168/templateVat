@@ -12,16 +12,19 @@ const slides = [
     src: '/images/hero-pagoda.jpg',
     alt: 'ព្រះវិហារវត្តសន្តិភាពនាពេលសន្ធ្យា',
     label: 'ព្រះវិហារ និងស្រះឈូក',
+    labelEn: 'Sanctuary & Lotus Pond',
   },
   {
     src: '/images/dhamma-practice.jpg',
     alt: 'ការប្រតិបត្តិសមាធិ និងសូត្រមន្តពេលព្រឹក',
     label: 'ការប្រតិបត្តិធម៌',
+    labelEn: 'Dhamma Practice',
   },
   {
     src: '/images/buddhist-festival.jpg',
     alt: 'ពិធីដង្ហែប្រទីបក្នុងកម្មវិធីបុណ្យធំ',
     label: 'ពិធីបុណ្យប្រពៃណី',
+    labelEn: 'Traditional Festivals',
   },
 ]
 
@@ -166,8 +169,8 @@ onUnmounted(() => {
           <div class="hero-card__row">
             <Clock :size="17" class="hero-card__icon" />
             <div>
-              <span class="hero-card__label">ម៉ោងបើកទ្វារវត្ត</span>
-              <strong class="hero-card__val">{{ pagodaInfo.openHours }}</strong>
+              <span class="hero-card__label">{{ t('ម៉ោងបើកទ្វារវត្ត', 'Monastery Hours') }}</span>
+              <strong class="hero-card__val">{{ t(pagodaInfo.openHours, '6:00 AM – 8:00 PM Daily') }}</strong>
             </div>
           </div>
 
@@ -176,15 +179,17 @@ onUnmounted(() => {
           <div class="hero-card__row">
             <CalendarHeart :size="17" class="hero-card__icon" />
             <div>
-              <span class="hero-card__label">ថ្ងៃសីលខាងមុខ</span>
-              <strong class="hero-card__val">{{ pagodaInfo.nextHolyDay }}</strong>
+              <span class="hero-card__label">{{ t('ការអំពាវនាវបង់ដីវត្តថ្មី', 'New Land Fund Appeal') }}</span>
+              <strong class="hero-card__val">
+                {{ t(pagodaInfo.nextHolyDay, 'New Temple Land Appeal — $50 per m² (10.71 acres)') }}
+              </strong>
             </div>
           </div>
         </div>
 
         <!-- Slide Indicator Bar -->
         <div class="slide-bar" role="tablist" aria-label="រូបភាពផ្ទៃខាងក្រោយ">
-          <span class="slide-bar__label">{{ slides[currentSlide].label }}</span>
+          <span class="slide-bar__label">{{ t(slides[currentSlide].label, slides[currentSlide].labelEn) }}</span>
           <div class="slide-dots">
             <button
               v-for="(slide, idx) in slides"
@@ -192,7 +197,7 @@ onUnmounted(() => {
               type="button"
               class="slide-dot"
               :class="{ 'slide-dot--active': currentSlide === idx }"
-              :aria-label="slide.label"
+              :aria-label="t(slide.label, slide.labelEn)"
               :aria-selected="currentSlide === idx"
               @click="selectSlide(idx)"
             >
@@ -459,6 +464,7 @@ onUnmounted(() => {
 .hero__actions .btn {
   padding: 11px 22px;
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 /* Right Compact Frosted Card */
@@ -613,7 +619,7 @@ onUnmounted(() => {
 
 @media (max-width: 560px) {
   .hero {
-    padding-top: calc(var(--nav-height) + 22px);
+    padding-top: calc(var(--nav-height) + 34px);
     padding-bottom: 78px;
   }
 
@@ -639,16 +645,19 @@ onUnmounted(() => {
   }
 
   .hero__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
   }
 
   .hero__actions .btn {
-    flex: 1 1 145px;
+    width: 100%;
+    flex: none;
     justify-content: center;
-    padding: 9px 14px;
-    font-size: 0.84rem;
+    white-space: nowrap;
+    min-height: 46px;
+    padding: 11px 18px;
+    font-size: 0.88rem;
   }
 
   .hero-card {

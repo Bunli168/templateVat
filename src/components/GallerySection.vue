@@ -80,6 +80,7 @@ const totalVisiblePhotos = computed(() =>
 )
 
 const activePhotos = computed(() => (activeAlbum.value ? getAlbumPhotos(activeAlbum.value) : []))
+const isDonorAlbum = computed(() => Boolean(activeAlbum.value?.id?.startsWith('album-donor-')))
 
 const resetFilters = () => {
   activeCategory.value = 'all'
@@ -208,18 +209,6 @@ onUnmounted(() => {
               <span class="g-filter-count">{{ cat.count }}</span>
             </button>
           </div>
-
-          <span class="gallery-hint">
-            <Maximize2 :size="14" />
-            <span>
-              {{
-                t(
-                  `បង្ហាញ ${filteredAlbums.length} អាល់ប៊ុម (${totalVisiblePhotos} រូបភាព)`,
-                  `Showing ${filteredAlbums.length} albums (${totalVisiblePhotos} photos)`
-                )
-              }}
-            </span>
-          </span>
         </div>
 
         <div class="date-filter-row" role="group" aria-label="ច្រោះតាមកាលបរិច្ឆេទ">
@@ -241,6 +230,20 @@ onUnmounted(() => {
             </button>
           </div>
         </div>
+      </div>
+
+      <div class="gallery-meta-bar">
+        <span class="gallery-hint">
+          <Maximize2 :size="13" />
+          <span>
+            {{
+              t(
+                `បង្ហាញ ${filteredAlbums.length} អាល់ប៊ុម (${totalVisiblePhotos} រូបភាព)`,
+                `Showing ${filteredAlbums.length} albums (${totalVisiblePhotos} photos)`
+              )
+            }}
+          </span>
+        </span>
       </div>
 
       <!-- Empty Filter State -->
@@ -265,41 +268,39 @@ onUnmounted(() => {
           @click="openAlbum(album, 0)"
           @keydown.enter.prevent="openAlbum(album, 0)"
         >
-          <!-- Cover Image Layer -->
+          <!-- Cover Image Layer (100% Unobstructed) -->
           <div class="g-card__media">
             <img
               :src="album.src"
               :alt="t(album.title, album.titleEn)"
               class="g-card__img"
+              :style="album.coverPosition ? { objectPosition: album.coverPosition } : undefined"
               loading="lazy"
             />
-          </div>
+            <div class="g-card__sheen" aria-hidden="true"></div>
 
-          <div class="g-card__sheen" aria-hidden="true"></div>
-          <div class="g-card__frame" aria-hidden="true"></div>
-          <div class="g-card__scrim" aria-hidden="true"></div>
-
-          <!-- Top Meta: Date + Event Category + Photo Count -->
-          <div class="g-card__top">
-            <span class="g-card__date">
-              <Calendar :size="12" />
-              <span>{{ t(album.dateLabel, album.dateLabelEn) }}</span>
-            </span>
-            <span class="g-card__cat">{{ t(album.category, album.categoryEn) }}</span>
-            <span class="g-card__count">
+            <!-- Minimal Photo Count Pill Only When Multi-Photo -->
+            <span v-if="getAlbumPhotos(album).length > 1" class="g-card__count">
               <Images :size="12" />
               <span>{{ getAlbumPhotos(album).length }}</span>
             </span>
           </div>
 
-          <!-- Bottom Floating Glass Dock with Mini Album Preview Strip -->
+          <!-- Luxurious Mahogany & Gold Card Body Below Photo -->
           <div class="g-card__dock">
-            <span class="g-card__event">{{ t(album.event, album.eventEn) }}</span>
+            <div class="g-card__meta">
+              <span class="g-card__event">{{ t(album.event, album.eventEn) }}</span>
+              <span class="g-card__date-inline">
+                <Calendar :size="12" />
+                <span>{{ t(album.dateLabel, album.dateLabelEn) }}</span>
+              </span>
+            </div>
+
             <h3 class="g-card__title">{{ t(album.title, album.titleEn) }}</h3>
 
-            <!-- Mini Thumbnail Preview Row -->
+            <!-- Bottom Strip: Mini Thumbnails (Multi-Photo) or Category (Single) + CTA -->
             <div class="album-mini-row">
-              <div class="album-thumbs">
+              <div v-if="getAlbumPhotos(album).length > 1" class="album-thumbs">
                 <button
                   v-for="(photo, pIdx) in getAlbumPhotos(album).slice(0, 4)"
                   :key="photo.id"
@@ -314,15 +315,12 @@ onUnmounted(() => {
                   +{{ getAlbumPhotos(album).length - 4 }}
                 </span>
               </div>
+              <span v-else class="g-card__cat-inline">{{ t(album.category, album.categoryEn) }}</span>
 
               <span class="g-card__cta">
                 <span>{{ t('បើកអាល់ប៊ុម', 'Open Album') }}</span>
                 <ArrowUpRight :size="13" />
               </span>
-            </div>
-
-            <div class="g-card__reveal">
-              <p class="g-card__desc">{{ t(album.description, album.descriptionEn) }}</p>
             </div>
           </div>
         </article>
@@ -413,6 +411,18 @@ onUnmounted(() => {
             <!-- Mode 1: Vertical Scrollable Photo Stream + Up/Down Rail -->
             <template v-if="lightboxMode === 'scroll'">
               <div ref="scrollContainerRef" class="lightbox__scroll">
+                <!-- Single Album Header (Shown Once — Never Repeated Under Each Photo) -->
+                <header class="lb-album-header">
+                  <div class="lb-album-header__meta">
+                    <span class="lb-album-header__event">{{ t(activeAlbum.event, activeAlbum.eventEn) }}</span>
+                    <span class="lb-album-header__date">
+                      <Calendar :size="12" />
+                      <span>{{ t(activeAlbum.dateLabel, activeAlbum.dateLabelEn) }}</span>
+                    </span>
+                  </div>
+                  <h3>{{ t(activeAlbum.title, activeAlbum.titleEn) }}</h3>
+                </header>
+
                 <article
                   v-for="(photo, idx) in activePhotos"
                   :key="photo.id"
@@ -427,14 +437,13 @@ onUnmounted(() => {
                       :alt="t(photo.caption, photo.captionEn)"
                       class="lb-slide__img"
                     />
+                    <span v-if="activePhotos.length > 1" class="lb-slide__badge">
+                      {{ String(idx + 1).padStart(2, '0') }}
+                    </span>
                   </div>
-                  <div class="lb-slide__info">
-                    <div class="lb-slide__meta">
-                      <span class="lb-slide__num">{{ String(idx + 1).padStart(2, '0') }}</span>
-                      <span class="lb-slide__cat">{{ t(activeAlbum.event, activeAlbum.eventEn) }}</span>
-                      <span class="lb-slide__date">{{ t(activeAlbum.dateLabel, activeAlbum.dateLabelEn) }}</span>
-                    </div>
-                    <h3>{{ t(photo.caption, photo.captionEn) }}</h3>
+                  <div v-if="!isDonorAlbum" class="lb-slide__info">
+                    <span class="lb-slide__num">{{ String(idx + 1).padStart(2, '0') }}</span>
+                    <p>{{ t(photo.caption, photo.captionEn) }}</p>
                   </div>
                 </article>
               </div>
@@ -455,9 +464,16 @@ onUnmounted(() => {
 
             <!-- Mode 2: Full Album Grid View -->
             <div v-else class="lb-grid-scroll">
-              <div class="lb-grid-head">
-                <p>{{ t(activeAlbum.description, activeAlbum.descriptionEn) }}</p>
-              </div>
+              <header class="lb-album-header lb-album-header--grid">
+                <div class="lb-album-header__meta">
+                  <span class="lb-album-header__event">{{ t(activeAlbum.event, activeAlbum.eventEn) }}</span>
+                  <span class="lb-album-header__date">
+                    <Calendar :size="12" />
+                    <span>{{ t(activeAlbum.dateLabel, activeAlbum.dateLabelEn) }}</span>
+                  </span>
+                </div>
+                <h3>{{ t(activeAlbum.title, activeAlbum.titleEn) }}</h3>
+              </header>
               <div class="lb-grid">
                 <button
                   v-for="(photo, idx) in activePhotos"
@@ -469,7 +485,7 @@ onUnmounted(() => {
                 >
                   <img :src="photo.src" :alt="t(photo.caption, photo.captionEn)" loading="lazy" />
                   <span class="lb-grid__badge">{{ String(idx + 1).padStart(2, '0') }}</span>
-                  <span class="lb-grid__cap">{{ t(photo.caption, photo.captionEn) }}</span>
+                  <span v-if="!isDonorAlbum" class="lb-grid__cap">{{ t(photo.caption, photo.captionEn) }}</span>
                 </button>
               </div>
             </div>
@@ -493,12 +509,16 @@ onUnmounted(() => {
 .gallery-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 34px;
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: rgba(255, 245, 235, 0.04);
+  gap: 12px;
+  max-width: 100%;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: rgba(24, 6, 2, 0.45);
   border: 1px solid rgba(255, 214, 153, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .toolbar-row {
@@ -506,69 +526,84 @@ onUnmounted(() => {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gallery-meta-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 22px;
 }
 
 .g-filter-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 15px;
+  gap: 7px;
+  padding: 7px 13px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 214, 153, 0.28);
-  background: rgba(255, 255, 255, 0.055);
-  color: #ffffff;
-  font-size: 0.85rem;
+  border: 1px solid rgba(255, 214, 153, 0.2);
+  background: rgba(255, 245, 235, 0.05);
+  color: rgba(255, 244, 230, 0.92);
+  font-size: 0.82rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
-  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .g-filter-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 21px;
-  height: 21px;
+  min-width: 20px;
+  height: 20px;
   padding-inline: 6px;
   border-radius: 9999px;
-  background: rgba(255, 214, 153, 0.16);
+  background: rgba(255, 214, 153, 0.14);
   color: var(--gold-300);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 .g-filter-pill:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 214, 153, 0.65);
+  transform: translateY(-1px);
+  border-color: rgba(255, 214, 153, 0.55);
+  color: #ffffff;
 }
 
 .g-filter-pill--active,
 .g-filter-pill--active:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: #140602;
+  background: linear-gradient(135deg, #ffd98a 0%, #e8a428 100%);
+  border-color: #ffd98a;
+  color: #240802;
   font-weight: 700;
+  box-shadow: 0 2px 8px rgba(232, 164, 40, 0.2);
 }
 
 .g-filter-pill--active .g-filter-count {
-  background: rgba(232, 99, 10, 0.16);
-  color: var(--robe-700);
+  background: rgba(36, 8, 2, 0.14);
+  color: #240802;
 }
 
 .gallery-hint {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 0.78rem;
+  color: rgba(255, 232, 206, 0.68);
+  white-space: nowrap;
 }
 
 /* Date Filter Row */
@@ -576,37 +611,46 @@ onUnmounted(() => {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 214, 153, 0.12);
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 214, 153, 0.1);
 }
 
 .date-filter-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--gold-300);
+  color: rgba(255, 214, 153, 0.78);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .date-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .date-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 214, 153, 0.2);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 214, 153, 0.16);
+  background: rgba(255, 245, 235, 0.035);
   color: rgba(255, 240, 224, 0.88);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
@@ -618,15 +662,15 @@ onUnmounted(() => {
 }
 
 .date-pill:hover {
-  border-color: rgba(255, 214, 153, 0.55);
+  border-color: rgba(255, 214, 153, 0.48);
   color: #ffffff;
 }
 
 .date-pill--active,
 .date-pill--active:hover {
-  background: rgba(232, 99, 10, 0.32);
-  border-color: var(--gold-300);
-  color: #ffffff;
+  background: rgba(247, 179, 43, 0.2);
+  border-color: rgba(255, 214, 153, 0.55);
+  color: #ffe4a8;
   font-weight: 700;
 }
 
@@ -653,7 +697,7 @@ onUnmounted(() => {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
 }
 
 .gallery-morph-move {
@@ -681,11 +725,14 @@ onUnmounted(() => {
 
 .g-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: 22px;
   overflow: hidden;
-  aspect-ratio: 4 / 3.5;
   cursor: pointer;
-  background: #1d0702;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 208, 138, 0.08) 0%, transparent 55%),
+    #230903;
   border: 1px solid rgba(255, 214, 153, 0.22);
   box-shadow:
     0 14px 34px rgba(10, 2, 0, 0.34),
@@ -718,22 +765,25 @@ onUnmounted(() => {
 }
 
 .g-card__media {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
+  background: #180602;
+  flex-shrink: 0;
 }
 
 .g-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center 25%;
   transform: scale(1.01);
   transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .g-card:hover .g-card__img {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 .g-card__sheen {
@@ -756,146 +806,95 @@ onUnmounted(() => {
   transform: translateX(130%);
 }
 
-.g-card__frame {
+.g-card__count {
   position: absolute;
-  inset: 10px;
-  z-index: 2;
-  border-radius: 15px;
-  border: 1px solid rgba(255, 214, 153, 0);
-  pointer-events: none;
-  transition: border-color 0.32s ease, inset 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.g-card:hover .g-card__frame {
-  inset: 8px;
-  border-color: rgba(255, 214, 153, 0.36);
-}
-
-.g-card__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 5, 2, 0.44) 0%,
-    rgba(22, 5, 2, 0.06) 38%,
-    rgba(22, 5, 2, 0.56) 66%,
-    rgba(22, 5, 2, 0.94) 100%
-  );
-}
-
-/* Top Bar */
-.g-card__top {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  right: 13px;
+  top: 12px;
+  right: 12px;
   z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(24, 6, 2, 0.78);
+  border: 1px solid rgba(255, 214, 153, 0.42);
+  color: var(--gold-300);
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+/* Luxurious Mahogany & Gold Card Body Below Photo */
+.g-card__dock {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+  background: linear-gradient(180deg, rgba(44, 13, 5, 0.94) 0%, rgba(25, 7, 2, 0.98) 100%);
+  border-top: 1px solid rgba(255, 214, 153, 0.18);
+  transition: background-color 0.28s ease;
+}
+
+.g-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-}
-
-.g-card__date {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--gold-300);
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: rgba(24, 6, 2, 0.72);
-  border: 1px solid rgba(255, 214, 153, 0.36);
-  backdrop-filter: blur(10px);
-}
-
-.g-card__cat {
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-}
-
-.g-card__count {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(199, 62, 8, 0.9), rgba(232, 99, 10, 0.9));
-  border: 1px solid rgba(255, 214, 153, 0.45);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  backdrop-filter: blur(10px);
-}
-
-/* Bottom Floating Glass Dock */
-.g-card__dock {
-  position: absolute;
-  left: 13px;
-  right: 13px;
-  bottom: 13px;
-  z-index: 3;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(24, 6, 2, 0.7);
-  border: 1px solid rgba(255, 214, 153, 0.24);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition:
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.g-card:hover .g-card__dock {
-  background: rgba(24, 6, 2, 0.88);
-  border-color: rgba(255, 214, 153, 0.44);
-  transform: translateY(-2px);
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .g-card__event {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: rgba(247, 179, 43, 0.14);
+  border: 1px solid rgba(255, 214, 153, 0.32);
+  font-size: 0.74rem;
+  font-weight: 700;
   color: var(--gold-300);
-  margin-bottom: 2px;
+}
+
+.g-card__date-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(255, 232, 206, 0.72);
+  white-space: nowrap;
 }
 
 .g-card__title {
   font-family: var(--font-heading);
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.5;
   color: #ffffff;
-  margin-bottom: 10px;
+  margin: 10px 0 14px;
 }
 
 .album-mini-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 214, 153, 0.12);
 }
 
 .album-thumbs {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .album-thumb {
-  width: 34px;
-  height: 26px;
-  border-radius: 6px;
+  width: 42px;
+  height: 30px;
+  border-radius: 8px;
   overflow: hidden;
   border: 1px solid rgba(255, 214, 153, 0.38);
   padding: 0;
@@ -905,7 +904,7 @@ onUnmounted(() => {
 }
 
 .album-thumb:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
   border-color: #ffffff;
 }
 
@@ -920,50 +919,40 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 26px;
-  padding-inline: 7px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
+  height: 30px;
+  padding-inline: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
   color: var(--gold-300);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
+}
+
+.g-card__cat-inline {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(255, 232, 206, 0.68);
 }
 
 .g-card__cta {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 214, 153, 0.1);
+  border: 1px solid rgba(255, 214, 153, 0.28);
   font-size: 0.74rem;
   font-weight: 700;
   color: var(--gold-300);
   white-space: nowrap;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
-.g-card__reveal {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s ease,
-    margin-top 0.28s ease;
-}
-
-.g-card__reveal > * {
-  overflow: hidden;
-}
-
-.g-card:hover .g-card__reveal,
-.g-card:focus-visible .g-card__reveal {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  margin-top: 8px;
-}
-
-.g-card__desc {
-  font-size: 0.78rem;
-  line-height: 1.58;
-  color: rgba(255, 240, 224, 0.88);
+.g-card:hover .g-card__cta {
+  background: #ffd98a;
+  border-color: #ffd98a;
+  color: #1c0702;
 }
 
 /* =========================================================
@@ -1012,6 +1001,7 @@ onUnmounted(() => {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .lightbox__counter {
@@ -1126,6 +1116,54 @@ onUnmounted(() => {
   border-radius: 9999px;
 }
 
+.lb-album-header {
+  flex-shrink: 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(255, 245, 235, 0.055);
+  border: 1px solid rgba(255, 214, 153, 0.22);
+}
+
+.lb-album-header--grid {
+  margin-bottom: 16px;
+}
+
+.lb-album-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lb-album-header__event {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 9999px;
+  background: rgba(247, 179, 43, 0.15);
+  border: 1px solid rgba(255, 214, 153, 0.34);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-300);
+}
+
+.lb-album-header__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: rgba(255, 232, 206, 0.75);
+}
+
+.lb-album-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  line-height: 1.48;
+  color: #ffffff;
+}
+
 .lb-slide {
   flex-shrink: 0;
   border-radius: 22px;
@@ -1141,10 +1179,25 @@ onUnmounted(() => {
 }
 
 .lb-slide__media {
+  position: relative;
   background: #120401;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.lb-slide__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(24, 6, 2, 0.78);
+  border: 1px solid rgba(255, 214, 153, 0.42);
+  color: var(--gold-300);
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
 }
 
 .lb-slide__img {
@@ -1155,19 +1208,15 @@ onUnmounted(() => {
 }
 
 .lb-slide__info {
-  padding: 16px 22px 20px;
+  padding: 14px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #ffffff;
 }
 
-.lb-slide__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
 .lb-slide__num {
+  flex-shrink: 0;
   font-family: var(--font-heading);
   font-size: 0.74rem;
   font-weight: 700;
@@ -1178,21 +1227,9 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 208, 138, 0.3);
 }
 
-.lb-slide__cat {
-  font-size: 0.8rem;
-  color: var(--gold-300);
-  font-weight: 600;
-}
-
-.lb-slide__date {
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.lb-slide__info h3 {
-  font-family: var(--font-heading);
-  font-size: 1.08rem;
-  line-height: 1.45;
+.lb-slide__info p {
+  font-size: 0.94rem;
+  line-height: 1.5;
   color: #ffffff;
 }
 
@@ -1315,17 +1352,94 @@ onUnmounted(() => {
 
 @media (max-width: 640px) {
   .gallery-toolbar {
-    padding: 14px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    gap: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .gallery-filters {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 24px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+  }
+
+  .gallery-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .g-filter-pill {
+    padding: 6px 11px;
+    font-size: 0.76rem;
+  }
+
+  .gallery-meta-bar {
+    justify-content: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .gallery-hint {
+    font-size: 0.74rem;
+    opacity: 0.82;
+  }
+
+  .date-filter-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .date-filter-label span {
+    display: none;
+  }
+
+  .date-pills {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-right: 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 86%, transparent 100%);
+  }
+
+  .date-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .date-pill {
+    padding: 5px 10px;
+    font-size: 0.74rem;
   }
 
   .gallery-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 
-  .g-card__reveal {
-    grid-template-rows: 1fr;
-    opacity: 1;
-    margin-top: 6px;
+  .g-card {
+    border-radius: 18px;
+  }
+
+  .g-card__dock {
+    padding: 14px 15px 16px;
   }
 
   .lightbox {
@@ -1337,13 +1451,38 @@ onUnmounted(() => {
     border-radius: 20px;
   }
 
+  .lightbox__topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .lightbox__topbar-date,
   .lightbox__topbar-title {
     display: none;
   }
 
+  .lightbox__topbar-actions {
+    gap: 6px;
+  }
+
+  .lightbox__mode-btn {
+    padding: 5px 10px;
+    font-size: 0.74rem;
+  }
+
+  .lightbox__ctrl,
+  .lightbox__close {
+    width: 32px;
+    height: 32px;
+  }
+
   .lightbox__scroll {
-    padding: 16px 14px 24px;
-    gap: 18px;
+    padding: 14px 12px 24px;
+    gap: 16px;
+  }
+
+  .lb-album-header {
+    padding: 13px 14px;
   }
 
   .lightbox__rail {
@@ -1351,7 +1490,7 @@ onUnmounted(() => {
   }
 
   .lb-slide__info {
-    padding: 14px 16px 18px;
+    padding: 12px 14px 14px;
   }
 }
 

@@ -1530,7 +1530,7 @@ export const galleryItems = [
     "titleEn": "Mrs. Srey Neang Khuon and family",
     "category": "អ្នកចូលរួមកសាង",
     "categoryEn": "Contributors",
-    "src": "/images/donors/donor-05-1.jpg",
+    "src": "/images/donors/donor-05-2.jpg",
     "description": "Mrs. Srey Neang Khuon and family (Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $200 • ៤ ការ៉េ នៅថ្ងៃទី ០៧ ធ្នូ ២០២៦។",
     "descriptionEn": "Mrs. Srey Neang Khuon and family • Minnesota contributed $200 toward the new Watt Mahasanghadhipati land fund on Dec 7, 2026.",
     "photos": [

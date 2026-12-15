@@ -4,7 +4,7 @@ import HistoryAbbotSection from '../components/HistoryAbbotSection.vue'
 import { pagodaInfo } from '../data/pagodaData'
 
 const stats = [
-  { value: '១០.៧១ អេកឺ', label: 'ផ្ទៃដីវត្តថ្មី', labelEn: 'New Temple Land' },
+  { value: '១០.៧១ អេកឺ', valueEn: '10.71 Acres', label: 'ផ្ទៃដីវត្តថ្មី', labelEn: 'New Temple Land' },
   { value: '$360,000', label: 'គោលដៅបង់ដីវត្ត', labelEn: 'Land Fund Goal' },
 ]
 </script>

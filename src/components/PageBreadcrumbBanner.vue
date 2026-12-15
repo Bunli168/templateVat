@@ -1,6 +1,6 @@
 <script setup>
 import { RouterLink } from 'vue-router'
-import { Home, ChevronRight, Sparkles, ArrowUpRight } from 'lucide-vue-next'
+import { Sparkles, ArrowUpRight } from 'lucide-vue-next'
 import { useI18n } from '../composables/useI18n'
 
 const { t } = useI18n()
@@ -27,37 +27,14 @@ defineProps({
 
 <template>
   <header class="page-hero">
-    <div class="page-hero__bg" aria-hidden="true">
-      <img
-        :src="image"
-        :alt="imageAlt || title"
-        :style="{ objectPosition: imagePosition }"
-        fetchpriority="high"
-      />
-      <div class="page-hero__scrim"></div>
+    <div class="page-hero__ambient" aria-hidden="true">
+      <img :src="image" alt="" :style="{ objectPosition: imagePosition }" />
     </div>
 
     <div class="container page-hero__inner">
-      <!-- Breadcrumb -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol class="breadcrumb__list">
-          <li>
-            <RouterLink to="/" class="breadcrumb__link">
-              <Home :size="14" />
-              <span>{{ t('ទំព័រដើម', 'Home') }}</span>
-            </RouterLink>
-          </li>
-          <li class="breadcrumb__sep" aria-hidden="true">
-            <ChevronRight :size="14" />
-          </li>
-          <li class="breadcrumb__current" aria-current="page">
-            {{ t(crumb, crumbEn) }}
-          </li>
-        </ol>
-      </nav>
-
-      <div class="page-hero__content">
-        <div class="page-hero__text">
+      <div class="page-hero__grid">
+        <!-- Text Column (Left on Desktop, Below Image on Mobile) -->
+        <div class="page-hero__main">
           <span v-if="eyebrow" class="hero-eyebrow">
             <Sparkles :size="14" />
             <span>{{ t(eyebrow, eyebrowEn) }}</span>
@@ -70,31 +47,42 @@ defineProps({
           <p v-if="subtitle" class="page-hero__subtitle">
             {{ t(subtitle, subtitleEn) }}
           </p>
+
+          <div v-if="stats.length || ctaLabel" class="page-hero__footer">
+            <div v-if="stats.length" class="hero-highlights">
+              <div v-for="stat in stats" :key="stat.value" class="hero-stat">
+                <strong>{{ t(stat.value, stat.valueEn || stat.value) }}</strong>
+                <span>{{ t(stat.label, stat.labelEn) }}</span>
+              </div>
+            </div>
+
+            <RouterLink v-if="ctaTo && ctaLabel" :to="ctaTo" class="btn btn--gold hero-cta">
+              <span>{{ t(ctaLabel, ctaLabelEn) }}</span>
+              <ArrowUpRight :size="16" />
+            </RouterLink>
+
+            <a
+              v-else-if="ctaHref && ctaLabel"
+              :href="ctaHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--gold hero-cta"
+            >
+              <span>{{ t(ctaLabel, ctaLabelEn) }}</span>
+              <ArrowUpRight :size="16" />
+            </a>
+          </div>
         </div>
 
-        <div v-if="stats.length || ctaLabel" class="page-hero__side">
-          <div v-if="stats.length" class="hero-highlights">
-            <div v-for="stat in stats" :key="stat.value" class="hero-stat">
-              <strong>{{ stat.value }}</strong>
-              <span>{{ t(stat.label, stat.labelEn) }}</span>
-            </div>
-          </div>
-
-          <RouterLink v-if="ctaTo && ctaLabel" :to="ctaTo" class="btn btn--gold hero-cta">
-            <span>{{ t(ctaLabel, ctaLabelEn) }}</span>
-            <ArrowUpRight :size="16" />
-          </RouterLink>
-
-          <a
-            v-else-if="ctaHref && ctaLabel"
-            :href="ctaHref"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--gold hero-cta"
-          >
-            <span>{{ t(ctaLabel, ctaLabelEn) }}</span>
-            <ArrowUpRight :size="16" />
-          </a>
+        <!-- Dedicated Unobstructed Photo Frame (Right on Desktop, Full-Bleed Top on Mobile) -->
+        <div class="page-hero__media">
+          <img
+            :src="image"
+            :alt="imageAlt || title"
+            :style="{ objectPosition: imagePosition }"
+            fetchpriority="high"
+          />
+          <div class="page-hero__media-fade" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -104,44 +92,27 @@ defineProps({
 <style scoped>
 .page-hero {
   position: relative;
-  min-height: clamp(390px, 48vh, 500px);
-  display: flex;
-  align-items: flex-end;
-  padding-top: calc(var(--nav-height) + 56px);
-  padding-bottom: clamp(36px, 4.5vw, 56px);
+  padding-top: calc(var(--nav-height) + 38px);
+  padding-bottom: clamp(32px, 4.5vw, 52px);
   overflow: hidden;
-  background-color: #2b0b03;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(247, 138, 30, 0.2) 0%, transparent 50%),
+    linear-gradient(165deg, #3b0e03 0%, #240702 100%);
 }
 
-.page-hero__bg {
+.page-hero__ambient {
   position: absolute;
-  inset: 0;
+  inset: -40px;
   z-index: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  filter: blur(42px);
 }
 
-.page-hero__bg img {
+.page-hero__ambient img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
-}
-
-.page-hero__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      95deg,
-      rgba(28, 6, 2, 0.92) 0%,
-      rgba(52, 13, 4, 0.72) 52%,
-      rgba(28, 6, 2, 0.44) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(24, 5, 2, 0.68) 0%,
-      rgba(24, 5, 2, 0.14) 38%,
-      rgba(61, 15, 3, 0.96) 100%
-    );
 }
 
 .page-hero__inner {
@@ -152,52 +123,15 @@ defineProps({
   gap: 20px;
 }
 
-.breadcrumb__list {
-  list-style: none;
-  display: inline-flex;
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(28, 7, 2, 0.62);
-  border: 1px solid rgba(255, 214, 153, 0.28);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  font-size: 0.82rem;
+  gap: clamp(24px, 4vw, 48px);
 }
 
-.breadcrumb__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 240, 224, 0.86);
-  transition: color 0.2s ease;
-}
-
-.breadcrumb__link:hover {
-  color: #ffffff;
-}
-
-.breadcrumb__sep {
-  display: inline-flex;
-  color: rgba(255, 214, 153, 0.55);
-}
-
-.breadcrumb__current {
-  color: var(--gold-300);
-  font-weight: 600;
-}
-
-.page-hero__content {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-.page-hero__text {
-  max-width: 720px;
+.page-hero__main {
+  min-width: 0;
 }
 
 .hero-eyebrow {
@@ -212,11 +146,11 @@ defineProps({
 
 .page-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.95rem);
   font-weight: 700;
   line-height: 1.28;
   color: #ffffff;
-  text-shadow: 0 8px 26px rgba(15, 3, 1, 0.52);
+  text-shadow: 0 8px 26px rgba(15, 3, 1, 0.42);
   margin-bottom: 12px;
 }
 
@@ -224,14 +158,15 @@ defineProps({
   font-size: clamp(0.95rem, 1.15vw, 1.04rem);
   color: rgba(255, 245, 236, 0.9);
   line-height: 1.8;
+  max-width: 660px;
 }
 
-.page-hero__side {
+.page-hero__footer {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 14px;
-  flex-shrink: 0;
+  margin-top: 22px;
 }
 
 .hero-highlights {
@@ -240,19 +175,19 @@ defineProps({
 }
 
 .hero-stat {
-  padding: 11px 18px;
+  padding: 10px 16px;
   border-radius: 16px;
-  background: rgba(28, 7, 2, 0.66);
+  background: rgba(28, 7, 2, 0.58);
   border: 1px solid rgba(255, 214, 153, 0.28);
   backdrop-filter: blur(12px);
   text-align: center;
-  min-width: 128px;
+  min-width: 124px;
 }
 
 .hero-stat strong {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.06rem;
+  font-size: 1.02rem;
   color: var(--gold-300);
 }
 
@@ -265,33 +200,80 @@ defineProps({
 .hero-cta {
   padding: 12px 22px;
   font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.page-hero__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 153, 0.28);
+  box-shadow: 0 22px 52px rgba(10, 2, 0, 0.5);
+  background: #1a0602;
+}
+
+.page-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.page-hero__media-fade {
+  display: none;
 }
 
 @media (max-width: 980px) {
-  .page-hero__content {
-    flex-direction: column;
-    align-items: flex-start;
+  .page-hero {
+    padding-top: 0;
   }
 
-  .page-hero__side {
-    align-items: flex-start;
+  .page-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .page-hero__media {
+    order: -1;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    aspect-ratio: auto;
+    height: clamp(320px, 52svh, 440px);
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .page-hero__media-fade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(24, 6, 2, 0.45) 0%,
+      transparent 24%,
+      transparent 78%,
+      #240702 100%
+    );
   }
 }
 
 @media (max-width: 640px) {
   .page-hero {
-    min-height: 310px;
-    padding-top: calc(var(--nav-height) + 26px);
-    padding-bottom: 28px;
+    padding-top: 0;
+    padding-bottom: 26px;
+  }
+
+  .page-hero__media {
+    height: clamp(300px, 48svh, 390px);
   }
 
   .page-hero__inner {
     gap: 14px;
-  }
-
-  .breadcrumb__list {
-    padding: 4px 11px;
-    font-size: 0.74rem;
   }
 
   .hero-eyebrow {
@@ -309,8 +291,11 @@ defineProps({
     line-height: 1.7;
   }
 
-  .page-hero__content {
-    gap: 18px;
+  .page-hero__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 16px;
   }
 
   .hero-highlights {
@@ -321,7 +306,7 @@ defineProps({
   .hero-stat {
     flex: 1;
     min-width: 0;
-    padding: 9px 10px;
+    padding: 10px 12px;
     border-radius: 13px;
   }
 
@@ -336,6 +321,9 @@ defineProps({
 
   .hero-cta {
     width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+    min-height: 46px;
     padding: 10px 16px;
     font-size: 0.85rem;
   }

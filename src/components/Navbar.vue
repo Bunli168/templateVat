@@ -249,6 +249,9 @@ onUnmounted(() => {
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Segmented Pill Track with Animated Sliding Pill */
@@ -446,6 +449,11 @@ onUnmounted(() => {
 }
 
 @media (max-width: 1040px) {
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
   .nav-track,
   .nav-right .nav-cta {
     display: none;
@@ -458,7 +466,42 @@ onUnmounted(() => {
 
 @media (max-width: 560px) {
   .nav-wrapper {
-    padding: 12px 14px 0;
+    padding: 10px 12px 0;
+  }
+
+  .nav-capsule {
+    gap: 8px;
+    padding: 6px 8px 6px 10px;
+  }
+
+  .brand {
+    gap: 7px;
+    padding-right: 0;
+  }
+
+  .brand__emblem {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand__name {
+    font-size: clamp(0.84rem, 3.8vw, 0.96rem);
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .lang-btn {
+    padding: 6px 9px;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
   }
 }
 </style>
