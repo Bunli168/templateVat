@@ -876,10 +876,30 @@ export const pagodaHistory = {
   foundedYear: 'ថ្ងៃទី ១៥ ខែវិច្ឆិកា ឆ្នាំ ២០២៦',
   summary:
     'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា (An Iowa Nonprofit Religious Corporation) បានផ្ដួចផ្ដើមទិញដី និងកសាងវត្តមហាសង្ឃាធិបតីថ្មីលើផ្ទៃដីទំហំ ១០.៧១ អេកឺ នៅទីក្រុង Sioux City រដ្ឋ Iowa ដើម្បីជាម្លប់ព្រះពុទ្ធសាសនា និងទីកន្លែងជួបជុំបដិបត្តិធម៌របស់ពុទ្ធបរិស័ទខ្មែរ។',
+  editorialTitle: 'សាវតារ វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា (២០២៦)',
+  editorialTitleEn: 'History of Watt Mahasanghadhipati Iowa (2026)',
+  editorialParagraphs: [
+    {
+      kh: 'វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា (Watt Mahasanghadhipati Iowa) ត្រូវបានផ្ដួចផ្ដើមបង្កើតឡើងក្រោមនាម «ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា» (Mahasanghadhipati Buddhist Society Iowa, Inc.) ដែលជាអង្គការសាសនាមិនស្វែងរកប្រាក់ចំណេញស្របច្បាប់នៅរដ្ឋអាយអូវ៉ា ដើម្បីផ្ដល់ម្លប់ព្រះពុទ្ធសាសនាថេរវាទ និងកន្លែងគោរពបូជាដល់សហគមន៍ខ្មែរ។ ទីតាំងវត្តថ្មីស្ថិតនៅអាសយដ្ឋាន 5900 Sioux River Rd, Sioux City, IA 51109 លើផ្ទៃដីសរុបទំហំ ១០.៧១ អេកឺ ដែលមានតម្លៃសរុប ៣៦ ម៉ឺនដុល្លារ ($360,000)។',
+      en: 'Watt Mahasanghadhipati Iowa was initiated under Mahasanghadhipati Buddhist Society Iowa, Inc., an Iowa nonprofit religious corporation founded to preserve Khmer Theravada Buddhism and provide a permanent spiritual home for the Cambodian Buddhist community. The sanctuary sits at 5900 Sioux River Rd, Sioux City, IA 51109, spanning 10.71 acres with a total acquisition goal of $360,000.',
+    },
+    {
+      kh: 'ស្ថិតនៅតាមបណ្ដោយដងផ្លូវ Sioux River Rd បរិវេណទីអារាមដ៏ស្ងប់ស្ងាត់នេះ ហ៊ុមព័ទ្ធដោយដើមឈើបៃតងធម្មជាតិ ខ្យល់អាកាសបរិសុទ្ធ និងទីធ្លាទូលំទូលាយស័ក្ដិសមបំផុតសម្រាប់ការចម្រើនសមាធិ ការដើរចង្ក្រម និងការប្រារព្ធពិធីបុណ្យប្រពៃណីជាតិ។ នៅលើដីនេះមានផ្ទះបន្ទប់គេង ២ និងបន្ទប់ទឹក ២ ស្រាប់ សម្រាប់ព្រះសង្ឃគង់ចាំព្រះវស្សា ប្រតិបត្តិធម៌ប្រចាំថ្ងៃ និងទទួលស្វាគមន៍ពុទ្ធបរិស័ទជិតឆ្ងាយ។',
+      en: 'Located along Sioux River Rd, the 10.71-acre grounds are surrounded by peaceful greenery, fresh river-valley air, and generous open space suited for mindfulness meditation, walking practice, and traditional ceremonies. The property already includes a two-bedroom, two-bathroom residence serving resident monastics and welcoming devotees year-round.',
+    },
+    {
+      kh: 'ការកសាងទីអារាមដ៏ឧត្តុង្គឧត្តមនេះ ស្ថិតក្រោមការដឹកនាំ និងឧបត្ថម្ភគាំទ្រដ៏ខ្ពង់ខ្ពស់ពីព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ) ព្រះប្រធានពុទ្ធិកសមាគមព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក រួមជាមួយព្រះគ្រូចៅអធិការស្ថាបនិក ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាអ្នកដឹកនាំផ្ទាល់។ តាមរយៈលិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី (១ ម៉ែត្រការ៉េ ស្មើនឹង $50) គ្រួសារពុទ្ធបរិស័ទពីរដ្ឋ Iowa, Minnesota, Ohio, California និងគ្រប់ទិសទី បានចូលរួមសាមគ្គីកសាងជាបន្តបន្ទាប់។',
+      en: 'The founding effort proceeds under the supreme spiritual guidance of Most Venerable Iddhimuni Meng Sang (Nyanasaro), President of the Cambodian Buddhist Monk Society in the United States, alongside Founding Abbot and Treasurer Bhikkhu Phurivaddho Chandaravoth Hou. Through the new temple land appeal at $50 per square meter, generous families from Iowa, Minnesota, Ohio, California, and beyond continue to unite in support.',
+    },
+    {
+      kh: 'ផ្អែកលើទស្សនវិស័យវែងឆ្ងាយ និងប្លង់មេ 3D របស់វត្ត ទីអារាមនេះនឹងត្រូវអភិវឌ្ឍជាជំហានៗ រួមមានសាលាធម្មសភា កុដិព្រះសង្ឃ ស្រះឈូក សួនសមាធិ និងព្រះវិហារបុរាណខ្មែរដ៏វិចិត្រ។ គោលដៅចម្បងគឺថែរក្សាព្រះពុទ្ធវចនៈ ការសូត្រមន្តជាភាសាបាលី-ខ្មែរ ការអប់រំសីលធម៌ និងមរតកវប្បធម៌ខ្មែរឱ្យគង់វង្សរុងរឿងសម្រាប់កូនចៅជំនាន់ក្រោយនៅសហរដ្ឋអាមេរិក។',
+      en: 'Guided by a long-term 3D architectural masterplan, the monastery will grow phase by phase with a Dhamma hall, monastic quarters, lotus pond, meditation garden, and a traditional Khmer Vihear. Above all, it stands to preserve Theravada teachings, Pali-Khmer chanting, ethical living, and Cambodian cultural heritage for future generations across America.',
+    },
+  ],
   stats: [
-    { value: '១០.៧១ អេកឺ', label: 'ផ្ទៃដីវត្តថ្មី (10.71 acres)' },
-    { value: '$360,000', label: 'តម្លៃដី និងផ្ទះ ២បន្ទប់គេង ២បន្ទប់ទឹក' },
-    { value: '$50 / ម៉ែត្រការ៉េ', label: 'សទ្ធាឧបត្ថម្ភបង់ដីវត្តថ្មី' },
+    { value: '១០.៧១ អេកឺ', valueEn: '10.71 Acres', label: 'ផ្ទៃដីវត្តថ្មី (10.71 acres)', labelEn: 'New Monastery Land' },
+    { value: '$360,000', valueEn: '$360,000', label: 'តម្លៃដី និងផ្ទះ ២បន្ទប់គេង ២បន្ទប់ទឹក', labelEn: 'Land & 2-Bed, 2-Bath Residence' },
+    { value: '$50 / ម៉ែត្រការ៉េ', valueEn: '$50 / m²', label: 'សទ្ធាឧបត្ថម្ភបង់ដីវត្តថ្មី', labelEn: 'New Temple Land Sponsorship' },
   ],
   milestones: [
     {
@@ -908,6 +928,65 @@ export const pagodaHistory = {
     },
   ],
 }
+
+export const editorialShowcaseSlides = [
+  {
+    id: 'sanctuary-land',
+    image: '/images/hero-pagoda.jpg',
+    imagePosition: 'center 42%',
+    title: 'ទីអារាម និងគម្រោងដីវត្តថ្មី ១០.៧១ អេកឺ',
+    titleEn: 'New Monastery Grounds — 10.71 Acres in Sioux City, IA',
+    description:
+      'វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា កំពុងផ្ដួចផ្ដើមទិញដីវត្តថ្មីទំហំ ១០.៧១ អេកឺ នៅអាសយដ្ឋាន 5900 Sioux River Rd, Sioux City, IA 51109 ដែលមានតម្លៃសរុប $360,000។ ពុទ្ធបរិស័ទ និងសប្បុរសជនអាចចូលរួមឧបត្ថម្ភជាវដីវត្តថ្មីក្នុងអត្រា $50 ក្នុង ១ ម៉ែត្រការ៉េ ដើម្បីរួមគ្នាកសាងម្លប់ព្រះពុទ្ធសាសនាខ្មែរឱ្យគង់វង្ស។',
+    descriptionEn:
+      'Watt Mahasanghadhipati Iowa is acquiring 10.71 acres of tranquil river-valley sanctuary land at 5900 Sioux River Rd, Sioux City, IA 51109 ($360,000 goal). Devotees and families can sponsor temple land at $50 per square meter to establish a lasting Khmer Buddhist center for generations.',
+    ctaLabel: 'មើលបន្ថែម',
+    ctaLabelEn: 'See More',
+    ctaTo: '/donate',
+  },
+  {
+    id: 'masterplan-3d',
+    image: '/images/pagoda-masterplan.jpg',
+    imagePosition: 'center 50%',
+    title: 'ប្លង់មេ 3D ព្រះវិហារ ស្រះឈូក និងបរិស្ថានបៃតង',
+    titleEn: '3D Architectural Masterplan & Green Sanctuary',
+    description:
+      'ផ្អែកលើប្លង់មេស្ថាបត្យកម្មខ្មែរប្រពៃណី ទីធ្លាវត្តត្រូវបានរៀបចំឱ្យមានព្រះវិហារដំបូលជហ្វាកោង សាលាធម្មសភា ស្រះឈូកធម្មជាតិ ផ្លូវដើរចង្ក្រម និងព្រៃឈើបៃតងត្រជាក់ត្រជុំ សម្រាប់ការបដិបត្តិធម៌ និងពិធីបុណ្យសហគមន៍។',
+    descriptionEn:
+      'Designed around classic Khmer sacred architecture, the masterplan integrates a traditional Vihear sanctuary, Dhamma hall, natural lotus pond, walking meditation paths, and lush green grounds for peaceful community gathering and study.',
+    ctaLabel: 'មើលបន្ថែម',
+    ctaLabelEn: 'See More',
+    ctaTo: '/environment',
+  },
+  {
+    id: 'dhamma-life',
+    image: '/images/dhamma-practice.jpg',
+    imagePosition: 'center 45%',
+    title: 'ការប្រតិបត្តិសមាធិ និងសូត្រមន្តប្រចាំថ្ងៃ',
+    titleEn: 'Daily Vipassana Meditation & Chanting Practice',
+    description:
+      'ជារៀងរាល់ថ្ងៃ វត្តមានកម្មវិធីសូត្រមន្តព្រឹក-ល្ងាច ការអង្គុយសមាធិអានាបានស្សតិ ការដើរចង្ក្រម ការសមាទានសីលក្នុងថ្ងៃឧបោសថសីល និងការសិក្សាពុទ្ធវចនៈ ដើម្បីអប់រំផ្លូវចិត្តឱ្យស្ងប់សុខ និងប្រកបដោយបញ្ញា។',
+    descriptionEn:
+      'Each day at the monastery centers around morning and evening chanting, mindfulness meditation, walking practice, holy-day precept observance, and Dhamma study open to all ages seeking calm and inner clarity.',
+    ctaLabel: 'មើលបន្ថែម',
+    ctaLabelEn: 'See More',
+    ctaTo: '/dhamma',
+  },
+  {
+    id: 'khmer-festivals',
+    image: '/images/buddhist-festival.jpg',
+    imagePosition: 'center 45%',
+    title: 'ពិធីបុណ្យប្រពៃណីព្រះពុទ្ធសាសនាខ្មែរប្រចាំឆ្នាំ',
+    titleEn: 'Annual Khmer Buddhist Festivals & Traditions',
+    description:
+      'ពេញមួយឆ្នាំ ពុទ្ធបរិស័ទជួបជុំគ្នាប្រារព្ធពិធីបុណ្យធំៗដូចជា មាឃបូជា ចូលឆ្នាំថ្មីប្រពៃណីជាតិ វិសាខបូជា កាន់បិណ្ឌ-ភ្ជុំបិណ្ឌ និងបុណ្យកឋិនទានសាមគ្គី ដើម្បីបំពេញបុណ្យកុសល និងផ្សារភ្ជាប់សាមគ្គីភាពគ្រួសារខ្មែរ។',
+    descriptionEn:
+      'Throughout the year, our community gathers to celebrate Meak Bochea, Khmer New Year, Visak Bochea, Pchum Ben, and Kathen — uniting families in generosity, ancestral remembrance, and living Khmer cultural heritage.',
+    ctaLabel: 'មើលបន្ថែម',
+    ctaLabelEn: 'See More',
+    ctaTo: '/festivals',
+  },
+]
 
 const leadFounder = {
   id: 'founder-1',
@@ -1156,56 +1235,16 @@ export const ecoPrinciples = [
 
 export const festivals = [
   {
-    id: 'meak-bochea',
-    name: 'បុណ្យមាឃបូជា',
-    category: 'annual',
-    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
-    khmerDate: 'ថ្ងៃ ១៥ កើត ខែមាឃ',
-    monthBadge: 'ខែកុម្ភៈ',
-    image: '/images/meak-bochea.jpg',
-    imageFit: 'contain',
-    imageBg: '#8a3d08',
-    buddhaAlt: 'សូមអនុមោទនាបុណ្យមាឃបូជា — ថ្ងៃ ១៥ កើត ខែមាឃ',
-    shortDesc:
-      'រំឭកដល់ថ្ងៃដែលព្រះសម្មាសម្ពុទ្ធទ្រង់សម្ដែងឱវាទបាតិមោក្ខ និងថ្ងៃប្រកាសដាក់ព្រះជន្មាយុសង្ខារ។',
-    fullDescription:
-      'បុណ្យមាឃបូជា គឺជាពិធីបុណ្យដ៏សំខាន់មួយក្នុងព្រះពុទ្ធសាសនា ដើម្បីរំឭកដល់ចតុរង្គសន្និបាត ដែលមានព្រះអរហន្ត ១,២៥០ អង្គ មកជួបជុំគ្នាដោយឥតបានណាត់ទុកជាមុន។ នៅវត្តមហាសង្ឃាធិបតី មានពិធីរាប់បាត្រពេលព្រឹក ស្ដាប់ធម្មទេសនា និងដង្ហែប្រទីប។',
-    schedule: [
-      '០៨:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សមាទានសីល និងរាប់បាត្រព្រះសង្ឃ',
-      '០១:៣០ រសៀល — ធម្មសាកច្ឆា អំពីគោលការណ៍ឱវាទបាតិមោក្ខទាំង ៣',
-      '០៦:០០ ល្ងាច — ពិធីអុជទៀនធូប ដង្ហែផ្កាឈូកប្រទក្សិណ',
-    ],
-    etiquette: 'សូមអញ្ជើញស្លៀកពាក់ពណ៌ស ឬសម្លៀកបំពាក់ប្រពៃណីខ្មែរដ៏សមរម្យ។',
-  },
-  {
-    id: 'khmer-new-year',
-    name: 'បុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិ',
-    category: 'annual',
-    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
-    khmerDate: 'ថ្ងៃទី ១៤–១៦ ខែមេសា',
-    monthBadge: 'ខែមេសា',
-    image: '/images/khmer-new-year.jpg',
-    imageFit: 'contain',
-    imageBg: '#f3e6db',
-    buddhaAlt: 'សួស្ដីឆ្នាំថ្មី បុណ្យចូលឆ្នាំថ្មីប្រពៃណីខ្មែរ',
-    shortDesc:
-      'ពិធីទទួលទេវតាឆ្នាំថ្មី ពូនភ្នំខ្សាច់ ស្រង់ព្រះ និងលេងល្បែងប្រជាប្រិយខ្មែរដ៏រីករាយ។',
-    fullDescription:
-      'ក្នុងឱកាសបុណ្យចូលឆ្នាំថ្មី វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា រៀបចំពិធីបុណ្យតាមប្រពៃណីខ្មែរ មានការប្រគេនចង្ហាន់ព្រះសង្ឃ ពូនភ្នំខ្សាច់ឧទ្ទិសកុសល ពិធីស្រង់ព្រះពុទ្ធរូប និងស្រង់ទឹកជូនមាតាបិតា ព្រមទាំងល្បែងប្រជាប្រិយខ្មែរ។',
-    schedule: [
-      '០៩:០០ ព្រឹក — ពិធីទទួលទេវតាឆ្នាំថ្មី សមាទានសីល និងរាប់បាត្រ',
-      '១១:០០ ថ្ងៃត្រង់ — វេរចង្ហាន់ប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
-      '០១:៣០ រសៀល — ពូនភ្នំខ្សាច់ ពិធីស្រង់ព្រះ និងសូត្រមន្តបង្សុកូល',
-    ],
-    etiquette: 'សូមចូលរួមដោយក្ដីរីករាយ សុភាពរាបសារ និងគោរពប្រពៃណីជាតិ។',
-  },
-  {
     id: 'visak-bochea',
     name: 'បុណ្យវិសាខបូជា',
+    nameEn: 'Visak Bochea (International Vesak Day)',
     category: 'annual',
     categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
     khmerDate: 'ថ្ងៃ ១៥ កើត ខែពិសាខ',
+    khmerDateEn: 'Full Moon Day of Visakha (15th Waxing)',
     monthBadge: 'ខែឧសភា',
+    monthBadgeEn: 'May',
     image: '/images/visak-bochea.jpg',
     imageFit: 'contain',
     imageBg: '#5c2b20',
@@ -1214,6 +1253,16 @@ export const festivals = [
       'ពិធីបុណ្យអន្តរជាតិ រំឭកដល់ថ្ងៃប្រសូត ថ្ងៃត្រាស់ដឹង និងថ្ងៃបរិនិព្វាននៃព្រះសម្មាសម្ពុទ្ធ។',
     fullDescription:
       'វិសាខបូជា គឺជាថ្ងៃដ៏មហាអស្ចារ្យដែលអង្គការសហប្រជាជាតិទទួលស្គាល់ជាទិវាអន្តរជាតិ។ ពុទ្ធបរិស័ទជួបជុំគ្នាធ្វើបុណ្យដាក់ទាន រក្សាសីល ចម្រើនភាវនា និងដង្ហែទៀនប្រទីបយ៉ាងអធិកអធម។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យវិសាខបូជា គឺជាបុណ្យដ៏មហាឧត្តុង្គឧត្តមបំផុតក្នុងព្រះពុទ្ធសាសនា ដែលប្រារព្ធឡើងនាថ្ងៃពេញបូណ៌មី ១៥ កើត ខែពិសាខ ដើម្បីរំឭកដល់មហាហេតុការណ៍ដ៏អស្ចារ្យ ៣ យ៉ាងក្នុងព្រះជន្មព្រះសម្មាសម្ពុទ្ធគោតម គឺ៖ ព្រះអង្គប្រសូតនៅឧទ្យានលុម្ពិនី ព្រះអង្គត្រាស់ដឹងអនុត្តរសម្មាសម្ពោធិញ្ញាណក្រោមដើមពោធិព្រឹក្សនៅពុទ្ធគយា និងព្រះអង្គចូលបរិនិព្វាននៅឧទ្យានសាលវ័ននគរកុសិនារា។ នៅឆ្នាំ ១៩៩៩ អង្គការសហប្រជាជាតិបានប្រកាសទទួលស្គាល់ថ្ងៃវិសាខបូជាជាទិវាអន្តរជាតិ (UN Day of Vesak)។',
+        en: 'Visak Bochea is the holiest celebration on the Buddhist calendar, falling on the full moon of Visakha (May) to honor the three great events in the life of Siddhartha Gautama Buddha—each occurring on this exact lunar day: His birth in Lumbini, His Supreme Enlightenment beneath the Bodhi tree in Bodh Gaya, and His passing into Parinibbana at Kusinara. In 1999, the United Nations officially recognized Vesak as an International Day of Peace.',
+      },
+      {
+        kh: 'ក្នុងទិវាដ៏ស័ក្ដិសិទ្ធិនេះ ពុទ្ធបរិស័ទអញ្ជើញមកវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ដើម្បីសមាទានសីល ប្រគេនបាយសម្លចង្ហាន់ព្រឹក-ថ្ងៃត្រង់ និងស្ដាប់ព្រះធម៌ទេសនាស្តីពីពុទ្ធប្រវត្តិ និងអរិយសច្ច ៤។ លុះដល់ពេលរាត្រី មានពិធីសូត្រធម៌នមស្ការ ដង្ហែផ្កាឈូក ទៀនធូបប្រទីបជុំវិញទីអារាម និងអង្គុយសមាធិរាត្រីពេញបូណ៌មី ដើម្បីផ្សាយមេត្តាធម៌ និងសន្តិភាពដល់សត្វលោកទូទៅ។',
+        en: 'At Watt Mahasanghadhipati Iowa, the day opens with precept observance, morning alms-giving, and Dhamma discourses recounting the Buddha’s path to awakening and the Four Noble Truths. Under the evening full moon, the community lights lanterns and lotus offerings for a quiet circumambulation followed by guided moonlight meditation radiating loving-kindness toward all beings.',
+      },
+    ],
     schedule: [
       '០៨:៣០ ព្រឹក — សមាទានសីល ៨ និងស្ដាប់ព្រះធម៌ទេសនាពុទ្ធប្រវត្តិ',
       '១១:០០ ថ្ងៃត្រង់ — វេរភត្តាហារប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
@@ -1222,18 +1271,140 @@ export const festivals = [
     etiquette: 'អាចនាំមកនូវផ្កាឈូក ទៀន និងធូប សម្រាប់ថ្វាយបូជាព្រះរតនត្រ័យ។',
   },
   {
-    id: 'chol-vassa',
-    name: 'បុណ្យចូលព្រះវស្សា និងដង្ហែទៀនវស្សា',
+    id: 'meak-bochea',
+    name: 'បុណ្យមាឃបូជា',
+    nameEn: 'Meak Bochea Festival',
     category: 'annual',
     categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
+    khmerDate: 'ថ្ងៃ ១៥ កើត ខែមាឃ',
+    khmerDateEn: 'Full Moon Day of Magha (15th Waxing)',
+    monthBadge: 'ខែកុម្ភៈ',
+    monthBadgeEn: 'February',
+    image: '/images/meak-bochea.jpg',
+    imageFit: 'contain',
+    imageBg: '#8a3d08',
+    buddhaAlt: 'សូមអនុមោទនាបុណ្យមាឃបូជា — ថ្ងៃ ១៥ កើត ខែមាឃ',
+    shortDesc:
+      'រំឭកដល់ថ្ងៃដែលព្រះសម្មាសម្ពុទ្ធទ្រង់សម្ដែងឱវាទបាតិមោក្ខ និងថ្ងៃប្រកាសដាក់ព្រះជន្មាយុសង្ខារ។',
+    fullDescription:
+      'បុណ្យមាឃបូជា គឺជាពិធីបុណ្យដ៏សំខាន់មួយក្នុងព្រះពុទ្ធសាសនា ដើម្បីរំឭកដល់ចតុរង្គសន្និបាត ដែលមានព្រះអរហន្ត ១,២៥០ អង្គ មកជួបជុំគ្នាដោយឥតបានណាត់ទុកជាមុន។ នៅវត្តមហាសង្ឃាធិបតី មានពិធីរាប់បាត្រពេលព្រឹក ស្ដាប់ធម្មទេសនា និងដង្ហែប្រទីប។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យមាឃបូជា គឺជាបុណ្យធំមួយក្នុងព្រះពុទ្ធសាសនា ដែលប្រារព្ធឡើងនាថ្ងៃពេញបូណ៌មី ១៥ កើត ខែមាឃ ដើម្បីរំឭកដល់មហាហេតុការណ៍ប្រវត្តិសាស្ត្រពីរយ៉ាងគឺ៖ ចតុរង្គសន្និបាត (ការជួបជុំគ្នាប្រកបដោយអង្គ ៤) ដែលមានព្រះអរហន្ត ១,២៥០ អង្គ សុទ្ធសឹងជាឯហិភិក្ខុឧបសម្បទា មកជួបជុំគ្នានៅវត្តវេឡុវ័នដោយឥតបានណាត់ទុកជាមុន ហើយព្រះសម្មាសម្ពុទ្ធទ្រង់សម្ដែង «ឱវាទបាតិមោក្ខ» ជាធម្មនុញ្ញរួមនៃព្រះពុទ្ធសាសនា (មិនធ្វើអំពើបាបទាំងពួង បំពេញកុសលឱ្យបរិបូរណ៍ និងសម្អាតចិត្តឱ្យផូរផង់)។ ម្យ៉ាងទៀត ថ្ងៃនេះក៏ជាថ្ងៃដែលព្រះពុទ្ធទ្រង់ដាក់ព្រះជន្មាយុសង្ខារមុនថ្ងៃបរិនិព្វាន ៣ ខែផងដែរ។',
+        en: 'Meak Bochea is observed on the full moon of the lunar month of Magha to commemorate two sacred milestones in Buddhist history: the spontaneous Fourfold Assembly (Caturanga-sannipata) of 1,250 enlightened Arahant monks at Veluvana Monastery—where the Buddha delivered the Ovada Patimokkha, the foundational ethical summary of Buddhism ("avoid all evil, cultivate all good, purify the mind")—and the day the Buddha solemnly announced his impending Parinibbana three months later.',
+      },
+      {
+        kh: 'តាមប្រពៃណីខ្មែរ និងនៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ពុទ្ធបរិស័ទជិតឆ្ងាយនិយមស្លៀកពាក់ពណ៌សបរិសុទ្ធ អញ្ជើញមកជួបជុំគ្នាសមាទានសីល ៥ ឬសីល ៨ រាប់បាត្រប្រគេនភត្តាហារដល់ព្រះសង្ឃ និងស្ដាប់ព្រះធម៌ទេសនាស្តីពីគោលការណ៍ឱវាទបាតិមោក្ខ។ នៅពេលល្ងាច ព្រះសង្ឃ និងពុទ្ធបរិស័ទរួមគ្នាអុជទៀនធូប ផ្កាឈូក ដង្ហែប្រទក្សិណជុំវិញទីអារាម ៣ ជុំ ដើម្បីរំឭកគុណព្រះរតនត្រ័យ និងបណ្ដុះចិត្តមេត្តា ករុណា ប្រកបដោយសតិសម្បជញ្ញៈ។',
+        en: 'Following living Khmer tradition at Watt Mahasanghadhipati Iowa, devotees dress in white to observe the Five or Eight Precepts, offer morning alms and dana to the Sangha, and reflect on Dhamma teachings centered on patience, non-violence, and mental purification. As dusk falls, monks and laypeople gather with incense, lotus blossoms, and glowing candles for a mindful three-fold circumambulation (pradakshina) honoring the Triple Gem.',
+      },
+    ],
+    schedule: [
+      '០៨:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សមាទានសីល និងរាប់បាត្រព្រះសង្ឃ',
+      '០១:៣០ រសៀល — ធម្មសាកច្ឆា អំពីគោលការណ៍ឱវាទបាតិមោក្ខទាំង ៣',
+      '០៦:០០ ល្ងាច — ពិធីអុជទៀនធូប ដង្ហែផ្កាឈូកប្រទក្សិណ',
+    ],
+    etiquette: 'សូមអញ្ជើញស្លៀកពាក់ពណ៌ស ឬសម្លៀកបំពាក់ប្រពៃណីខ្មែរដ៏សមរម្យ។',
+  },
+  {
+    id: 'kathen',
+    name: 'បុណ្យកឋិនទានសាមគ្គី',
+    nameEn: 'Kathen Robe-Offering Festival',
+    category: 'annual',
+    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
+    khmerDate: 'ថ្ងៃ ១ រោច ខែអស្សុជ – ១៥ កើត ខែកត្តិក',
+    khmerDateEn: '1st Waning Ashvina to Full Moon Kartika (29-Day Window)',
+    monthBadge: 'ខែតុលា–វិច្ឆិកា',
+    monthBadgeEn: 'Oct–Nov',
+    image: '/images/kathen.jpg',
+    imageFit: 'contain',
+    imageBg: '#fffdf2',
+    buddhaAlt: 'សូមអនុមោទនាបុណ្យកឋិនទាន — ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
+    shortDesc:
+      'កាលទានដ៏ប្រសើរ នាំត្រៃចីវរ និងបរិក្ខារប្រគេនព្រះសង្ឃ និងរួមសាមគ្គីកសាងវត្តមហាសង្ឃាធិបតីថ្មី។',
+    fullDescription:
+      'បុណ្យកឋិនទាន គឺជាពិធីបុណ្យដ៏ធំ និងសប្បាយរីករាយបំផុតមួយក្នុងឆ្នាំ ដោយពុទ្ធបរិស័ទសាមគ្គីគ្នាដង្ហែអង្គកឋិនទាន មានត្រៃចីវរ និងបច្ច័យកសាង ដើម្បីប្រគេនព្រះសង្ឃ និងជួយបង់ដីកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យកឋិនទាន គឺជាមហាកាលទានដ៏វិសេសវិសាលក្នុងព្រះពុទ្ធសាសនា ដែលមានកំណត់ពេលវេលាប្រារព្ធតែ ២៩ ថ្ងៃប៉ុណ្ណោះក្នុងមួយឆ្នាំ គឺចាប់ពីថ្ងៃ ១ រោច ខែអស្សុជ ដល់ថ្ងៃ ១៥ កើត ខែកត្តិក និងអាចវេរប្រគេនក្នុងវត្តមួយបានតែម្ដងគត់ក្នុងមួយឆ្នាំ។ ព្រះសង្ឃដែលទទួលក្រាលគ្រងកឋិនត្រូវគង់ចាំព្រះវស្សាគ្មានដាច់គ្រប់ ៣ ខែ និងត្រូវសម្ដែងសង្ឃកម្មតាមពុទ្ធវិន័យ ដើម្បីសម្រេចអានិសង្ស ៥ យ៉ាងដល់ទាំងភិក្ខុសង្ឃ និងពុទ្ធបរិស័ទម្ចាស់ទាន។',
+        en: 'Kathen is Buddhism’s premier seasonal offering (Kaladana), observed strictly within a 29-day window from the first waning day of Ashvina to the full moon of Kartika and permitted only once per year in a given monastery. Guided by Vinaya rules, monastics who completed the full three-month Vassa retreat formally receive and spread the Kathen robe in a Sangha assembly, conferring five canonical blessings on both donors and recipients.',
+      },
+      {
+        kh: 'នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា បុណ្យកឋិនទានសាមគ្គីប្រព្រឹត្តទៅប្រកបដោយភាពសប្បាយរីករាយ និងភាតរភាព ដោយមានពិធីសូត្រមន្តចម្រើនព្រះបរិត្តនាពេលល្ងាច និងហែអង្គកឋិនទានប្រទក្សិណ ៣ ជុំ នាព្រឹកស្អែកជាមួយត្រៃចីវរ ផ្កាឈូក បរិក្ខារសង្ឃ និងបច្ច័យសទ្ធា ដើម្បីជួយឧបត្ថម្ភបង់ដី និងកសាងសមិទ្ធផលវត្តថ្មីឱ្យរីកចម្រើនឆាប់រហ័ស។',
+        en: 'At Watt Mahasanghadhipati Iowa, Kathen unites families from across neighboring states for evening Paritta chanting followed by a vibrant morning procession carrying triple robes (tricivara), monastic requisites, and collective building funds. Beyond honoring timeless tradition, the community’s Kathen generosity directly strengthens land payments and construction of the new sanctuary.',
+      },
+    ],
+    schedule: [
+      'ល្ងាចថ្ងៃទី ១ — ជួបជុំពុទ្ធបរិស័ទ សូត្រមន្តចម្រើនព្រះបរិត្ត និងស្ដាប់ធម្មទេសនា',
+      '០៩:០០ ព្រឹកថ្ងៃទី ២ — ដង្ហែអង្គកឋិនទានប្រទក្សិណ ៣ ជុំ',
+      '១០:៣០ ព្រឹក — វេរអង្គកឋិនទានប្រគេនព្រះសង្ឃ និងភត្តាហារសាមគ្គី',
+    ],
+    etiquette: 'ស្វាគមន៍ពុទ្ធបរិស័ទជិតឆ្ងាយចូលរួមចាប់មគ្គផលតាមសទ្ធាជ្រះថ្លា។',
+  },
+  {
+    id: 'khmer-new-year',
+    name: 'បុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិ',
+    nameEn: 'Khmer New Year (Choul Chnam Thmey)',
+    category: 'annual',
+    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
+    khmerDate: 'ថ្ងៃទី ១៤–១៦ ខែមេសា',
+    khmerDateEn: 'April 14–16 (3-Day Traditional New Year)',
+    monthBadge: 'ខែមេសា',
+    monthBadgeEn: 'April',
+    image: '/images/khmer-new-year.jpg',
+    imageFit: 'contain',
+    imageBg: '#f3e6db',
+    buddhaAlt: 'សួស្ដីឆ្នាំថ្មី បុណ្យចូលឆ្នាំថ្មីប្រពៃណីខ្មែរ',
+    shortDesc:
+      'ពិធីទទួលទេវតាឆ្នាំថ្មី ពូនភ្នំខ្សាច់ ស្រង់ព្រះ និងលេងល្បែងប្រជាប្រិយខ្មែរដ៏រីករាយ។',
+    fullDescription:
+      'ក្នុងឱកាសបុណ្យចូលឆ្នាំថ្មី វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា រៀបចំពិធីបុណ្យតាមប្រពៃណីខ្មែរ មានការប្រគេនចង្ហាន់ព្រះសង្ឃ ពូនភ្នំខ្សាច់ឧទ្ទិសកុសល ពិធីស្រង់ព្រះពុទ្ធរូប និងស្រង់ទឹកជូនមាតាបិតា ព្រមទាំងល្បែងប្រជាប្រិយខ្មែរ។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិខ្មែរ ប្រព្រឹត្តទៅរយៈពេល ៣ ថ្ងៃ នាពាក់កណ្ដាលខែមេសា ជាពិធីបុណ្យមហាសង្ក្រាន្តដ៏ធំប្រចាំឆ្នាំ ដើម្បីផ្លាស់ប្ដូរចូលសករាជថ្មី និងថ្លែងអំណរគុណដល់ផល្លានុផលកសិកម្ម។ ថ្ងៃទី ១ ហៅថា «មហាសង្ក្រាន្ត» ជាថ្ងៃទទួលទេវតាឆ្នាំថ្មី ថ្ងៃទី ២ ហៅថា «វារៈវ័នបត» ជាថ្ងៃផ្ដល់ទាន សម្អាតផ្ទះសម្បែង និងពូនភ្នំខ្សាច់ឧទ្ទិសកុសល ហើយថ្ងៃទី ៣ ហៅថា «វារៈឡើងស័ក» ជាថ្ងៃចាប់ផ្ដើមពុទ្ធសករាជថ្មី និងពិធីស្រង់ព្រះ។',
+        en: 'Khmer New Year (Choul Chnam Thmey) spans three joyous days each mid-April marking the solar transition after the traditional harvest season. Day 1 (Moha Sangkran) welcomes the New Year guardian angel; Day 2 (Vearak Vanabot) emphasizes generosity, family gratitude, and building sacred sand stupas (Puon Phnom Khsach); and Day 3 (Vearak Loeung Sak) inaugurates the new Buddhist Era with ceremonial water blessings.',
+      },
+      {
+        kh: 'នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ក្រុមគ្រួសារខ្មែរ និងសហគមន៍មកជួបជុំគ្នារៀបចំរណ្ដាប់ទទួលទេវតា រាប់បាត្រប្រគេនភត្តាហារដល់ព្រះសង្ឃ ពូនភ្នំខ្សាច់បំបួសភ្នំខ្សាច់ ពិធីស្រង់ទឹកព្រះពុទ្ធរូប ព្រះសង្ឃ និងមាតាបិតាជីដូនជីតា ដើម្បីសុំខមាទោស និងទទួលពរជ័យសិរីមង្គល។ បន្ទាប់ពីពិធីសាសនា ក៏មានការលេងល្បែងប្រជាប្រិយខ្មែរដូចជា បោះអង្គញ់ ចោលឈូង ទាញព្រ័ត្រ និងរាំវង់សាមគ្គីដ៏សប្បាយរីករាយ។',
+        en: 'At Watt Mahasanghadhipati Iowa, families gather in traditional silk attire to present rice and flower offerings, join monks in blessing sand mounds for peace and longevity, and perform the tender bathing ritual honoring Buddha images, monastics, and elderly parents. Afternoon festivities bring generations together through classic Khmer folk games, traditional music, and shared community meals.',
+      },
+    ],
+    schedule: [
+      '០៩:០០ ព្រឹក — ពិធីទទួលទេវតាឆ្នាំថ្មី សមាទានសីល និងរាប់បាត្រ',
+      '១១:០០ ថ្ងៃត្រង់ — វេរចង្ហាន់ប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
+      '០១:៣០ រសៀល — ពូនភ្នំខ្សាច់ ពិធីស្រង់ព្រះ និងសូត្រមន្តបង្សុកូល',
+    ],
+    etiquette: 'សូមចូលរួមដោយក្ដីរីករាយ សុភាពរាបសារ និងគោរពប្រពៃណីជាតិ។',
+  },
+  {
+    id: 'chol-vassa',
+    name: 'បុណ្យចូលព្រះវស្សា និងដង្ហែទៀនវស្សា',
+    nameEn: 'Chol Vassa (Rains Retreat Entry & Candle Offering)',
+    category: 'annual',
+    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
     khmerDate: 'ថ្ងៃ ១ រោច ខែអាសាឍ',
+    khmerDateEn: '1st Waning Day of Asadha (3-Month Retreat)',
     monthBadge: 'ខែកក្កដា',
+    monthBadgeEn: 'July',
     image: '/images/dhamma-practice.jpg',
     buddhaAlt: 'ពិធីបុណ្យចូលព្រះវស្សា និងវេរទៀនព្រះវស្សាប្រគេនព្រះសង្ឃ',
     shortDesc:
       'ពិធីដង្ហែទៀនព្រះវស្សា សំពត់សាដក និងទេយ្យទានប្រគេនព្រះសង្ឃគង់ចាំព្រះវស្សាអស់កាល ៣ ខែ។',
     fullDescription:
       'បុណ្យចូលព្រះវស្សា គឺជាប្រពៃណីព្រះពុទ្ធសាសនាដ៏ពិសិដ្ឋ ដែលព្រះសង្ឃអធិដ្ឋានគង់ចាំព្រះវស្សានៅក្នុងអារាមរយៈពេល ៣ ខែ ដើម្បីសិក្សាព្រះធម៌វិន័យ និងចម្រើនសមាធិ។ ពុទ្ធបរិស័ទនាំគ្នាដង្ហែទៀនព្រះវស្សា ប្រេង ចង្ហាន់ និងសំពត់សាដកប្រគេនព្រះសង្ឃ។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យចូលព្រះវស្សា ប្រារព្ធឡើងចាប់ពីថ្ងៃ ១ រោច ខែអាសាឍ ដល់ថ្ងៃ ១៥ កើត ខែអស្សុជ មានរយៈពេល ៣ ខែពេញ តាមពុទ្ធប្បញ្ញត្តិក្នុងព្រះវិន័យបិដក។ ក្នុងរដូវវស្សានេះ ព្រះសង្ឃទ្រង់អធិដ្ឋានគង់ចាំព្រះវស្សានៅក្នុងទីអារាមតែមួយ មិននិមន្តត្រាច់ចរឆ្ងាយដាច់រាត្រី ដើម្បីកុំឱ្យជាន់លើស្រូវសន្ទូងកសិករ និងសត្វល្អិតតូចតាច ព្រមទាំងមានឱកាសពេញលេញក្នុងការសិក្សាព្រះត្រៃបិដក និងចម្រើនសមាធិវិបស្សនា។',
+        en: 'Chol Vassa begins on the first waning moon of Asadha (July) and lasts three full lunar months through the full moon of Ashvina (October). Established by the Buddha in the Vinaya monastic discipline, Vassa requires monks to remain peacefully in one monastery throughout the rainy season—protecting young crops and small living creatures while dedicating three uninterrupted months to intensive scriptural study and meditation.',
+      },
+      {
+        kh: 'ក្នុងឱកាសបុណ្យចូលព្រះវស្សា ពុទ្ធបរិស័ទជួបជុំគ្នានៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ដើម្បីដង្ហែទៀនព្រះវស្សា ប្រេង ធូប សំពត់វស្សិកសាដក (សំពត់សម្រាប់ងូតទឹកភ្លៀង) និងគ្រឿងឧបភោគបរិភោគផ្សេងៗប្រគេនព្រះសង្ឃ។ ការប្រគេនទៀនព្រះវស្សា ត្រូវបានគោរពជឿថាជាកុសលធំ ដែលផ្ដល់ពន្លឺបញ្ញាញាណ ភាពភ្លឺថ្លា និងភាពរុងរឿងដល់អ្នកធ្វើទាន។',
+        en: 'To support the Sangha during this three-month retreat, devotees at Watt Mahasanghadhipati Iowa organize a colorful procession presenting tall Vassa candles, lamp oil, bathing cloths (vasikasataka), and essential provisions. Offering light for evening chanting and study symbolizes illuminating one’s own mind with wisdom and clarity.',
+      },
+    ],
     schedule: [
       '០៨:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សមាទានសីល និងដង្ហែទៀនព្រះវស្សា',
       '១០:៣០ ព្រឹក — វេរទៀនព្រះវស្សា សំពត់សាដក និងភត្តាហារប្រគេនព្រះសង្ឃ',
@@ -1244,10 +1415,14 @@ export const festivals = [
   {
     id: 'pchum-ben',
     name: 'បុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ',
+    nameEn: 'Kan Ben & Pchum Ben (Ancestors’ Day)',
     category: 'annual',
     categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
     khmerDate: 'ថ្ងៃ ១ រោច ដល់ ១៥ រោច ខែភទ្របទ',
+    khmerDateEn: '1st–15th Waning Days of Bhadrapada (15 Days)',
     monthBadge: 'ខែកញ្ញា–តុលា',
+    monthBadgeEn: 'Sep–Oct',
     image: '/images/pchum-ben.jpg',
     imageFit: 'contain',
     imageBg: '#f6e7da',
@@ -1256,6 +1431,16 @@ export const festivals = [
       'ពិធីបុណ្យឧទ្ទិសមហាកុសលជូនបុព្វការីជន ញាតិកាទាំង ៧ សន្ដាន រយៈពេល ១៥ ថ្ងៃ។',
     fullDescription:
       'រៀងរាល់ឆ្នាំចាប់ពីបិណ្ឌទី ១ រហូតដល់ថ្ងៃភ្ជុំបិណ្ឌធំ ពុទ្ធបរិស័ទអញ្ជើញមកជួបជុំសូត្រធម៌ ប្រគេនចង្ហាន់ និងបង្សុកូលឧទ្ទិសផល្លានិសង្សជូនដល់ជីដូនជីតា និងបុព្វការីជនដែលបានចែកឋានទៅ។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យកាន់បិណ្ឌ និងភ្ជុំបិណ្ឌ គឺជាពិធីបុណ្យប្រពៃណីជាតិដ៏ធំបំផុតមួយរបស់ប្រជាជនខ្មែរ ដែលប្រព្រឹត្តទៅរយៈពេល ១៥ ថ្ងៃ ចាប់ពីថ្ងៃ ១ រោច ដល់ថ្ងៃ ១៥ រោច ខែភទ្របទ។ ១៤ ថ្ងៃដំបូងហៅថា «កាន់បិណ្ឌ» ហើយថ្ងៃទី ១៥ ជាថ្ងៃ «ភ្ជុំបិណ្ឌ» ធំ ដែលផ្សារភ្ជាប់នឹងគម្ពីរតិរោកុឌ្ឌសូត្រ និងបរាភវសូត្រ ដើម្បីរំឭកកតញ្ញូតាធម៌ចំពោះមាតាបិតា ជីដូនជីតា និងញាតិកាទាំង ៧ សន្ដានដែលបានចែកឋានទៅលោកខាងមុខ។',
+        en: 'Kan Ben and Pchum Ben form Cambodia’s most cherished 15-day festival of filial gratitude, spanning the waning half of the month of Bhadrapada. During the first fourteen days (Kan Ben), families take turns sustaining the monastery, culminating on the 15th dark-moon day (Pchum Ben). Rooted in the Tirokudda Sutta of the Pali canon, the festival dedicates wholesome merit to departed parents, grandparents, and seven generations of ancestors.',
+      },
+      {
+        kh: 'ជារៀងរាល់ព្រឹកក្នុងរដូវកាន់បិណ្ឌ នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ព្រះសង្ឃសូត្រធម៌បរាភវសូត្រនាពេលទៀបភ្លឺ ហើយពុទ្ធបរិស័ទអញ្ជើញមកបោះបាយបិណ្ឌ រាប់បាត្រប្រគេនភត្តាហារ រៀបចំនំអន្សម នំគម និងបង្សុកូលឧទ្ទិសកុសលផលបុណ្យជូនបុព្វការីជន។ បុណ្យនេះក៏ជាឱកាសជួបជុំសាច់ញាតិ និងបណ្ដុះទឹកចិត្តសាមគ្គីភាព សេចក្ដីដឹងគុណ ដល់យុវជនខ្មែរជំនាន់ក្រោយផងដែរ។',
+        en: 'Throughout the fifteen days at Watt Mahasanghadhipati Iowa, monastics chant the Parabhava Sutta before dawn while devotees prepare traditional sticky-rice cakes (ansam), sesame treats, and rice offerings. Families gather for Bangsokol memorial chanting, transfer merit to loved ones past, and pass down enduring Khmer values of gratitude, generosity, and family unity.',
+      },
+    ],
     schedule: [
       '០៨:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សមាទានសីល និងរាប់បាត្រ',
       '១០:៣០ ព្រឹក — វេរចង្ហាន់ និងសូត្រមន្តបង្សុកូលឧទ្ទិសកុសល',
@@ -1266,16 +1451,30 @@ export const festivals = [
   {
     id: 'chenh-vassa',
     name: 'បុណ្យចេញព្រះវស្សា និងបវារណា',
+    nameEn: 'Chenh Vassa & Pavarana (End of Rains Retreat)',
     category: 'annual',
     categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
+    categoryLabelEn: 'Major Annual Festival',
     khmerDate: 'ថ្ងៃ ១៥ កើត ខែអស្សុជ',
+    khmerDateEn: 'Full Moon Day of Ashvina (15th Waxing)',
     monthBadge: 'ខែតុលា',
+    monthBadgeEn: 'October',
     image: '/images/buddhist-festival.jpg',
     buddhaAlt: 'ពិធីបុណ្យចេញព្រះវស្សា និងដង្ហែប្រទីបនាថ្ងៃពេញបូណ៌មី',
     shortDesc:
       'ពិធីបញ្ចប់ការគង់ចាំព្រះវស្សា ៣ ខែ រាប់បាត្រព្រះសង្ឃ និងអុជប្រទីបបូជាព្រះរតនត្រ័យ។',
     fullDescription:
       'បុណ្យចេញព្រះវស្សា ប្រារព្ធឡើងនាថ្ងៃពេញបូណ៌មី ខែអស្សុជ ដើម្បីអបអរសាទរព្រះសង្ឃដែលបានបំពេញការគង់ចាំព្រះវស្សាគ្រប់ ៣ ខែ និងធ្វើពិធីបវារណា។ ពុទ្ធបរិស័ទជួបជុំគ្នាដាក់បាត្រ ប្រគេនភត្តាហារ និងអុជទៀនប្រទីបពេលល្ងាចយ៉ាងអធិកអធម។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យចេញព្រះវស្សា និងបវារណា ប្រារព្ធឡើងនាថ្ងៃពេញបូណ៌មី ១៥ កើត ខែអស្សុជ ដែលជាថ្ងៃបញ្ចប់ការគង់ចាំព្រះវស្សារយៈពេល ៣ ខែរបស់ព្រះសង្ឃ។ នាឱកាសនេះ ព្រះសង្ឃធ្វើពិធី «បវារណា» ជាសង្ឃកម្មដ៏ប្រពៃ ដោយបើកឱកាសឱ្យសហធម្មិកទាំងឡាយជួយក្រើនរំឭក និងណែនាំគ្នាទៅវិញទៅមកដោយចិត្តមេត្តា និងភាពបរិសុទ្ធ។ តាមពុទ្ធប្រវត្តិ ថ្ងៃនេះក៏ជាថ្ងៃដែលព្រះពុទ្ធយាងចុះពីឋានតាវត្តិង្សវិញក្រោយសម្ដែងព្រះអភិធម្មជូនពុទ្ធមាតាផងដែរ។',
+        en: 'Chenh Vassa and Pavarana fall on the full moon of Ashvina (October), marking the joyful completion of the three-month Vassa rains retreat. In the Pavarana ceremony, monks humbly invite brother monastics to offer gentle feedback on conduct and mindfulness—upholding harmony within the Sangha. Tradition also recalls this day as the Buddha’s descent from Tavatimsa after teaching the Abhidhamma to His mother.',
+      },
+      {
+        kh: 'នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ពុទ្ធបរិស័ទជួបជុំគ្នានាព្រឹកថ្ងៃបុណ្យ ដើម្បីសមាទានសីល ស្ដាប់ព្រះសង្ឃសូត្រធម៌បវារណា ដាក់បាត្រប្រគេនភត្តាហារ និងបើកការចាប់ផ្ដើមរដូវកាលបុណ្យកឋិនទាន។ នាពេលរាត្រី មានការអុជទៀនប្រទីបដង្ហែបូជាព្រះរតនត្រ័យ ផ្ដល់បរិយាកាសដ៏ភ្លឺចិញ្ចាច និងស្ងប់ត្រជាក់ក្នុងទីអារាម។',
+        en: 'At Watt Mahasanghadhipati Iowa, community members gather in the morning for precept observance, alms-round offerings (Tak Bat), and blessings that usher in the Kathen robe-offering season. In the evening, candlelit lantern processions brighten the sanctuary grounds in serene celebration of discipline, wisdom, and renewal.',
+      },
+    ],
     schedule: [
       '០៨:៣០ ព្រឹក — សមាទានសីល ស្ដាប់ព្រះសង្ឃសូត្រមន្ត និងពិធីរាប់បាត្រ',
       '១១:០០ ថ្ងៃត្រង់ — វេរចង្ហាន់ប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
@@ -1284,40 +1483,32 @@ export const festivals = [
     etiquette: 'សូមអញ្ជើញចូលរួមដោយក្ដីជ្រះថ្លា ជាមួយសម្លៀកបំពាក់សមរម្យ។',
   },
   {
-    id: 'kathen',
-    name: 'បុណ្យកឋិនទានសាមគ្គី',
-    category: 'annual',
-    categoryLabel: 'បុណ្យធំប្រចាំឆ្នាំ',
-    khmerDate: 'ថ្ងៃ ១ រោច ខែអស្សុជ – ១៥ កើត ខែកត្តិក',
-    monthBadge: 'ខែតុលា–វិច្ឆិកា',
-    image: '/images/kathen.jpg',
-    imageFit: 'contain',
-    imageBg: '#fffdf2',
-    buddhaAlt: 'សូមអនុមោទនាបុណ្យកឋិនទាន — ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
-    shortDesc:
-      'កាលទានដ៏ប្រសើរ នាំត្រៃចីវរ និងបរិក្ខារប្រគេនព្រះសង្ឃ និងរួមសាមគ្គីកសាងវត្តមហាសង្ឃាធិបតីថ្មី។',
-    fullDescription:
-      'បុណ្យកឋិនទាន គឺជាពិធីបុណ្យដ៏ធំ និងសប្បាយរីករាយបំផុតមួយក្នុងឆ្នាំ ដោយពុទ្ធបរិស័ទសាមគ្គីគ្នាដង្ហែអង្គកឋិនទាន មានត្រៃចីវរ និងបច្ច័យកសាង ដើម្បីប្រគេនព្រះសង្ឃ និងជួយបង់ដីកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
-    schedule: [
-      'ល្ងាចថ្ងៃទី ១ — ជួបជុំពុទ្ធបរិស័ទ សូត្រមន្តចម្រើនព្រះបរិត្ត និងស្ដាប់ធម្មទេសនា',
-      '០៩:០០ ព្រឹកថ្ងៃទី ២ — ដង្ហែអង្គកឋិនទានប្រទក្សិណ ៣ ជុំ',
-      '១០:៣០ ព្រឹក — វេរអង្គកឋិនទានប្រគេនព្រះសង្ឃ និងភត្តាហារសាមគ្គី',
-    ],
-    etiquette: 'ស្វាគមន៍ពុទ្ធបរិស័ទជិតឆ្ងាយចូលរួមចាប់មគ្គផលតាមសទ្ធាជ្រះថ្លា។',
-  },
-  {
     id: 'phka-prak',
     name: 'បុណ្យផ្កាប្រាក់សាមគ្គីកសាងវត្តថ្មី',
+    nameEn: 'Phka Prak Unity Fundraiser',
     category: 'temple',
     categoryLabel: 'កម្មវិធីកសាងវត្ត',
+    categoryLabelEn: 'Temple Building Program',
     khmerDate: 'តាមកម្មវិធីពិសេសប្រចាំឆ្នាំ',
+    khmerDateEn: 'Special Community Gatherings Year-Round',
     monthBadge: 'ពេញមួយឆ្នាំ',
+    monthBadgeEn: 'Year-Round',
     image: '/images/hero-pagoda.jpg',
     buddhaAlt: 'ពិធីបុណ្យផ្កាប្រាក់សាមគ្គី ដើម្បីបង់ដីកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
     shortDesc:
       'ពិធីបុណ្យផ្កាប្រាក់សាមគ្គីប្រមូលបច្ច័យបង់ដីវត្តថ្មី ១០.៧១ អេកឺ ($50/m²) និងកសាងសមិទ្ធផលក្នុងវត្ត។',
     fullDescription:
       'បុណ្យផ្កាប្រាក់សាមគ្គី ត្រូវបានប្រារព្ធឡើងដើម្បីផ្ដល់ឱកាសដល់ពុទ្ធបរិស័ទជិតឆ្ងាយរួមសាមគ្គីកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា លើផ្ទៃដី ១០.៧១ អេកឺ នៅទីក្រុង Sioux City រដ្ឋ Iowa ទុកជាមរតកព្រះពុទ្ធសាសនា និងវប្បធម៌ខ្មែរសម្រាប់កូនចៅជំនាន់ក្រោយ។',
+    editorialParagraphs: [
+      {
+        kh: 'បុណ្យផ្កាប្រាក់សាមគ្គី គឺជាប្រពៃណីសប្បុរសធម៌ដ៏ពេញនិយមរបស់ពុទ្ធបរិស័ទខ្មែរ ដើម្បីប្រមូលធនធានរួមគ្នាកសាងសេនាសនទាន (ទីដី សាលាធម្មសភា កុដិ និងព្រះវិហារ) តាមព្រះពុទ្ធដីកាដែលលើកសរសើរការសាងសង់ទីអារាមជូនសង្ឃថាជាបុណ្យកុសលដ៏ធំមិនចេះរីងស្ងួត។ ការតុបតែង «ដើមផ្កាប្រាក់» ជានិមិត្តរូបនៃការប្រមូលផ្ដុំសទ្ធាតូចធំឱ្យក្លាយជាកម្លាំងដ៏រឹងមាំ។',
+        en: 'The Phka Prak (“Flower Tree Offering”) festival is a cherished Khmer Buddhist tradition dedicated to raising resources for monastery land and sacred structures (Senasana-dana)—praised in the Pali scriptures as an enduring fountain of merit day and night. Each decorated offering tree symbolizes many individual acts of faith blooming together into a lasting sanctuary.',
+      },
+      {
+        kh: 'នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ពិធីបុណ្យផ្កាប្រាក់សាមគ្គីត្រូវបានរៀបចំឡើងដើម្បីប្រមូលបច្ច័យបង់ដីវត្តថ្មីទំហំ ១០.៧១ អេកឺ នៅ 5900 Sioux River Rd, Sioux City (ដី ១ ម៉ែត្រការ៉េ ស្មើនឹង $50)។ ពុទ្ធបរិស័ទគ្រប់ទិសទីអាចចូលរួមដង្ហែដើមផ្កាប្រាក់ ស្ដាប់ធម្មទេសនា អនុមោទនាបុណ្យកុសល និងកត់ត្រានាមជាម្ចាស់ទានកសាងមរតកវប្បធម៌ខ្មែរ។',
+        en: 'At Watt Mahasanghadhipati Iowa, Phka Prak celebrations rally families far and wide toward paying off the 10.71-acre Sioux City property (sponsored at $50 per square meter). Participants join a joyful offering procession, listen to Dhamma reflections, and have their family names gratefully recorded on the monastery’s founding honor roll.',
+      },
+    ],
     schedule: [
       '០៩:០០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ ដង្ហែដើមផ្កាប្រាក់សាមគ្គី និងសមាទានសីល',
       '១០:៣០ ព្រឹក — វេរបច្ច័យផ្កាប្រាក់ប្រគេនព្រះសង្ឃ និងរាប់បាត្រ',
@@ -1328,10 +1519,14 @@ export const festivals = [
   {
     id: 'land-fund-appeal',
     name: 'កម្មវិធីសុំបិណ្ឌបាតបង់ដីវត្តថ្មី ($50/m²)',
+    nameEn: 'New Temple Land Appeal ($50 / m²)',
     category: 'temple',
     categoryLabel: 'កម្មវិធីកសាងវត្ត',
+    categoryLabelEn: 'Temple Building Program',
     khmerDate: 'ដី ១០.៧១ អេកឺ • គោលដៅ $360,000',
+    khmerDateEn: '10.71 Acres • $360,000 Land Goal',
     monthBadge: 'កំពុងអំពាវនាវ',
+    monthBadgeEn: 'Active Appeal',
     image: '/images/appeal-letter.jpg',
     imageFit: 'contain',
     imageBg: '#f6ede4',
@@ -1340,6 +1535,16 @@ export const festivals = [
       'កម្មវិធីប្រមូលបច្ច័យបង់ដីវត្តថ្មីទំហំ ១០.៧១ អេកឺ នៅ 5900 Sioux River Rd, Sioux City, IA ($50 / ម៉ែត្រការ៉េ)។',
     fullDescription:
       'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា សូមបិណ្ឌបាតសប្បុរសជន និងពុទ្ធបរិស័ទគ្រប់មជ្ឈដ្ឋាន ចូលរួមបច្ច័យបង់ដីវត្តថ្មី ដែលមានផ្ទះបន្ទប់គេង ២ បន្ទប់ទឹក ២ ស្រាប់ ក្នុងតម្លៃសរុប $360,000 ដោយដី ១ ម៉ែត្រការ៉េ ស្មើនឹង $50។',
+    editorialParagraphs: [
+      {
+        kh: 'ចុះថ្ងៃទី ១៥ ខែវិច្ឆិកា ឆ្នាំ ២០២៦ ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា (Mahasanghadhipati Buddhist Society Iowa, Inc.) បានចេញលិខិតអំពាវនាវសុំបិណ្ឌបាតជាផ្លូវការ ដើម្បីប្រមូលបច្ច័យបង់ដីវត្តថ្មីទំហំ ១០.៧១ អេកឺ នៅទីតាំង 5900 Sioux River Rd, Sioux City, IA 51109។ ទីតាំងនេះមានផ្ទះបន្ទប់គេង ២ និងបន្ទប់ទឹក ២ ស្រាប់ ជាមួយតម្លៃសរុប ៣៦ ម៉ឺនដុល្លារ ($360,000)។',
+        en: 'Issued on November 15, 2026, the official alms appeal of Mahasanghadhipati Buddhist Society Iowa, Inc. invites generous supporters to help acquire the new 10.71-acre monastery property at 5900 Sioux River Rd, Sioux City, IA 51109. Complete with a two-bedroom, two-bathroom residence for monastics, the total land acquisition goal is $360,000.',
+      },
+      {
+        kh: 'ដើម្បីឱ្យពុទ្ធបរិស័ទគ្រប់កម្រិតសទ្ធាអាចចូលរួមបានយ៉ាងងាយស្រួល វត្តបានបើកឱ្យជាវដីវត្តថ្មីក្នុងអត្រា ១ ម៉ែត្រការ៉េ ស្មើនឹង $50 (២ ការ៉េ $100, ៥ ការ៉េ $250 ឬតាមសទ្ធាជ្រះថ្លា)។ រាល់សប្បុរសជនទាំងអស់ត្រូវបានចុះឈ្មោះក្នុងបញ្ជីកិត្តិយសរបស់វត្ត ដើម្បីអនុមោទនាបុណ្យកុសល និងរក្សាជាប្រវត្តិសាស្ត្រស្ថាបនិកវត្តអាយអូវ៉ា។',
+        en: 'To allow families of every means to participate meaningfully, land sponsorship is structured at $50 per square meter ($100 for 2 m², $250 for 5 m², or any heartfelt contribution). Every donor family is honored on our public sponsor roll and remembered during monastic chanting as a pillar of this historic sanctuary in Iowa.',
+      },
+    ],
     schedule: [
       'ទទួលបច្ច័យជារៀងរាល់ថ្ងៃ — នៅទីអារាម 5900 Sioux River Rd, Sioux City, IA 51109',
       'តាមរយៈ Zelle / ទូរស័ព្ទ — (507) 251-2360 (ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ)',
@@ -1350,16 +1555,30 @@ export const festivals = [
   {
     id: 'wat-masterplan-building',
     name: 'កម្មវិធីកសាងសាលាធម្មសភា និងកុដិព្រះសង្ឃ',
+    nameEn: 'Dhamma Hall & Monastic Building Program',
     category: 'temple',
     categoryLabel: 'កម្មវិធីកសាងវត្ត',
+    categoryLabelEn: 'Temple Building Program',
     khmerDate: 'រៀងរាល់ថ្ងៃសៅរ៍–អាទិត្យ',
+    khmerDateEn: 'Every Saturday & Sunday',
     monthBadge: 'គម្រោងកសាងវត្ត',
+    monthBadgeEn: 'Development Phase',
     image: '/images/pagoda-masterplan.jpg',
     buddhaAlt: 'ប្លង់មេអភិវឌ្ឍន៍វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
     shortDesc:
       'កម្មវិធីជួបជុំពុទ្ធបរិស័ទចុងសប្ដាហ៍ ប្រគេនភត្តាហារ រៀបចំទីធ្លាវត្ត និងរួមគំនិតកសាងសាលាធម្មសភា និងកុដិព្រះសង្ឃ។',
     fullDescription:
       'បន្ទាប់ពីការបង់ដីវត្តថ្មី វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា មានផែនការកសាងសាលាធម្មសភា សាលាឆាន់ កុដិព្រះសង្ឃ និងព្រះវិហារតាមប្លង់មេ 3D ដើម្បីបម្រើការប្រតិបត្តិធម៌ និងពិធីបុណ្យប្រពៃណីខ្មែរ។',
+    editorialParagraphs: [
+      {
+        kh: 'ផ្អែកលើប្លង់មេ 3D របស់វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា គម្រោងអភិវឌ្ឍន៍រយៈពេលវែងត្រូវបានរចនាឡើងតាមស្ថាបត្យកម្មប្រពៃណីខ្មែរដ៏វិចិត្រ រួមមាន៖ សាលាធម្មសភា និងសាលាឆាន់សម្រាប់ពិធីបុណ្យធំៗ កុដិព្រះសង្ឃ ស្រះឈូក សួនសមាធិបៃតង និងព្រះវិហារដំបូលជហ្វាកោងដ៏ឧត្តុង្គឧត្តម នៅកណ្ដាលបរិវេណដីទំហំ ១០.៧១ អេកឺ។',
+        en: 'Guided by Watt Mahasanghadhipati Iowa’s 3D architectural masterplan, long-term development centers on authentic Khmer sacred architecture across the 10.71-acre grounds: a spacious Dhamma Hall and dining pavilion for major ceremonies, monastic quarters, a tranquil lotus pond, meditative walking paths, and a traditional golden-roofed Vihear.',
+      },
+      {
+        kh: 'រៀងរាល់ថ្ងៃសៅរ៍ និងថ្ងៃអាទិត្យ គណៈកម្មការ និងពុទ្ធបរិស័ទស្ម័គ្រចិត្តតែងជួបជុំគ្នានៅទីអារាម ដើម្បីប្រគេនចង្ហាន់ព្រះសង្ឃ ពិភាក្សាផែនការសាងសង់ សម្អាតទីធ្លាបរិស្ថាន និងរៀបចំហេដ្ឋារចនាសម្ព័ន្ធជាជំហានៗ។ ការចូលរួមទាំងកម្លាំងកាយ ចិត្ត ជំនាញវិជ្ជាជីវៈ និងបច្ច័យកសាង គឺជាគ្រឹះដ៏រឹងមាំសម្រាប់វត្តថ្មី។',
+        en: 'Each weekend, volunteers, committee members, and skilled tradespeople come together at the sanctuary for morning dana offerings, site maintenance, landscaping, and phased planning sessions. Whether contributing labor, engineering expertise, or building funds, community stewardship turns the masterplan vision into reality.',
+      },
+    ],
     schedule: [
       '០៩:៣០ ព្រឹក — ជួបជុំពុទ្ធបរិស័ទ សម្អាតបរិវេណវត្ត និងទស្សនាទីតាំងកសាង',
       '១១:០០ ថ្ងៃត្រង់ — វេរភត្តាហារប្រគេនព្រះសង្ឃ និងពិសាអាហារសាមគ្គី',
@@ -1370,16 +1589,30 @@ export const festivals = [
   {
     id: 'thngai-sel',
     name: 'ពិធីថ្ងៃសីលប្រចាំខែ (៤ ដង/ខែ)',
+    nameEn: 'Monthly Uposatha Holy Days (4 Times / Month)',
     category: 'monthly',
     categoryLabel: 'ថ្ងៃសីលប្រចាំខែ',
+    categoryLabelEn: 'Monthly Holy Days',
     khmerDate: '៨ កើត, ១៥ កើត, ៨ រោច, ១៥ រោច',
+    khmerDateEn: '8th Waxing, Full Moon, 8th Waning & New Moon',
     monthBadge: 'ប្រចាំខែ',
+    monthBadgeEn: 'Monthly',
     image: '/images/buddha-6.jpg',
     buddhaAlt: 'ព្រះពុទ្ធរូបមាស — ថ្ងៃសីលប្រចាំខែ',
     shortDesc:
       'ការជួបជុំសមាទានសីល ៥ និងសីល ៨ ស្ដាប់ធម្មទេសនា និងចម្រើនសមាធិភាវនាពេញមួយថ្ងៃ។',
     fullDescription:
       'រៀងរាល់ថ្ងៃសីលទាំង ៤ ក្នុងមួយខែ វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា បើកទទួលឧបាសក ឧបាសិកា និងពុទ្ធបរិស័ទទូទៅ មកសមាទានសីល ស្ដាប់ព្រះធម៌ទេសនា និងចម្រើនសមាធិរួមគ្នា។',
+    editorialParagraphs: [
+      {
+        kh: 'ថ្ងៃសីល (ឧបោសថសីល) គឺជាថ្ងៃបដិបត្តិធម៌ប្រចាំខែទាំង ៤ ដង តាមដំណើរចន្ទគតិ គឺថ្ងៃ ៨ កើត, ១៥ កើត (ពេញបូណ៌មី), ៨ រោច និងថ្ងៃ ១៤–១៥ រោច (ដាច់ខែ)។ ចាប់តាំងពីសម័យពុទ្ធកាលមក ឧបាសក ឧបាសិកាតែងលះបង់កង្វល់ការងារលោកិយមួយថ្ងៃពេញ ដើម្បីចូលវត្តសមាទានសីល ៥ ឬឧបោសថសីល ៨ វៀរចាកអំពើបាប និងហ្វឹកហាត់ចិត្តឱ្យស្ងប់រម្ងាប់។',
+        en: 'Uposatha Holy Days occur four times every lunar month—on the 8th waxing moon, full moon (15th), 8th waning moon, and new moon. Since the time of the Buddha, lay devotees have set aside ordinary worldly duties on these lunar quarters to visit the monastery, undertake the Five or Eight Precepts, deepen restraint, and cultivate clarity of heart.',
+      },
+      {
+        kh: 'នៅវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា រៀងរាល់ថ្ងៃសីល វេនព្រឹកចាប់ពីម៉ោង ០៨:៣០ មានពិធីនមស្ការព្រះរតនត្រ័យ សមាទានសីល និងវេរភត្តាហារប្រគេនព្រះសង្ឃ។ លុះពេលរសៀល ពុទ្ធបរិស័ទរួមគ្នាស្ដាប់ព្រះធម៌ទេសនា សាកច្ឆាព្រះធម៌ និងអង្គុយសមាធិ-ដើរចង្ក្រមក្នុងភាពស្ងប់ស្ងាត់ ដើម្បីទទួលភាពត្រជាក់ចិត្តក្នុងជីវិតប្រចាំថ្ងៃ។',
+        en: 'On every Holy Day at Watt Mahasanghadhipati Iowa, proceedings open at 8:30 AM with Triple Gem homage, precept recitation, and mid-day meal offerings to the monks. Afternoon sessions welcome devotees of all ages for Dhamma teachings, Q&A reflection, and peaceful sitting and walking meditation.',
+      },
+    ],
     schedule: [
       '០៨:៣០ ព្រឹក — ជួបជុំសមាទានសីល ៥ ឬសីល ៨',
       '១១:០០ ថ្ងៃត្រង់ — ប្រគេនចង្ហាន់ព្រះសង្ឃ និងពិសាអាហារថ្ងៃត្រង់',

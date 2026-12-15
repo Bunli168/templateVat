@@ -31,10 +31,11 @@
   --text-on-dark: #ffffff;
   --text-on-dark-muted: rgba(255, 244, 235, 0.9);
 
-  /* Font Families — Self-hosted Kantumruy Pro */
+  /* Font Families — Self-hosted Kantumruy Pro & Google Fonts Moul */
   --font-body: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Kantumruy Pro Variable', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-moul: 'Moul', 'Khmer OS Muol Light', 'Kantumruy Pro Variable', serif;
 
   /* Radii & Shadows */
   --radius-sm: 10px;

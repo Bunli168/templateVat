@@ -2,10 +2,10 @@
 import { ref, computed, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
-  CalendarDays,
   Sparkles,
-  ArrowRight,
   ArrowUpRight,
+  CalendarDays,
+  HeartHandshake,
   X,
   Clock,
   Info,
@@ -13,6 +13,7 @@ import {
   Home,
   ChevronRight,
 } from 'lucide-vue-next'
+import EditorialArticle from './EditorialArticle.vue'
 import { festivals } from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
 
@@ -186,53 +187,82 @@ onUnmounted(() => {
             {{ t(`បង្ហាញ ${filteredFestivals.length} កម្មវិធីបុណ្យ`, `Showing ${filteredFestivals.length} festivals`) }}
           </span>
         </div>
+      </div>
 
-        <!-- Festivals Grid with Sacred Photos -->
-        <div class="festivals-grid">
-          <article
-            v-for="festival in filteredFestivals"
-            :key="festival.id"
-            class="festival-card"
-            @click="openFestival(festival)"
+      <!-- Stacked Full-Bleed Edge-to-Edge Photos + Editorial 2-Column Descriptions -->
+      <div class="festival-stories">
+        <article
+          v-for="(festival, idx) in filteredFestivals"
+          :key="festival.id"
+          class="festival-story"
+          :class="{ 'festival-story--first': idx === 0 }"
+        >
+          <!-- 100% Edge-to-Edge Full-Width Image (Zero Side Margins, Zero Text Overlay) -->
+          <div
+            class="festival-story__banner"
+            :style="festival.imageBg ? { backgroundColor: festival.imageBg } : undefined"
           >
-            <div
-              class="festival-card__media"
-              :style="festival.imageBg ? { backgroundColor: festival.imageBg } : undefined"
+            <img
+              v-if="festival.imageFit === 'contain'"
+              :src="festival.image"
+              alt=""
+              aria-hidden="true"
+              class="festival-story__ambient"
+            />
+            <img
+              :src="festival.image"
+              :alt="festival.buddhaAlt"
+              :class="[
+                'festival-story__img',
+                { 'festival-story__img--contain': festival.imageFit === 'contain' },
+              ]"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Clean Researched 2-Column Editorial Text Below Image -->
+          <div class="festivals-wide festival-story__body">
+            <div class="festival-story__meta">
+              <span class="festival-meta-pill">
+                <CalendarDays :size="14" />
+                <span>
+                  {{ t(festival.monthBadge, festival.monthBadgeEn || festival.monthBadge) }} •
+                  {{ t(festival.khmerDate, festival.khmerDateEn || festival.khmerDate) }}
+                </span>
+              </span>
+              <span class="festival-meta-cat">
+                {{ t(festival.categoryLabel, festival.categoryLabelEn || festival.categoryLabel) }}
+              </span>
+            </div>
+
+            <EditorialArticle
+              :title="festival.name"
+              :title-en="festival.nameEn"
+              :paragraphs="festival.editorialParagraphs"
             >
-              <img
-                :src="festival.image"
-                :alt="festival.buddhaAlt"
-                :class="{ 'img--contain': festival.imageFit === 'contain' }"
-                loading="lazy"
-              />
-              <div class="festival-card__scrim" aria-hidden="true"></div>
-              <div class="festival-card__badges">
-                <span class="month-badge">{{ festival.monthBadge }}</span>
-                <span class="cat-badge">{{ festival.categoryLabel }}</span>
-              </div>
-            </div>
+              <template #footer>
+                <div class="festival-story__actions">
+                  <button
+                    type="button"
+                    class="festival-detail-cta"
+                    @click="openFestival(festival)"
+                  >
+                    <span>{{ t('មើលកម្មវិធីលម្អិត', 'View Schedule & Details') }}</span>
+                  </button>
 
-            <div class="festival-card__body">
-              <h3 class="festival-card__title">{{ festival.name }}</h3>
-
-              <div class="festival-card__date">
-                <CalendarDays :size="15" />
-                <span>{{ festival.khmerDate }}</span>
-              </div>
-
-              <p class="festival-card__desc">{{ festival.shortDesc }}</p>
-
-              <button
-                type="button"
-                class="festival-card__btn"
-                @click.stop="openFestival(festival)"
-              >
-                <span>{{ t('មើលកម្មវិធីលម្អិត', 'View Schedule Details') }}</span>
-                <ArrowRight :size="16" />
-              </button>
-            </div>
-          </article>
-        </div>
+                  <RouterLink
+                    v-if="festival.category === 'temple'"
+                    to="/donate"
+                    class="btn btn--outline-light festival-donate-cta"
+                  >
+                    <HeartHandshake :size="16" />
+                    <span>{{ t('ចូលរួមឧបត្ថម្ភ ($50/m²)', 'Support Temple Fund ($50/m²)') }}</span>
+                  </RouterLink>
+                </div>
+              </template>
+            </EditorialArticle>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -565,49 +595,123 @@ onUnmounted(() => {
   transform: translateY(-1px);
 }
 
-.festivals-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.festival-card {
-  background: rgba(31, 8, 3, 0.56);
-  border: 1px solid rgba(255, 224, 168, 0.22);
-  border-radius: 22px;
-  overflow: hidden;
+.festival-stories {
   display: flex;
   flex-direction: column;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 12px 30px rgba(20, 4, 1, 0.22);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
-.festival-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(255, 224, 168, 0.65);
-  box-shadow: 0 22px 46px rgba(20, 4, 1, 0.36);
+.festival-story {
+  padding-bottom: clamp(56px, 6vw, 88px);
 }
 
-.festival-card__media {
+.festival-story + .festival-story {
+  padding-top: clamp(20px, 2.5vw, 32px);
+  border-top: 1px solid rgba(255, 214, 153, 0.16);
+}
+
+.festival-story__banner {
   position: relative;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: clamp(260px, 46vw, 600px);
   overflow: hidden;
-  background: #1a0602;
+  background: #1e0702;
+  border-block: 1px solid rgba(255, 214, 153, 0.16);
 }
 
-.festival-card__media img {
+.festival-story__ambient {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: blur(30px) saturate(1.18);
+  transform: scale(1.15);
+  opacity: 0.56;
+  pointer-events: none;
 }
 
-.festival-card__media img.img--contain {
+.festival-story__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.festival-story__img--contain {
+  position: relative;
+  z-index: 1;
   object-fit: contain;
   object-position: center center;
+}
+
+.festival-story__body {
+  padding-top: clamp(28px, 3.5vw, 44px);
+}
+
+.festival-story__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.festival-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(232, 99, 10, 0.16);
+  border: 1px solid rgba(255, 208, 138, 0.3);
+  color: var(--gold-300);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.festival-meta-cat {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.festival-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 214, 153, 0.14);
+}
+
+.festival-detail-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 28px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #9b2210, #bd3615);
+  border: 1px solid rgba(255, 208, 138, 0.42);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 2, 0, 0.34);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.festival-detail-cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #b32812, #d44419);
+  border-color: var(--gold-300);
+}
+
+.festival-donate-cta {
+  padding: 10px 22px;
+  font-size: 0.92rem;
 }
 
 .modal-banner {
@@ -628,105 +732,6 @@ onUnmounted(() => {
 
 .modal-banner img.img--contain {
   object-fit: contain;
-}
-
-.festival-card:hover .festival-card__media img {
-  transform: scale(1.07);
-}
-
-.festival-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(25, 6, 2, 0.42) 0%,
-    rgba(25, 6, 2, 0.05) 45%,
-    rgba(31, 8, 3, 0.72) 100%
-  );
-}
-
-.festival-card__badges {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.month-badge {
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(31, 8, 3, 0.72);
-  border: 1px solid rgba(255, 224, 168, 0.35);
-  color: #ffe0a8;
-  font-size: 0.78rem;
-  font-weight: 600;
-  backdrop-filter: blur(8px);
-}
-
-.cat-badge {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
-  font-size: 0.74rem;
-  font-weight: 500;
-  backdrop-filter: blur(8px);
-}
-
-.festival-card__body {
-  padding: 20px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.festival-card__title {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  color: #ffffff;
-  line-height: 1.5;
-  margin-bottom: 10px;
-}
-
-.festival-card__date {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.88rem;
-  color: var(--gold-300);
-  margin-bottom: 12px;
-}
-
-.festival-card__desc {
-  font-size: 0.93rem;
-  color: var(--text-on-dark-muted);
-  line-height: 1.75;
-  margin-bottom: 20px;
-  flex: 1;
-}
-
-.festival-card__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: none;
-  border: none;
-  color: var(--gold-300);
-  font-weight: 600;
-  font-size: 0.92rem;
-  cursor: pointer;
-  padding: 4px 0;
-  width: fit-content;
-  transition: gap 0.2s ease, color 0.2s ease;
-}
-
-.festival-card__btn:hover {
-  color: #ffffff;
-  gap: 12px;
 }
 
 /* Modal */
@@ -918,9 +923,11 @@ onUnmounted(() => {
   .festival-hero__side {
     align-items: flex-start;
   }
+}
 
-  .festivals-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 768px) {
+  .festival-story__banner {
+    height: clamp(230px, 60vw, 360px);
   }
 }
 
@@ -989,10 +996,6 @@ onUnmounted(() => {
   .filter-pill {
     padding: 8px 15px;
     font-size: 0.85rem;
-  }
-
-  .festivals-grid {
-    grid-template-columns: 1fr;
   }
 
   .modal-backdrop {

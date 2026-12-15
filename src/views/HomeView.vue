@@ -5,29 +5,26 @@ import {
   ArrowUpRight,
   ScrollText,
   BookOpen,
-  Compass,
   CalendarHeart,
   Images,
   HeartHandshake,
   Clock,
-  Sparkles,
-  Quote,
 } from 'lucide-vue-next'
 import HeroSection from '../components/HeroSection.vue'
+import EditorialArticle from '../components/EditorialArticle.vue'
+import EditorialShowcaseCarousel from '../components/EditorialShowcaseCarousel.vue'
 import {
-  pagodaInfo,
   pagodaHistory,
   abbotData,
   dailySchedule,
-  dhammaQuotes,
   festivals,
   donationData,
+  editorialShowcaseSlides,
 } from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
 
 const { t } = useI18n()
 
-const featuredQuote = dhammaQuotes[0]
 const keySchedule = dailySchedule.filter((_, idx) => [1, 3, 4, 5].includes(idx))
 const annualFestivals = festivals.filter((f) => f.category === 'annual' || f.category === 'temple')
 const marqueeFestivals = [...annualFestivals, ...annualFestivals]
@@ -43,90 +40,54 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   <div class="home-page">
     <HeroSection />
 
-    <!-- Band 1: Clean Side-by-Side Text (Left) + Golden Temple Showcase (Right) -->
+    <!-- Band 1: Full-Width Photo-Above-Text Showcase + 2-Column Khmer Editorial History -->
     <section class="section home-story">
-      <div class="home-wide story-split">
-        <!-- Left Half: Editorial Text, Abbot Profile, Key Metrics & CTAs -->
-        <div class="story-text">
-          <span class="section-eyebrow">
-            <ScrollText :size="14" />
-            <span>{{ t('អំពីទីអារាម និងចក្ខុវិស័យកសាង', 'About Our Sanctuary & Vision') }}</span>
-          </span>
+      <div class="home-showcase-bleed">
+        <EditorialShowcaseCarousel
+          :slides="editorialShowcaseSlides"
+          aria-label="ទិដ្ឋភាពវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា"
+        />
+      </div>
 
-          <h2 class="story-title">
-            {{
-              t(
-                'ម្លប់ព្រះពុទ្ធសាសនា និងវប្បធម៌ខ្មែរនៅរដ្ឋអាយអូវ៉ា',
-                'A Sanctuary of Khmer Buddhism & Peace in Iowa'
-              )
-            }}
-          </h2>
+      <div class="home-wide">
+        <div class="story-editorial-block">
+          <EditorialArticle
+            :title="pagodaHistory.editorialTitle"
+            :title-en="pagodaHistory.editorialTitleEn"
+            :paragraphs="pagodaHistory.editorialParagraphs"
+          >
+            <template #footer>
+              <div class="story-metrics">
+                <div v-for="stat in pagodaHistory.stats" :key="stat.value" class="metric-cell">
+                  <strong>{{ t(stat.value, stat.valueEn || stat.value) }}</strong>
+                  <span>{{ t(stat.label, stat.labelEn || stat.label) }}</span>
+                </div>
+              </div>
 
-          <p class="story-lead">{{ pagodaHistory.summary }}</p>
+              <div class="story-bottom-row">
+                <div class="abbot-row">
+                  <img :src="abbotData.current.image" :alt="abbotData.current.title" loading="lazy" />
+                  <div>
+                    <span>{{ t('ព្រះគ្រូចៅអធិការស្ថាបនិក • ប្រធានហេរញ្ញិក', 'Founding Abbot & Treasurer') }}</span>
+                    <strong>{{ abbotData.current.title }}</strong>
+                  </div>
+                </div>
 
-          <!-- Clean Abbot Attribution Row -->
-          <div class="abbot-row">
-            <img :src="abbotData.current.image" :alt="abbotData.current.title" loading="lazy" />
-            <div>
-              <span>{{ t('ព្រះគ្រូចៅអធិការស្ថាបនិក • ប្រធានហេរញ្ញិក', 'Founding Abbot & Treasurer') }}</span>
-              <strong>{{ abbotData.current.title }}</strong>
-            </div>
-          </div>
-
-          <!-- Key Architectural Metrics -->
-          <div class="story-metrics">
-            <div v-for="stat in pagodaHistory.stats" :key="stat.value" class="metric-cell">
-              <strong>{{ stat.value }}</strong>
-              <span>{{ stat.label }}</span>
-            </div>
-          </div>
-
-          <!-- Actions -->
-          <div class="story-actions">
-            <RouterLink to="/donate" class="btn btn--gold">
-              <HeartHandshake :size="17" />
-              <span>{{ t('ចូលរួមឧបត្ថម្ភបង់ដី ($50/m²)', 'Sponsor Land ($50/m²)') }}</span>
-              <ArrowUpRight :size="16" />
-            </RouterLink>
-            <RouterLink to="/history" class="btn btn--outline-light">
-              <ScrollText :size="16" />
-              <span>{{ t('អានប្រវត្តិ និងលិខិតផ្លូវការ', 'History & Appeal') }}</span>
-            </RouterLink>
-          </div>
+                <div class="story-actions">
+                  <RouterLink to="/donate" class="btn btn--gold">
+                    <HeartHandshake :size="17" />
+                    <span>{{ t('ចូលរួមឧបត្ថម្ភបង់ដី ($50/m²)', 'Sponsor Land ($50/m²)') }}</span>
+                    <ArrowUpRight :size="16" />
+                  </RouterLink>
+                  <RouterLink to="/history" class="btn btn--outline-light">
+                    <ScrollText :size="16" />
+                    <span>{{ t('អានប្រវត្តិ និងលិខិតផ្លូវការ', 'History & Appeal') }}</span>
+                  </RouterLink>
+                </div>
+              </div>
+            </template>
+          </EditorialArticle>
         </div>
-
-        <!-- Right Half: Full-Height Golden Pagoda Visual + Floating Pali Quote -->
-        <article class="stage-canvas">
-          <img
-            src="/images/hero-pagoda.jpg"
-            alt="ចក្ខុវិស័យព្រះវិហារវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា"
-            class="stage-canvas__img"
-            loading="lazy"
-          />
-          <div class="stage-canvas__scrim" aria-hidden="true"></div>
-          <div class="stage-canvas__frame" aria-hidden="true"></div>
-
-          <div class="stage-canvas__top">
-            <span class="stage-chip">
-              <Sparkles :size="13" />
-              <span>{{ t('Sioux City, IA • ១០.៧១ អេកឺ', 'Sioux City, IA • 10.71 Acres') }}</span>
-            </span>
-            <RouterLink to="/environment" class="stage-3d-btn">
-              <Compass :size="15" />
-              <span>{{ t('ប្លង់វត្ត 3D 360°', '3D Tour 360°') }}</span>
-              <ArrowUpRight :size="14" />
-            </RouterLink>
-          </div>
-
-          <blockquote class="stage-quote">
-            <Quote :size="18" class="stage-quote__icon" aria-hidden="true" />
-            <div>
-              <p class="stage-quote__pali">« {{ featuredQuote.pali }} »</p>
-              <p class="stage-quote__kh">{{ featuredQuote.khmer }}</p>
-              <cite class="stage-quote__src">— {{ featuredQuote.source }}</cite>
-            </div>
-          </blockquote>
-        </article>
       </div>
     </section>
 
@@ -277,51 +238,40 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
 }
 
 /* =========================================================
-   BAND 1: CLEAN SIDE-BY-SIDE TEXT + GOLDEN TEMPLE SHOWCASE
+   BAND 1: WIDESCREEN SHOWCASE + 2-COLUMN EDITORIAL HISTORY
    ========================================================= */
 .home-story {
-  padding-block: clamp(72px, 7.5vw, 112px);
+  padding-top: 0;
+  padding-bottom: clamp(64px, 7vw, 104px);
 }
 
-.story-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 4.5vw, 64px);
-  align-items: stretch;
+.home-showcase-bleed {
+  width: 100%;
+  padding-inline: 0;
 }
 
-.story-text {
+.story-editorial-block {
+  margin-top: clamp(56px, 6.5vw, 88px);
+  padding-top: clamp(52px, 6vw, 80px);
+  border-top: 1px solid rgba(255, 214, 153, 0.2);
+}
+
+.story-bottom-row {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.story-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.32;
-  margin-bottom: 18px;
-}
-
-.story-lead {
-  font-size: 1.01rem;
-  color: var(--text-secondary);
-  line-height: 1.9;
-  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .abbot-row {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 18px 12px 12px;
+  padding: 10px 18px 10px 10px;
   border-radius: 9999px;
   background: rgba(255, 245, 235, 0.055);
   border: 1px solid rgba(255, 214, 153, 0.22);
-  margin-bottom: 26px;
 }
 
 .abbot-row img {
@@ -355,7 +305,7 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   gap: 14px;
   padding-block: 20px;
   border-block: 1px solid rgba(255, 214, 153, 0.18);
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .metric-cell + .metric-cell {
@@ -382,135 +332,6 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-/* Right Half: Full-Height Golden Pagoda Visual */
-.stage-canvas {
-  position: relative;
-  min-height: 520px;
-  border-radius: 30px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px 26px 26px;
-  border: 1px solid rgba(255, 214, 153, 0.28);
-  box-shadow: var(--shadow-lg);
-}
-
-.stage-canvas__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stage-canvas:hover .stage-canvas__img {
-  transform: scale(1.04);
-}
-
-.stage-canvas__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(24, 6, 2, 0.48) 0%, rgba(24, 6, 2, 0.08) 44%, rgba(24, 6, 2, 0.92) 100%);
-}
-
-.stage-canvas__frame {
-  position: absolute;
-  inset: 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 214, 153, 0.22);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.stage-canvas__top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.stage-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(24, 6, 2, 0.65);
-  border: 1px solid rgba(255, 214, 153, 0.32);
-  color: var(--gold-300);
-  font-size: 0.78rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-}
-
-.stage-3d-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  backdrop-filter: blur(12px);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.stage-3d-btn:hover {
-  background: #ffffff;
-  color: #170602;
-  transform: translateY(-1px);
-}
-
-.stage-quote {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: rgba(24, 6, 2, 0.64);
-  border: 1px solid rgba(255, 214, 153, 0.28);
-  backdrop-filter: blur(14px);
-}
-
-.stage-quote__icon {
-  color: var(--gold-300);
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-.stage-quote__pali {
-  font-family: var(--font-heading);
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: var(--gold-300);
-  margin-bottom: 4px;
-}
-
-.stage-quote__kh {
-  font-size: 0.94rem;
-  color: #ffffff;
-  line-height: 1.65;
-  margin-bottom: 4px;
-}
-
-.stage-quote__src {
-  font-style: normal;
-  font-size: 0.78rem;
-  color: rgba(255, 232, 208, 0.78);
 }
 
 /* =========================================================
@@ -879,28 +700,12 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
 }
 
 @media (max-width: 1024px) {
-  .story-split,
   .home-appeal__content {
     grid-template-columns: 1fr;
-  }
-
-  .stage-canvas {
-    min-height: 400px;
   }
 }
 
 @media (max-width: 680px) {
-  .stage-canvas {
-    min-height: 360px;
-    padding: 18px;
-    border-radius: 24px;
-  }
-
-  .stage-canvas__frame {
-    inset: 8px;
-    border-radius: 16px;
-  }
-
   .story-metrics {
     grid-template-columns: 1fr;
     gap: 12px;

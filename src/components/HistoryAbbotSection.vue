@@ -1,13 +1,11 @@
 <script setup>
 import { ref, computed } from 'vue'
 import {
-  ScrollText,
   Award,
   Calendar,
   GraduationCap,
   Quote,
   HeartHandshake,
-  Sparkles,
   Phone,
   MapPin,
   FileText,
@@ -18,7 +16,14 @@ import {
   ArrowUpRight,
   X,
 } from 'lucide-vue-next'
-import { pagodaInfo, pagodaHistory, abbotData } from '../data/pagodaData'
+import EditorialArticle from './EditorialArticle.vue'
+import EditorialShowcaseCarousel from './EditorialShowcaseCarousel.vue'
+import {
+  pagodaInfo,
+  pagodaHistory,
+  abbotData,
+  editorialShowcaseSlides,
+} from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
 
 const { t } = useI18n()
@@ -53,62 +58,58 @@ const closeLetter = () => {
 <template>
   <section id="history" class="section history-section">
     <div class="container">
-      <!-- PART 1: New Pagoda Founding Overview + Development Roadmap -->
-      <div class="history-grid">
-        <article class="heritage-card">
-          <div class="heritage-card__media">
-            <img
-              src="/images/hero-pagoda.jpg"
-              alt="គម្រោងកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា"
-              loading="lazy"
-            />
-            <div class="heritage-card__scrim" aria-hidden="true"></div>
-            <span class="founded-badge">
-              <Sparkles :size="13" />
-              <span>កំពុងកសាងវត្តថ្មី • Sioux City, IA</span>
-            </span>
-          </div>
-
-          <div class="heritage-card__body">
-            <h3>ការផ្ដួចផ្ដើមកសាងវត្តថ្មីនៅរដ្ឋអាយអូវ៉ា</h3>
-            <p>{{ pagodaHistory.summary }}</p>
-
-            <div class="stats-row">
-              <div v-for="stat in pagodaHistory.stats" :key="stat.label" class="stat-box">
-                <strong>{{ stat.value }}</strong>
-                <span>{{ stat.label }}</span>
+      <!-- PART 1: Clean 2-Column Editorial History + Unobstructed Photo-Above-Text Carousel + Roadmap -->
+      <div class="history-editorial-wrap">
+        <EditorialArticle
+          :title="pagodaHistory.editorialTitle"
+          :title-en="pagodaHistory.editorialTitleEn"
+          :paragraphs="pagodaHistory.editorialParagraphs"
+        >
+          <template #footer>
+            <div class="history-stats-strip">
+              <div v-for="stat in pagodaHistory.stats" :key="stat.value" class="history-stat-cell">
+                <strong>{{ t(stat.value, stat.valueEn || stat.value) }}</strong>
+                <span>{{ t(stat.label, stat.labelEn || stat.label) }}</span>
               </div>
             </div>
-          </div>
-        </article>
+          </template>
+        </EditorialArticle>
+      </div>
 
-        <!-- Right: Construction Phases Timeline -->
-        <div class="era-card">
-          <div class="era-card__head">
-            <h3>ដំណាក់កាលនៃការកសាង និងអភិវឌ្ឍវត្ត</h3>
-            <p>ផែនការបង់ដី និងកសាងសមិទ្ធផលជាជំហានៗ តាមកម្លាំងសទ្ធាពុទ្ធបរិស័ទ</p>
-          </div>
+      <div class="history-showcase-wrap">
+        <EditorialShowcaseCarousel
+          :slides="editorialShowcaseSlides"
+          aria-label="ទិដ្ឋភាព និងគម្រោងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា"
+        />
+      </div>
 
-          <ol class="era-timeline">
-            <li
-              v-for="(item, idx) in pagodaHistory.milestones"
-              :key="item.era"
-              class="era-item"
-            >
-              <div class="era-rail" aria-hidden="true">
-                <span class="era-dot" :class="{ 'era-dot--latest': idx === 1 }"></span>
-              </div>
-              <div class="era-content">
-                <div class="era-dates">
-                  <span class="era-year">{{ item.era }}</span>
-                  <span class="era-be" :class="{ 'era-be--active': idx === 1 }">{{ item.status }}</span>
-                </div>
-                <h4>{{ item.title }}</h4>
-                <p>{{ item.desc }}</p>
-              </div>
-            </li>
-          </ol>
+      <div class="era-roadmap">
+        <div class="era-card__head">
+          <h3>{{ t('ដំណាក់កាលនៃការកសាង និងអភិវឌ្ឍវត្ត', 'Monastery Development Roadmap') }}</h3>
+          <p>
+            {{
+              t(
+                'ផែនការបង់ដី និងកសាងសមិទ្ធផលជាជំហានៗ តាមកម្លាំងសទ្ធាពុទ្ធបរិស័ទ',
+                'Phased land acquisition and sanctuary development guided by community generosity'
+              )
+            }}
+          </p>
         </div>
+
+        <ol class="era-roadmap__grid">
+          <li
+            v-for="(item, idx) in pagodaHistory.milestones"
+            :key="item.era"
+            class="era-milestone"
+          >
+            <div class="era-dates">
+              <span class="era-year">{{ item.era }}</span>
+              <span class="era-be" :class="{ 'era-be--active': idx === 1 }">{{ item.status }}</span>
+            </div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.desc }}</p>
+          </li>
+        </ol>
       </div>
 
       <!-- PART 2: Hierarchical Founders & Leadership Section -->
@@ -387,190 +388,84 @@ const closeLetter = () => {
     linear-gradient(165deg, #4b1204 0%, #380d03 100%);
 }
 
-/* Part 1: History 2-Column Grid */
-.history-grid {
+/* Part 1: Editorial History, Widescreen Showcase & Development Roadmap */
+.history-editorial-wrap {
+  padding-bottom: clamp(44px, 5.5vw, 68px);
+}
+
+.history-stats-strip {
   display: grid;
-  grid-template-columns: 0.95fr 1.15fr;
-  gap: 24px;
-  margin-bottom: 28px;
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-block: 22px;
+  border-block: 1px solid rgba(255, 214, 153, 0.22);
 }
 
-.heritage-card {
-  background: var(--surface);
-  border: 1px solid var(--border-warm);
-  border-radius: 26px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-md);
-}
-
-.heritage-card__media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-}
-
-.heritage-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.heritage-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(40, 10, 3, 0.86) 100%);
-}
-
-.founded-badge {
-  position: absolute;
-  left: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(40, 10, 3, 0.82);
-  border: 1px solid rgba(255, 214, 153, 0.42);
-  color: var(--gold-300);
-  font-size: 0.8rem;
-  font-weight: 600;
-  backdrop-filter: blur(10px);
-}
-
-.heritage-card__body {
-  padding: 26px 28px 28px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.heritage-card__body h3 {
+.history-stat-cell strong {
+  display: block;
   font-family: var(--font-heading);
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 10px;
-}
-
-.heritage-card__body p {
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-  line-height: 1.85;
-  margin-bottom: 22px;
-  flex: 1;
-}
-
-.stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.stat-box {
-  padding: 12px 10px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 214, 153, 0.16);
-  text-align: center;
-}
-
-.stat-box strong {
-  display: block;
-  font-size: 1rem;
+  font-size: clamp(1.12rem, 1.8vw, 1.35rem);
   font-weight: 700;
   color: var(--gold-300);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
-.stat-box span {
+.history-stat-cell span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
-/* Era Timeline Card */
-.era-card {
-  background: var(--surface);
-  border: 1px solid var(--border-warm);
-  border-radius: 26px;
-  padding: 28px 30px;
-  box-shadow: var(--shadow-sm);
+.history-stat-cell + .history-stat-cell {
+  border-left: 1px solid rgba(255, 214, 153, 0.16);
+  padding-left: 18px;
+}
+
+.history-showcase-wrap {
+  width: 100vw;
+  max-width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: 0;
+  padding-block: clamp(44px, 5.5vw, 68px);
+  border-top: 1px solid rgba(255, 214, 153, 0.16);
+}
+
+.era-roadmap {
+  padding-block: clamp(36px, 4.5vw, 56px);
+  border-top: 1px solid rgba(255, 214, 153, 0.16);
+  margin-bottom: 36px;
 }
 
 .era-card__head {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .era-card__head h3 {
   font-family: var(--font-heading);
-  font-size: 1.24rem;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
   font-weight: 700;
   color: #ffffff;
   margin-bottom: 4px;
 }
 
 .era-card__head p {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
-.era-timeline {
+.era-roadmap__grid {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 26px;
 }
 
-.era-item {
-  display: flex;
-  gap: 16px;
-}
-
-.era-rail {
-  position: relative;
-  width: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 6px;
-  flex-shrink: 0;
-}
-
-.era-rail::after {
-  content: '';
-  position: absolute;
-  top: 20px;
-  bottom: -24px;
-  width: 1.5px;
-  background: rgba(255, 214, 153, 0.22);
-}
-
-.era-item:last-child .era-rail::after {
-  display: none;
-}
-
-.era-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--robe-400);
-  box-shadow: 0 0 0 3px rgba(247, 138, 30, 0.28);
-  z-index: 1;
-}
-
-.era-dot--latest {
-  background: #ffd08a;
-  box-shadow: 0 0 0 4px rgba(255, 208, 138, 0.34);
-}
-
-.era-content {
-  flex: 1;
-  padding-bottom: 4px;
+.era-milestone {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: rgba(255, 245, 235, 0.04);
+  border: 1px solid rgba(255, 214, 153, 0.18);
 }
 
 .era-dates {
@@ -578,7 +473,7 @@ const closeLetter = () => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .era-year {
@@ -590,7 +485,7 @@ const closeLetter = () => {
 .era-be {
   font-size: 0.76rem;
   color: var(--text-muted);
-  padding: 2px 9px;
+  padding: 2px 10px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.06);
 }
@@ -601,17 +496,18 @@ const closeLetter = () => {
   font-weight: 600;
 }
 
-.era-content h4 {
-  font-size: 1rem;
+.era-milestone h4 {
+  font-size: 1.02rem;
   font-weight: 600;
   color: #ffffff;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  line-height: 1.45;
 }
 
-.era-content p {
-  font-size: 0.89rem;
+.era-milestone p {
+  font-size: 0.91rem;
   color: var(--text-secondary);
-  line-height: 1.72;
+  line-height: 1.78;
 }
 
 /* Part 2: Hierarchical Founders & Leadership */
@@ -1254,7 +1150,6 @@ const closeLetter = () => {
 }
 
 @media (max-width: 960px) {
-  .history-grid,
   .lead-founder-card,
   .appeal-card {
     grid-template-columns: 1fr;
@@ -1265,9 +1160,22 @@ const closeLetter = () => {
   }
 }
 
+@media (max-width: 720px) {
+  .era-roadmap__grid,
+  .history-stats-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .history-stat-cell + .history-stat-cell {
+    border-left: none;
+    border-top: 1px solid rgba(255, 214, 153, 0.16);
+    padding-left: 0;
+    padding-top: 14px;
+  }
+}
+
 @media (max-width: 600px) {
-  .heritage-card__body,
-  .era-card,
   .lead-founder-body,
   .appeal-card {
     padding: 20px 18px;
@@ -1282,7 +1190,6 @@ const closeLetter = () => {
     display: none;
   }
 
-  .stats-row,
   .appeal-specs {
     grid-template-columns: 1fr;
   }
