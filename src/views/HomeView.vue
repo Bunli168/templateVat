@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ArrowUpRight,
@@ -23,11 +23,21 @@ import {
 } from '../data/pagodaData'
 import { useI18n } from '../composables/useI18n'
 
-const { t } = useI18n()
+const { t, isEn } = useI18n()
 
 const keySchedule = dailySchedule.filter((_, idx) => [1, 3, 4, 5].includes(idx))
-const annualFestivals = festivals.filter((f) => f.category === 'annual' || f.category === 'temple')
-const marqueeFestivals = [...annualFestivals, ...annualFestivals]
+const featuredFestivals = festivals.filter((f) => f.category === 'annual').slice(0, 6)
+const activeFestivalId = ref(featuredFestivals[0]?.id || '')
+const activeFestival = computed(
+  () => featuredFestivals.find((f) => f.id === activeFestivalId.value) || featuredFestivals[0]
+)
+const activeFestivalIndex = computed(() =>
+  Math.max(0, featuredFestivals.findIndex((f) => f.id === activeFestival.value?.id))
+)
+const formatTwoDigits = (n) => String(n).padStart(2, '0')
+const selectFestival = (id) => {
+  activeFestivalId.value = id
+}
 
 const progressPercent = computed(() =>
   Math.min(100, Math.round((donationData.raisedAmount / donationData.goalAmount) * 100))
@@ -153,26 +163,124 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
             </div>
           </div>
 
-          <div class="poster-marquee" aria-label="ពិធីបុណ្យប្រពៃណីធំៗប្រចាំឆ្នាំ">
-            <div class="poster-track">
-              <RouterLink
-                v-for="(fest, idx) in marqueeFestivals"
-                :key="`${fest.id}-${idx}`"
-                to="/festivals"
-                class="poster-card"
-                :aria-hidden="idx >= annualFestivals.length"
-                :tabindex="idx >= annualFestivals.length ? -1 : 0"
-              >
-                <img :src="fest.image" :alt="fest.name" class="poster-card__img" loading="lazy" />
-                <div class="poster-card__sheen" aria-hidden="true"></div>
-                <div class="poster-card__scrim" aria-hidden="true"></div>
-                <span class="poster-card__month">{{ fest.monthBadge }}</span>
-                <div class="poster-card__info">
-                  <h3>{{ fest.name }}</h3>
-                  <span>{{ fest.khmerDate }}</span>
+          <!-- 1. Interactive Featured Festival Spotlight (Unobstructed Photo + Editorial Panel) -->
+          <div v-if="activeFestival" class="fest-spotlight">
+            <div
+              class="fest-spotlight__media"
+              :style="activeFestival.imageBg ? { backgroundColor: activeFestival.imageBg } : undefined"
+            >
+              <Transition name="fest-fade" mode="out-in">
+                <div :key="activeFestival.id" class="fest-spotlight__stage">
+                  <img
+                    v-if="activeFestival.imageFit === 'contain'"
+                    :src="activeFestival.image"
+                    alt=""
+                    aria-hidden="true"
+                    class="fest-spotlight__ambient"
+                  />
+                  <img
+                    :src="activeFestival.image"
+                    :alt="t(activeFestival.name, activeFestival.nameEn || activeFestival.name)"
+                    :class="[
+                      'fest-spotlight__img',
+                      { 'fest-spotlight__img--contain': activeFestival.imageFit === 'contain' },
+                    ]"
+                  />
                 </div>
-              </RouterLink>
+              </Transition>
             </div>
+
+            <div class="fest-spotlight__body">
+              <Transition name="fest-fade" mode="out-in">
+                <div :key="`body-${activeFestival.id}`" class="fest-spotlight__content">
+                  <div class="fest-spotlight__kicker">
+                    <CalendarHeart :size="15" />
+                    <span>
+                      {{ t(activeFestival.monthBadge, activeFestival.monthBadgeEn || activeFestival.monthBadge) }} •
+                      {{ t(activeFestival.khmerDate, activeFestival.khmerDateEn || activeFestival.khmerDate) }}
+                    </span>
+                  </div>
+
+                  <h3 class="fest-spotlight__title" :class="{ 'is-en': isEn }">
+                    {{ t(activeFestival.name, activeFestival.nameEn || activeFestival.name) }}
+                  </h3>
+
+                  <p class="fest-spotlight__desc">
+                    {{
+                      t(
+                        activeFestival.editorialParagraphs?.[0]?.kh || activeFestival.fullDescription,
+                        activeFestival.editorialParagraphs?.[0]?.en || activeFestival.fullDescription
+                      )
+                    }}
+                  </p>
+
+                  <ul v-if="activeFestival.schedule?.length" class="fest-spotlight__schedule">
+                    <li v-for="(step, idx) in activeFestival.schedule.slice(0, 2)" :key="idx">
+                      {{ step }}
+                    </li>
+                  </ul>
+                </div>
+              </Transition>
+
+              <div class="fest-spotlight__footer">
+                <RouterLink to="/festivals" class="fest-spotlight__cta">
+                  <span>{{ t('មើលព័ត៌មានលម្អិត', 'View Full Details') }}</span>
+                  <ArrowUpRight :size="16" />
+                </RouterLink>
+                <span class="fest-spotlight__counter">
+                  {{ formatTwoDigits(activeFestivalIndex + 1) }} / {{ formatTwoDigits(featuredFestivals.length) }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Clean 6-Card Photo-Above-Text Selector Grid -->
+          <div class="fest-grid" role="list" :aria-label="t('ជ្រើសរើសពិធីបុណ្យប្រចាំឆ្នាំ', 'Select an annual festival')">
+            <button
+              v-for="(fest, idx) in featuredFestivals"
+              :key="fest.id"
+              type="button"
+              role="listitem"
+              class="fest-tile"
+              :class="{ 'is-active': fest.id === activeFestival?.id }"
+              :aria-pressed="fest.id === activeFestival?.id"
+              @click="selectFestival(fest.id)"
+            >
+              <div
+                class="fest-tile__media"
+                :style="fest.imageBg ? { backgroundColor: fest.imageBg } : undefined"
+              >
+                <img
+                  v-if="fest.imageFit === 'contain'"
+                  :src="fest.image"
+                  alt=""
+                  aria-hidden="true"
+                  class="fest-tile__ambient"
+                />
+                <img
+                  :src="fest.image"
+                  :alt="t(fest.name, fest.nameEn || fest.name)"
+                  :class="[
+                    'fest-tile__img',
+                    { 'fest-tile__img--contain': fest.imageFit === 'contain' },
+                  ]"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="fest-tile__dock">
+                <div class="fest-tile__meta">
+                  <span class="fest-tile__month">
+                    {{ t(fest.monthBadge, fest.monthBadgeEn || fest.monthBadge) }}
+                  </span>
+                  <span class="fest-tile__num">{{ formatTwoDigits(idx + 1) }}</span>
+                </div>
+                <h4 class="fest-tile__title">{{ t(fest.name, fest.nameEn || fest.name) }}</h4>
+                <span class="fest-tile__date">
+                  {{ t(fest.khmerDate, fest.khmerDateEn || fest.khmerDate) }}
+                </span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -424,135 +532,282 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   line-height: 1.7;
 }
 
-/* Infinite Running Festival Poster Marquee */
-.poster-marquee {
-  position: relative;
+/* Editorial Festival Spotlight + Clean 6-Card Selector Grid */
+.fest-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  border-radius: 24px;
   overflow: hidden;
-  padding-block: 10px 14px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  border: 1px solid rgba(255, 214, 153, 0.24);
+  background: rgba(28, 7, 2, 0.72);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 24px;
 }
 
-.poster-track {
-  display: flex;
-  gap: 18px;
-  width: max-content;
-  animation: festivalMarquee 36s linear infinite;
-  will-change: transform;
-}
-
-.poster-marquee:hover .poster-track,
-.poster-marquee:focus-within .poster-track {
-  animation-play-state: paused;
-}
-
-@keyframes festivalMarquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.poster-card {
+.fest-spotlight__media {
   position: relative;
-  flex: 0 0 248px;
-  border-radius: 22px;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px;
-  border: 1px solid rgba(255, 214, 153, 0.22);
-  background: #230903;
-  box-shadow: var(--shadow-md);
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.3s ease;
+  background: #1e0702;
 }
 
-.poster-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold-300);
-  box-shadow: 0 24px 48px rgba(10, 2, 0, 0.5);
+.fest-spotlight__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
-.poster-card__sheen {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 28%,
-    rgba(255, 232, 194, 0.24) 48%,
-    transparent 68%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.poster-card:hover .poster-card__sheen {
-  transform: translateX(130%);
-}
-
-.poster-card__img {
+.fest-spotlight__ambient,
+.fest-tile__ambient {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(26px) saturate(1.18);
+  transform: scale(1.15);
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+.fest-spotlight__img,
+.fest-tile__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center 35%;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
 }
 
-.poster-card:hover .poster-card__img {
-  transform: scale(1.07);
-}
-
-.poster-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(24, 6, 2, 0.35) 0%,
-    rgba(24, 6, 2, 0.08) 42%,
-    rgba(24, 6, 2, 0.94) 100%
-  );
-}
-
-.poster-card__month {
+.fest-spotlight__img--contain,
+.fest-tile__img--contain {
   position: relative;
   z-index: 1;
-  align-self: flex-start;
-  padding: 5px 11px;
-  border-radius: 9999px;
-  background: rgba(24, 6, 2, 0.72);
-  border: 1px solid rgba(255, 214, 153, 0.36);
-  color: var(--gold-300);
-  font-size: 0.74rem;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.fest-spotlight__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(247, 138, 30, 0.14) 0%, transparent 55%),
+    rgba(32, 8, 3, 0.9);
+  border-left: 1px solid rgba(255, 214, 153, 0.16);
+}
+
+.fest-spotlight__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
   font-weight: 600;
-  backdrop-filter: blur(8px);
+  color: var(--gold-300);
+  margin-bottom: 10px;
 }
 
-.poster-card__info {
-  position: relative;
-  z-index: 1;
+.fest-spotlight__title {
+  font-family: var(--font-moul);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.55;
+  color: #ffd08a;
+  margin-bottom: 12px;
 }
 
-.poster-card__info h3 {
+.fest-spotlight__title.is-en {
   font-family: var(--font-heading);
-  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.fest-spotlight__desc {
+  font-size: clamp(0.92rem, 1vw, 0.98rem);
+  color: var(--text-secondary);
+  line-height: 1.88;
+  text-align: justify;
+  margin-bottom: 16px;
+}
+
+.fest-spotlight__schedule {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 214, 153, 0.14);
+}
+
+.fest-spotlight__schedule li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.86rem;
+  color: rgba(255, 240, 224, 0.88);
+  line-height: 1.55;
+}
+
+.fest-spotlight__schedule li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-400);
+}
+
+.fest-spotlight__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 214, 153, 0.16);
+}
+
+.fest-spotlight__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #9b2210, #bd3615);
+  border: 1px solid rgba(255, 208, 138, 0.42);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(10, 2, 0, 0.34);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.fest-spotlight__cta:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #b32812, #d44419);
+  border-color: var(--gold-300);
+}
+
+.fest-spotlight__counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255, 208, 138, 0.72);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fest-tile {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 153, 0.2);
+  background: rgba(30, 8, 3, 0.66);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+.fest-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 208, 138, 0.5);
+  box-shadow: var(--shadow-md);
+}
+
+.fest-tile.is-active {
+  border-color: rgba(255, 208, 138, 0.85);
+  background: rgba(58, 16, 5, 0.88);
+  box-shadow: 0 14px 32px rgba(10, 2, 0, 0.48), 0 0 0 1px rgba(255, 208, 138, 0.35);
+  transform: translateY(-2px);
+}
+
+.fest-tile__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1e0702;
+}
+
+.fest-tile:hover .fest-tile__img {
+  transform: scale(1.04);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fest-tile__dock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 214, 153, 0.14);
+}
+
+.fest-tile__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fest-tile__month {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(232, 99, 10, 0.18);
+  border: 1px solid rgba(255, 214, 153, 0.28);
+  color: var(--gold-300);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.fest-tile__num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255, 208, 138, 0.52);
+  font-variant-numeric: tabular-nums;
+}
+
+.fest-tile.is-active .fest-tile__num {
+  color: var(--gold-300);
+}
+
+.fest-tile__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
   font-weight: 700;
   color: #ffffff;
-  line-height: 1.4;
-  margin-bottom: 4px;
+  line-height: 1.45;
+  margin: 2px 0 0;
 }
 
-.poster-card__info span {
-  display: block;
-  font-size: 0.76rem;
-  color: rgba(255, 232, 208, 0.85);
+.fest-tile__date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.fest-fade-enter-active,
+.fest-fade-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.fest-fade-enter-from,
+.fest-fade-leave-to {
+  opacity: 0;
 }
 
 /* =========================================================
@@ -705,6 +960,21 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   }
 }
 
+@media (max-width: 980px) {
+  .fest-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .fest-spotlight__body {
+    border-left: none;
+    border-top: 1px solid rgba(255, 214, 153, 0.16);
+  }
+
+  .fest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 680px) {
   .story-metrics {
     grid-template-columns: 1fr;
@@ -749,38 +1019,6 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
     font-size: 0.82rem;
   }
 
-  .poster-marquee {
-    padding-block: 6px 10px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
-  }
-
-  .poster-card {
-    flex: 0 0 156px;
-    aspect-ratio: 4 / 4.6;
-    border-radius: 16px;
-    padding: 11px;
-  }
-
-  .poster-card__month {
-    font-size: 0.68rem;
-    padding: 3px 9px;
-  }
-
-  .poster-card__info h3 {
-    font-size: 0.86rem;
-    line-height: 1.35;
-  }
-
-  .poster-card__info span {
-    font-size: 0.7rem;
-  }
-
-  .poster-track {
-    gap: 12px;
-    animation-duration: 24s;
-  }
-
   .home-appeal__actions {
     width: 100%;
   }
@@ -790,9 +1028,13 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .poster-track {
-    animation: none;
+@media (max-width: 560px) {
+  .fest-spotlight__body {
+    padding: 20px 18px;
+  }
+
+  .fest-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
