@@ -29,7 +29,7 @@ export const donationData = {
   totalAcres: '10.71 acres',
   payableTo: 'Mahasanghadhipati Buddhist Society Iowa, Inc',
   zellePhone: '(507) 251-2360',
-  treasurer: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ (Chandaravoth Hou)',
+  treasurer: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ (Chandaravoth Hou)',
   mailingAddress: '5900 Sioux River Rd, Sioux City, IA 51109',
   presets: [
     { sqm: 1, amount: 50, label: '១ ម៉ែត្រការ៉េ', labelEn: '1 m²' },
@@ -844,7 +844,7 @@ export const dhammaTalks = [
     id: 'talk-1',
     title: 'ព្រះធម៌ទេសនា៖ សន្តិភាពផ្លូវចិត្តតាមគោលការណ៍អានាបានស្សតិ',
     titleEn: 'Dhamma Talk: Inner Peace through Mindful Breathing',
-    speaker: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+    speaker: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ',
     duration: '៣៥ នាទី',
     platform: 'YouTube',
     thumbnail: '/images/dhamma-practice.jpg',
@@ -888,7 +888,7 @@ export const pagodaHistory = {
       en: 'Located along Sioux River Rd, the 10.71-acre grounds are surrounded by peaceful greenery, fresh river-valley air, and generous open space suited for mindfulness meditation, walking practice, and traditional ceremonies. The property already includes a two-bedroom, two-bathroom residence serving resident monastics and welcoming devotees year-round.',
     },
     {
-      kh: 'ការកសាងទីអារាមដ៏ឧត្តុង្គឧត្តមនេះ ស្ថិតក្រោមការដឹកនាំ និងឧបត្ថម្ភគាំទ្រដ៏ខ្ពង់ខ្ពស់ពីព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ) ព្រះប្រធានពុទ្ធិកសមាគមព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក រួមជាមួយព្រះគ្រូចៅអធិការស្ថាបនិក ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាអ្នកដឹកនាំផ្ទាល់។ តាមរយៈលិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី (១ ម៉ែត្រការ៉េ ស្មើនឹង $50) គ្រួសារពុទ្ធបរិស័ទពីរដ្ឋ Iowa, Minnesota, Ohio, California និងគ្រប់ទិសទី បានចូលរួមសាមគ្គីកសាងជាបន្តបន្ទាប់។',
+      kh: 'ការកសាងទីអារាមដ៏ឧត្តុង្គឧត្តមនេះ ស្ថិតក្រោមការដឹកនាំ និងឧបត្ថម្ភគាំទ្រដ៏ខ្ពង់ខ្ពស់ពីព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ) ព្រះប្រធានពុទ្ធិកសមាគមព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក រួមជាមួយព្រះគ្រូចៅអធិការស្ថាបនិក ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ ជាអ្នកដឹកនាំផ្ទាល់។ តាមរយៈលិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី (១ ម៉ែត្រការ៉េ ស្មើនឹង $50) គ្រួសារពុទ្ធបរិស័ទពីរដ្ឋ Iowa, Minnesota, Ohio, California និងគ្រប់ទិសទី បានចូលរួមសាមគ្គីកសាងជាបន្តបន្ទាប់។',
       en: 'The founding effort proceeds under the supreme spiritual guidance of Most Venerable Iddhimuni Meng Sang (Nyanasaro), President of the Cambodian Buddhist Monk Society in the United States, alongside Founding Abbot and Treasurer Bhikkhu Phurivaddho Chandaravoth Hou. Through the new temple land appeal at $50 per square meter, generous families from Iowa, Minnesota, Ohio, California, and beyond continue to unite in support.',
     },
     {
@@ -994,7 +994,7 @@ const leadFounder = {
   tier: 'lead',
   rankLabel: 'ថានុក្រមទី ១ • ព្រះគ្រូចៅអធិការស្ថាបនិក',
   rankLabelEn: 'Rank 1 • Founding Abbot',
-  title: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+  title: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ',
   englishName: 'Chandaravoth Hou',
   role: 'ព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា',
   roleEn: 'Abbot of Watt Mahasanghadhipati Iowa',
@@ -1004,7 +1004,7 @@ const leadFounder = {
   education: 'ពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
   educationEn: 'Mahasanghadhipati Buddhist Society Iowa',
   image: '/images/abbot.jpg',
-  bio: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ជាព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងជាប្រធានហេរញ្ញិក ដែលកំពុងដឹកនាំផ្ទាល់ក្នុងការបង្កើត រៀបចំបង់ដី និងបន្តកសាងវត្តថ្មី រួមជាមួយពុទ្ធបរិស័ទចំណុះជើងវត្តមហាសង្ឃាធិបតីទាំងមូល។',
+  bio: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ ជាព្រះគ្រូចៅអធិការវត្ត មហាសង្ឃាធិបតី រដ្ឋអាយអូវ៉ា និងជាប្រធានហេរញ្ញិក ដែលកំពុងដឹកនាំផ្ទាល់ក្នុងការបង្កើត រៀបចំបង់ដី និងបន្តកសាងវត្តថ្មី រួមជាមួយពុទ្ធបរិស័ទចំណុះជើងវត្តមហាសង្ឃាធិបតីទាំងមូល។',
   bioEn:
     'Venerable Bhikkhu Phurivaddho Chandaravoth Hou serves as the Founding Abbot and Treasurer of Watt Mahasanghadhipati Iowa, directly leading the establishment, land acquisition, and development of the new monastery alongside the community.',
   message:
@@ -1128,10 +1128,10 @@ export const dhammaPrograms = [
       'ការអប់រំចិត្តឱ្យស្ងប់ស្ងាត់ មានសតិសម្បជញ្ញៈតាមដានដង្ហើមចេញចូល (អានាបានស្សតិ) ដើម្បីកាត់បន្ថយទុក្ខកង្វល់ និងបណ្ដុះបញ្ញាញាណក្នុងជីវិតប្រចាំថ្ងៃ។ វគ្គនេះបើកទូលាយសម្រាប់ពុទ្ធបរិស័ទគ្រប់វ័យទាំងអស់ ដោយមិនគិតថ្លៃ។',
     highlights: [
       'អានាបានស្សតិ និងការដើរចង្ក្រមក្នុងបរិវេណធម្មជាតិ ១០.៧១ អេកឺ',
-      'ការណែនាំផ្ទាល់ពីព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+      'ការណែនាំផ្ទាល់ពីព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ',
       'វគ្គសមាធិរួមរៀងរាល់ចុងសប្ដាហ៍ និងថ្ងៃសីល',
     ],
-    leadMonk: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+    leadMonk: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ',
     location: 'វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា',
   },
   {
@@ -1159,7 +1159,7 @@ export const dhammaPrograms = [
       'កម្មវិធីអប់រំសីលធម៌ និងវប្បធម៌ខ្មែរសម្រាប់កុមារ និងយុវជន',
       'ស្ដាប់ព្រះធម៌ទេសនារៀងរាល់ថ្ងៃអាទិត្យ និងពិធីបុណ្យផ្សេងៗ',
     ],
-    leadMonk: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ',
+    leadMonk: 'ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ',
     location: '5900 Sioux River Rd, Sioux City, IA',
   },
 ]
@@ -1547,7 +1547,7 @@ export const festivals = [
     ],
     schedule: [
       'ទទួលបច្ច័យជារៀងរាល់ថ្ងៃ — នៅទីអារាម 5900 Sioux River Rd, Sioux City, IA 51109',
-      'តាមរយៈ Zelle / ទូរស័ព្ទ — (507) 251-2360 (ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ)',
+      'តាមរយៈ Zelle / ទូរស័ព្ទ — (507) 251-2360 (ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ)',
       'កត់ត្រាបញ្ជីកិត្តិយស — ប្រគេនបណ្ណសរសើរ និងផ្សាយមេត្តាអនុមោទនាជូនសប្បុរសជន',
     ],
     etiquette: 'សទ្ធា ១ ម៉ែត្រការ៉េ ស្មើនឹង $50 ឬតាមកម្លាំងសទ្ធាជ្រះថ្លារៀងៗខ្លួន។',
@@ -2349,14 +2349,14 @@ export const galleryItems = [
     categoryEn: 'Monks & New Land',
     src: '/images/abbot.jpg',
     description:
-      'កម្រងរូបភាពព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ លិខិតអំពាវនាវផ្លូវការ និងទីតាំងដីវត្តថ្មីនៅ Sioux City, IA។',
+      'កម្រងរូបភាពព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ លិខិតអំពាវនាវផ្លូវការ និងទីតាំងដីវត្តថ្មីនៅ Sioux City, IA។',
     descriptionEn:
       'Photos of Founding Abbot Bhikkhu Chandaravoth Hou, the official land appeal letter, and the 10.71-acre Sioux City grounds.',
     photos: [
       {
         id: 'land-1',
         src: '/images/abbot.jpg',
-        caption: 'ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ ដឹកនាំកសាងវត្តថ្មី',
+        caption: 'ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ ដឹកនាំកសាងវត្តថ្មី',
         captionEn: 'Founding Abbot Bhikkhu Phurivaddho Chandaravoth Hou',
       },
       {

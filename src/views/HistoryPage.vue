@@ -13,7 +13,7 @@ const stats = [
   <div class="history-page">
     <PageBreadcrumbBanner
       image="/images/abbot.jpg"
-      image-alt="ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ទារ៉ាវុធ"
+      image-alt="ព្រះគ្រូចៅអធិការ ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ"
       image-position="center 26%"
       crumb="ប្រវត្តិវត្ត"
       crumb-en="History"
