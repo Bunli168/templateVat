@@ -854,7 +854,7 @@ export const dhammaTalks = [
     id: 'talk-2',
     title: 'ឱវាទព្រះធម៌៖ អានិសង្សនៃការរួមសាមគ្គីកសាងវត្តអារាម',
     titleEn: 'Dhamma Teaching: The Merit of Building a Monastery Together',
-    speaker: 'ព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង',
+    speaker: 'ព្រះគ្រូ មហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង ( ញាណសារោ)',
     duration: '៤២ នាទី',
     platform: 'Facebook Live',
     thumbnail: '/images/hero-pagoda.jpg',
@@ -888,7 +888,7 @@ export const pagodaHistory = {
       en: 'Located along Sioux River Rd, the 10.71-acre grounds are surrounded by peaceful greenery, fresh river-valley air, and generous open space suited for mindfulness meditation, walking practice, and traditional ceremonies. The property already includes a two-bedroom, two-bathroom residence serving resident monastics and welcoming devotees year-round.',
     },
     {
-      kh: 'ការកសាងទីអារាមដ៏ឧត្តុង្គឧត្តមនេះ ស្ថិតក្រោមការដឹកនាំ និងឧបត្ថម្ភគាំទ្រដ៏ខ្ពង់ខ្ពស់ពីព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ) ព្រះប្រធានពុទ្ធិកសមាគមព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក រួមជាមួយព្រះគ្រូចៅអធិការស្ថាបនិក ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ ជាអ្នកដឹកនាំផ្ទាល់។ តាមរយៈលិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី (១ ម៉ែត្រការ៉េ ស្មើនឹង $50) គ្រួសារពុទ្ធបរិស័ទពីរដ្ឋ Iowa, Minnesota, Ohio, California និងគ្រប់ទិសទី បានចូលរួមសាមគ្គីកសាងជាបន្តបន្ទាប់។',
+      kh: 'ការកសាងទីអារាមដ៏ឧត្តុង្គឧត្តមនេះ ស្ថិតក្រោមការដឹកនាំ និងឧបត្ថម្ភគាំទ្រដ៏ខ្ពង់ខ្ពស់ពីព្រះគ្រូ មហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង ( ញាណសារោ)ព្រះប្រធានពុទ្ធិកសមាគមព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក រួមជាមួយព្រះគ្រូចៅអធិការស្ថាបនិក ភិក្ខុ ភូរិវឌ្ឍោ ហូ ចន្ដារ៉ាវុធ ជាអ្នកដឹកនាំផ្ទាល់។ តាមរយៈលិខិតអំពាវនាវសុំបិណ្ឌបាតបង់ដីវត្តថ្មី (១ ម៉ែត្រការ៉េ ស្មើនឹង $50) គ្រួសារពុទ្ធបរិស័ទពីរដ្ឋ Iowa, Minnesota, Ohio, California និងគ្រប់ទិសទី បានចូលរួមសាមគ្គីកសាងជាបន្តបន្ទាប់។',
       en: 'The founding effort proceeds under the supreme spiritual guidance of Most Venerable Iddhimuni Meng Sang (Nyanasaro), President of the Cambodian Buddhist Monk Society in the United States, alongside Founding Abbot and Treasurer Bhikkhu Phurivaddho Chandaravoth Hou. Through the new temple land appeal at $50 per square meter, generous families from Iowa, Minnesota, Ohio, California, and beyond continue to unite in support.',
     },
     {
@@ -1100,7 +1100,7 @@ export const abbotData = {
   president: {
     rankLabel: 'គណៈប្រធានកិត្តិយសកំពូល',
     rankLabelEn: 'Supreme Honorary Patron',
-    title: 'ព្រះមហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង (ញាណសារោ)',
+    title: 'ព្រះគ្រូ មហាសង្ឃាធិបតី ឥទ្ធិមុនី ម៉ឹង សាង ( ញាណសារោ)',
     role: 'ព្រះប្រធានពុទ្ធិកសមាគម ព្រះសង្ឃខ្មែរសហរដ្ឋអាមេរិក និងជាព្រះប្រធានពុទ្ធិកសមាគម មហាសង្ឃាធិបតី អាយអូវ៉ា',
     note: 'ព្រះចៅអធិការវត្ត មុនីសុតារាម — អ្នកផ្ដួចផ្ដើម និងដឹកនាំជួយជ្រោមជ្រែងកសាងវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា។',
   },
