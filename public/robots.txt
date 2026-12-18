@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://template-vat.vercel.app/sitemap.xml
+# Temporarily paused while content is being prepared
+# Sitemap: https://template-vat.vercel.app/sitemap.xml
