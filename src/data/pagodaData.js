@@ -40,6 +40,144 @@ export const donationData = {
   ],
   honorRoll: [
     {
+      "id": "donor-62",
+      "name": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+      "location": "",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-62-1.jpg",
+        "/images/donors/donor-62-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-63",
+      "name": "លោក គង់ សុខឃី និងអ្នកស្រី ឌុំ ស៊ាងអ៊ីម ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-64",
+      "name": "លោកស្រី សុត្ថា ម៉ាគូនេល និងស្វាមី ម៉ៃខល ព្រមទាំងកូន",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-65",
+      "name": "ឧបាសិកា សួម ផេង និងលោកស្រី រ៉ា គួន ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "៥ ការ៉េ",
+      "amount": "$250",
+      "amountValue": 250,
+      "note": "ជាវដី ៥ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-66",
+      "name": "លោក អុឹង លីមហ៊ី និងភរិយា",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-66-1.jpg",
+        "/images/donors/donor-66-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-67",
+      "name": "អ្នកស្រី អុឹង សៀកឆេង និងស្វាមី",
+      "location": "",
+      "sqm": "៤ ការ៉េ",
+      "amount": "$200",
+      "amountValue": 200,
+      "note": "ជាវដី ៤ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-68",
+      "name": "លោក អុឹង ឆាយស្រ៊ុន និងភរិយា",
+      "location": "",
+      "sqm": "",
+      "amount": "$40",
+      "amountValue": 40,
+      "note": "ជាវដីធ្វើវត្តថ្មី",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-69",
+      "name": "លោក អុឹង គាហ៊ួ និងភរិយា",
+      "location": "",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-70",
+      "name": "អ្នកស្រី អុឹង ខេងហ៊ួ និងស្វាមី",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-71",
+      "name": "អុឹង លីម៉េង",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-72",
+      "name": "អ្នកស្រី អុឹង ង៉ី ឆេង និងស្វាមី",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
       "id": "donor-01",
       "name": "លោក ហេង ស៊ាងហ៊ី និងគ្រួសារ",
       "location": "Sioux City, IA",
@@ -1627,6 +1765,70 @@ export const festivals = [
  * អ្នកអាចបន្ថែមរូបភាពច្រើនសន្លឹកចូលក្នុងអាល់ប៊ុមនីមួយៗតាមរយៈ photos: [ ... ]
  */
 export const galleryItems = [
+  {
+    "id": "album-donor-62",
+    "date": "2026-12-23",
+    "dateLabel": "២៣ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 23, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $150 • ៣ ការ៉េ",
+    "eventEn": "Donated $150 • 3 m²",
+    "title": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+    "titleEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-62-1.jpg",
+    "description": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $150 • ៣ ការ៉េ នៅថ្ងៃទី ២៣ ធ្នូ ២០២៦ (រួមជាមួយគ្រួសារសប្បុរសជន ៣ គ្រួសារផ្សេងទៀតក្នុងថ្ងៃតែមួយ សរុប $550)។",
+    "descriptionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ contributed $150 (3 m²) toward the new Watt Mahasanghadhipati land fund on Dec 23, 2026.",
+    "photos": [
+      {
+        "id": "donor-62-1",
+        "src": "/images/donors/donor-62-1.jpg",
+        "caption": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — ឧបត្ថម្ភ $150 • ៣ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — Donated $150 (Photo 1)"
+      },
+      {
+        "id": "donor-62-2",
+        "src": "/images/donors/donor-62-2.jpg",
+        "caption": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — ឧបត្ថម្ភ $150 • ៣ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — Donated $150 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-66",
+    "date": "2026-12-19",
+    "dateLabel": "១៩ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 19, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • 2 m²",
+    "title": "លោក អុឹង លីមហ៊ី និងភរិយា",
+    "titleEn": "លោក អុឹង លីមហ៊ី និងភរិយា",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-66-1.jpg",
+    "description": "លោក អុឹង លីមហ៊ី និងភរិយា បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ១៩ ធ្នូ ២០២៦ (រួមជាមួយគ្រួសារត្រកូលអុឹង ៦ គ្រួសារផ្សេងទៀត សរុប $740)។",
+    "descriptionEn": "លោក អុឹង លីមហ៊ី និងភរិយា contributed $100 (2 m²) toward the new Watt Mahasanghadhipati land fund on Dec 19, 2026 (together with 6 related families totaling $740).",
+    "photos": [
+      {
+        "id": "donor-66-1",
+        "src": "/images/donors/donor-66-1.jpg",
+        "caption": "លោក អុឹង លីមហ៊ី និងភរិយា — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "លោក អុឹង លីមហ៊ី និងភរិយា — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-66-2",
+        "src": "/images/donors/donor-66-2.jpg",
+        "caption": "លោក អុឹង លីមហ៊ី និងភរិយា — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "លោក អុឹង លីមហ៊ី និងភរិយា — Donated $100 (Photo 2)"
+      }
+    ]
+  },
   {
     "id": "album-donor-01",
     "date": "2026-12-14",
