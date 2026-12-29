@@ -18,6 +18,7 @@ export const navLinks = [
   { id: 'dhamma', to: '/dhamma', label: 'ការប្រតិបត្តិធម៌', labelEn: 'Dhamma' },
   { id: 'environment', to: '/environment', label: 'បរិស្ថានវត្ត', labelEn: '3D Grounds' },
   { id: 'festivals', to: '/festivals', label: 'កម្មវិធីបុណ្យ', labelEn: 'Festivals' },
+  { id: 'calendar', to: '/calendar', label: 'ប្រតិទិន', labelEn: 'Calendar' },
   { id: 'gallery', to: '/gallery', label: 'កម្រងរូបភាព', labelEn: 'Gallery' },
   { id: 'contact', to: '/contact', label: 'ទំនាក់ទំនង', labelEn: 'Contact' },
 ]

@@ -161,6 +161,12 @@ onUnmounted(() => {
               <span>{{ t('ទំនាក់ទំនងចូលរួមចាប់មគ្គផល', 'Contact to Participate') }}</span>
               <ArrowUpRight :size="16" />
             </RouterLink>
+
+            <RouterLink to="/calendar" class="btn btn--outline-light hero-cta">
+              <CalendarDays :size="16" />
+              <span>{{ t('ប្រតិទិន ២០២៧', '2027 Calendar') }}</span>
+              <ArrowUpRight :size="16" />
+            </RouterLink>
           </div>
         </div>
       </div>

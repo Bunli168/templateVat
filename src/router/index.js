@@ -57,6 +57,16 @@ const routes = [
     },
   },
   {
+    path: '/calendar',
+    name: 'calendar',
+    component: () => import('../views/CalendarPage.vue'),
+    meta: {
+      title: 'ប្រតិទិនខ្មែរ ២០២៧ & Calendar — វត្តមហាសង្ឃាធិបតី អាយអូវ៉ា | Watt Mahasanghadhipati Iowa',
+      description:
+        'ប្រតិទិន ចន្ទគតិ-សុរិយគតិ ឆ្នាំ ២០២៧ ព.ស. ២៥៧០–២៥៧១ — Official 2027 Khmer Buddhist Lunar-Solar Calendar, Uposatha holy days, Maha Sangkran Year of the Goat & annual festival dates at Watt Mahasanghadhipati Iowa.',
+    },
+  },
+  {
     path: '/gallery',
     name: 'gallery',
     component: () => import('../views/GalleryPage.vue'),

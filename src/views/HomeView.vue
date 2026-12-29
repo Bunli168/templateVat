@@ -156,6 +156,10 @@ const formattedGoal = computed(() => `$${donationData.goalAmount.toLocaleString(
                 <span>{{ t('មើលពិធីបុណ្យទាំងអស់', 'All Festivals') }}</span>
                 <ArrowUpRight :size="16" />
               </RouterLink>
+              <RouterLink to="/calendar" class="btn btn--outline-light">
+                <CalendarHeart :size="16" />
+                <span>{{ t('ប្រតិទិន ២០២៧', '2027 Calendar') }}</span>
+              </RouterLink>
               <RouterLink to="/gallery" class="btn btn--outline-light">
                 <Images :size="16" />
                 <span>{{ t('កម្រងរូបភាព', 'Gallery') }}</span>

@@ -182,7 +182,7 @@ onUnmounted(() => {
 /* Floating Capsule Island — Warm Monk-Robe Crimson Glass */
 .nav-capsule {
   pointer-events: auto;
-  max-width: 1240px;
+  max-width: 1320px;
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -448,7 +448,18 @@ onUnmounted(() => {
   transform: translateY(-8px) scale(0.98);
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1240px) {
+  .nav-item {
+    padding: 7px 11px;
+    font-size: 0.84rem;
+  }
+
+  .brand__name {
+    font-size: 0.98rem;
+  }
+}
+
+@media (max-width: 1100px) {
   .brand {
     min-width: 0;
     flex: 1 1 auto;
@@ -461,6 +472,12 @@ onUnmounted(() => {
 
   .menu-toggle {
     display: inline-flex;
+  }
+}
+
+@media print {
+  .nav-wrapper {
+    display: none !important;
   }
 }
 
