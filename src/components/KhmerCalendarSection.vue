@@ -23,22 +23,22 @@ import { useI18n } from '../composables/useI18n'
 const { t, isEn } = useI18n()
 
 const totalPages = calendarPages2027.length
-const FLIP_DURATION_MS = 620
 
-// Default: 3D single-page book-flip mode ('book' | 'all')
+// Default: clean single-page mode ('book' | 'all')
 const viewMode = ref('book')
 const activeIndex = ref(0)
-const flipState = ref(null) // { fromIndex, toIndex, direction: 'next' | 'prev', seq }
+const slideDir = ref('next') // 'next' | 'prev'
 const lightboxIndex = ref(null)
 const zoomLevel = ref(1)
+const windowWidth = ref(typeof window !== 'undefined' ? window.innerWidth : 1280)
+const lightboxViewportRef = ref(null)
+const isLbDragging = ref(false)
 const jumpStripRef = ref(null)
 const pillRefs = ref([])
 const bookOuterRef = ref(null)
 const isBookDragging = ref(false)
 const isStripDragging = ref(false)
 
-let flipTimer = null
-let flipSeq = 0
 let touchStartX = 0
 let touchStartY = 0
 let touchTracking = false
@@ -46,6 +46,19 @@ let touchTracking = false
 // Wheel / trackpad horizontal scroll inertia filter
 let wheelLockedUntil = 0
 let lastWheelAbs = 0
+
+// Lightbox wheel / pan / touch swipe state
+let lbWheelLockedUntil = 0
+let lbLastWheelAbs = 0
+let lbDragActive = false
+let lbDidDrag = false
+let lbDragStartX = 0
+let lbDragStartY = 0
+let lbDragStartScrollLeft = 0
+let lbDragStartScrollTop = 0
+let lbTouchStartX = 0
+let lbTouchStartY = 0
+let lbTouchTracking = false
 
 // Mouse drag-to-flip state on book viewport
 let bookDragStartX = 0
@@ -63,26 +76,11 @@ const activePage = computed(() => calendarPages2027[activeIndex.value])
 const isFirstPage = computed(() => activeIndex.value === 0)
 const isLastPage = computed(() => activeIndex.value === totalPages - 1)
 
-// Layers rendered inside the 3D book stage
-const basePage = computed(() => {
-  if (!flipState.value) return activePage.value
-  return flipState.value.direction === 'next'
-    ? calendarPages2027[flipState.value.toIndex]
-    : calendarPages2027[flipState.value.fromIndex]
-})
-
-const turningPage = computed(() => {
-  if (!flipState.value) return null
-  return flipState.value.direction === 'next'
-    ? calendarPages2027[flipState.value.fromIndex]
-    : calendarPages2027[flipState.value.toIndex]
-})
-
 const lightboxPage = computed(() =>
   lightboxIndex.value !== null ? calendarPages2027[lightboxIndex.value] : null
 )
 
-// Preload adjacent pages so 3D page turns are instant with zero flash
+// Preload adjacent pages for instant switching with zero flash
 const preloadPage = (idx) => {
   if (typeof window === 'undefined') return
   if (idx < 0 || idx >= totalPages) return
@@ -106,48 +104,11 @@ watch(
   { immediate: true }
 )
 
-const finishFlipNow = () => {
-  if (flipTimer) {
-    clearTimeout(flipTimer)
-    flipTimer = null
-  }
-  flipState.value = null
-}
-
 const flipToPage = (targetIndex) => {
   const clamped = Math.max(0, Math.min(totalPages - 1, targetIndex))
-  if (clamped === activeIndex.value && !flipState.value) return
-
-  // If flipping mid-animation, commit immediately and start the next flip cleanly
-  const fromIdx = activeIndex.value
-  if (flipState.value) {
-    finishFlipNow()
-  }
-  if (clamped === fromIdx) return
-
-  const direction = clamped > fromIdx ? 'next' : 'prev'
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
+  if (clamped === activeIndex.value) return
+  slideDir.value = clamped >= activeIndex.value ? 'next' : 'prev'
   activeIndex.value = clamped
-
-  if (prefersReduced) {
-    return
-  }
-
-  flipSeq += 1
-  flipState.value = {
-    fromIndex: fromIdx,
-    toIndex: clamped,
-    direction,
-    seq: flipSeq,
-  }
-
-  flipTimer = setTimeout(() => {
-    flipState.value = null
-    flipTimer = null
-  }, FLIP_DURATION_MS)
 }
 
 const selectPage = (index) => {
@@ -330,34 +291,187 @@ const onPillClick = (idx) => {
 }
 
 // Lightbox
+const zoomedImgStyle = computed(() => {
+  if (zoomLevel.value <= 1) return undefined
+  const baseWidth = Math.max(windowWidth.value * 0.88, 720)
+  return {
+    width: `${Math.round(baseWidth * zoomLevel.value)}px`,
+  }
+})
+
+const centerLightboxScroll = async () => {
+  await nextTick()
+  const vp = lightboxViewportRef.value
+  if (!vp) return
+  vp.scrollLeft = Math.max(0, (vp.scrollWidth - vp.clientWidth) / 2)
+  vp.scrollTop = Math.max(0, (vp.scrollHeight - vp.clientHeight) / 2)
+}
+
 const openLightbox = (pageId) => {
   const idx = calendarPages2027.findIndex((p) => p.id === pageId)
   if (idx === -1) return
+  windowWidth.value = window.innerWidth
   lightboxIndex.value = idx
   zoomLevel.value = 1
   document.body.style.overflow = 'hidden'
+  centerLightboxScroll()
 }
 
 const closeLightbox = () => {
   lightboxIndex.value = null
   zoomLevel.value = 1
+  lbDragActive = false
+  isLbDragging.value = false
   document.body.style.overflow = ''
 }
 
+const setZoomLevel = (next) => {
+  const clamped = Math.max(1, Math.min(2.5, Math.round(next * 2) / 2))
+  zoomLevel.value = clamped
+  centerLightboxScroll()
+}
+
+const zoomIn = () => setZoomLevel(zoomLevel.value + 0.5)
+const zoomOut = () => setZoomLevel(zoomLevel.value - 0.5)
+
 const cycleZoom = () => {
-  zoomLevel.value = zoomLevel.value >= 2 ? 1 : zoomLevel.value === 1 ? 1.5 : 2
+  if (lbDidDrag) return
+  if (zoomLevel.value >= 2) setZoomLevel(1)
+  else setZoomLevel(zoomLevel.value + 0.5)
 }
 
 const lightboxPrev = () => {
   if (lightboxIndex.value === null) return
-  lightboxIndex.value = (lightboxIndex.value - 1 + totalPages) % totalPages
+  const nextIdx = (lightboxIndex.value - 1 + totalPages) % totalPages
+  lightboxIndex.value = nextIdx
+  activeIndex.value = nextIdx
   zoomLevel.value = 1
+  centerLightboxScroll()
 }
 
 const lightboxNext = () => {
   if (lightboxIndex.value === null) return
-  lightboxIndex.value = (lightboxIndex.value + 1) % totalPages
+  const nextIdx = (lightboxIndex.value + 1) % totalPages
+  lightboxIndex.value = nextIdx
+  activeIndex.value = nextIdx
   zoomLevel.value = 1
+  centerLightboxScroll()
+}
+
+// Lightbox wheel: pinch-zoom with ctrl/meta, native 2D scroll when zoomed, page-flip scroll at 100%
+const onLightboxWheel = (e) => {
+  if (lightboxIndex.value === null) return
+
+  // Trackpad pinch-to-zoom
+  if (e.ctrlKey || e.metaKey) {
+    e.preventDefault()
+    const step = e.deltaY < 0 ? 0.5 : -0.5
+    setZoomLevel(zoomLevel.value + step)
+    return
+  }
+
+  // When zoomed in (> 100%), allow native 2D scrolling freely
+  if (zoomLevel.value > 1) {
+    return
+  }
+
+  // At 100% fit-to-screen, scrolling left/right OR up/down flips pages cleanly
+  const rawDelta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+  const absDelta = Math.abs(rawDelta)
+  if (absDelta < 4) return
+
+  e.preventDefault()
+
+  const now = Date.now()
+  const isNewImpulse = absDelta > lbLastWheelAbs + 18 && now > lbWheelLockedUntil - 220
+  if (now < lbWheelLockedUntil && !isNewImpulse) {
+    if (absDelta > 6) lbWheelLockedUntil = Math.max(lbWheelLockedUntil, now + 140)
+    lbLastWheelAbs = absDelta
+    return
+  }
+
+  if (absDelta < 18) {
+    lbLastWheelAbs = absDelta
+    return
+  }
+
+  if (rawDelta > 0) lightboxNext()
+  else lightboxPrev()
+
+  lbWheelLockedUntil = now + 380
+  lbLastWheelAbs = absDelta
+}
+
+// Lightbox mouse drag: 2D pan when zoomed, drag left/right to flip pages at 100%
+const onLbPointerDown = (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return
+  const vp = lightboxViewportRef.value
+  if (!vp) return
+  lbDragActive = true
+  lbDidDrag = false
+  lbDragStartX = e.clientX
+  lbDragStartY = e.clientY
+  lbDragStartScrollLeft = vp.scrollLeft
+  lbDragStartScrollTop = vp.scrollTop
+}
+
+const onLbPointerMove = (e) => {
+  if (!lbDragActive) return
+  const vp = lightboxViewportRef.value
+  if (!vp) return
+  const dx = e.clientX - lbDragStartX
+  const dy = e.clientY - lbDragStartY
+  if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+    lbDidDrag = true
+    isLbDragging.value = true
+  }
+  if (zoomLevel.value > 1 && lbDidDrag) {
+    vp.scrollLeft = lbDragStartScrollLeft - dx
+    vp.scrollTop = lbDragStartScrollTop - dy
+  }
+}
+
+const onLbPointerUp = (e) => {
+  if (!lbDragActive) return
+  lbDragActive = false
+  isLbDragging.value = false
+  if (zoomLevel.value <= 1) {
+    const dx = e.clientX - lbDragStartX
+    const dy = e.clientY - lbDragStartY
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      lbDidDrag = true
+      if (dx < 0) lightboxNext()
+      else lightboxPrev()
+    }
+  }
+  if (lbDidDrag) {
+    setTimeout(() => {
+      lbDidDrag = false
+    }, 60)
+  }
+}
+
+// Lightbox touch swipe at 100% zoom (at >100% allow native 2D touch scroll)
+const onLbTouchStart = (e) => {
+  if (zoomLevel.value > 1 || e.touches.length !== 1) return
+  lbTouchStartX = e.touches[0].clientX
+  lbTouchStartY = e.touches[0].clientY
+  lbTouchTracking = true
+}
+
+const onLbTouchEnd = (e) => {
+  if (!lbTouchTracking || zoomLevel.value > 1 || e.changedTouches.length !== 1) return
+  lbTouchTracking = false
+  const dx = e.changedTouches[0].clientX - lbTouchStartX
+  const dy = e.changedTouches[0].clientY - lbTouchStartY
+  if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+    if (dx < 0) lightboxNext()
+    else lightboxPrev()
+  }
+}
+
+const onWindowResize = () => {
+  windowWidth.value = window.innerWidth
 }
 
 const handleKeydown = (e) => {
@@ -388,7 +502,6 @@ const handleKeydown = (e) => {
 const printCalendar = async () => {
   const prevMode = viewMode.value
   if (prevMode !== 'all') {
-    finishFlipNow()
     viewMode.value = 'all'
     await nextTick()
   }
@@ -404,6 +517,8 @@ onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
   window.addEventListener('pointerup', onBookPointerUp)
   window.addEventListener('pointerup', onStripPointerUp)
+  window.addEventListener('pointerup', onLbPointerUp)
+  window.addEventListener('resize', onWindowResize)
 })
 
 // Bind non-passive wheel listener to bookOuterRef whenever Book View is mounted
@@ -416,12 +531,24 @@ watch(
   { immediate: true }
 )
 
+// Bind non-passive wheel listener to lightboxViewportRef whenever Lightbox is open
+watch(
+  lightboxViewportRef,
+  (el, oldEl) => {
+    if (oldEl) oldEl.removeEventListener('wheel', onLightboxWheel)
+    if (el) el.addEventListener('wheel', onLightboxWheel, { passive: false })
+  },
+  { immediate: true }
+)
+
 onUnmounted(() => {
-  finishFlipNow()
   window.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('pointerup', onBookPointerUp)
   window.removeEventListener('pointerup', onStripPointerUp)
+  window.removeEventListener('pointerup', onLbPointerUp)
+  window.removeEventListener('resize', onWindowResize)
   bookOuterRef.value?.removeEventListener('wheel', onBookWheel)
+  lightboxViewportRef.value?.removeEventListener('wheel', onLightboxWheel)
   document.body.style.overflow = ''
 })
 </script>
@@ -460,8 +587,8 @@ onUnmounted(() => {
             <p class="orig-hero__subtitle">
               {{
                 t(
-                  'បើកមើលប្រតិទិនវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា របៀបបើកសៀវភៅម្ដងមួយទំព័រ (១៦ ទំព័រពេញលេញ)។ អូសឆ្វេង-ស្ដាំ ឬចុចប៊ូតុងគែមទំព័រដើម្បីបើកទំព័រ។',
-                  'Flip through all 16 original pages of the 2027 Watt Mahasanghadhipati Iowa calendar like a book. Swipe, press arrow keys, or tap the page edges to turn pages.'
+                  'ទស្សនាប្រតិទិនវត្តមហាសង្ឃាធិបតី អាយអូវ៉ា ម្ដងមួយទំព័រ (១៦ ទំព័រពេញលេញ)។ Scroll ឬអូសឆ្វេង-ស្ដាំដើម្បីប្ដូរទំព័រ។',
+                  'Browse all 16 original pages of the 2027 Watt Mahasanghadhipati Iowa calendar one page at a time. Scroll, swipe, or press arrow keys to switch pages.'
                 )
               }}
             </p>
@@ -471,13 +598,13 @@ onUnmounted(() => {
             <a
               :href="calendarMeta.pdfUrl"
               download="khmer-calendar-2027.pdf"
-              class="btn btn--gold"
+              class="hero-mini-btn hero-mini-btn--gold"
             >
-              <Download :size="16" />
-              <span>{{ t('ទាញយក PDF (១៦ ទំព័រ)', 'Download PDF (16 Pages)') }}</span>
+              <Download :size="14" />
+              <span>{{ t('ទាញយក PDF', 'Download PDF') }}</span>
             </a>
-            <button type="button" class="btn btn--outline-light" @click="printCalendar">
-              <Printer :size="16" />
+            <button type="button" class="hero-mini-btn hero-mini-btn--ghost" @click="printCalendar">
+              <Printer :size="14" />
               <span>{{ t('បោះពុម្ព', 'Print') }}</span>
             </button>
           </div>
@@ -499,7 +626,7 @@ onUnmounted(() => {
                 @click="viewMode = 'book'"
               >
                 <BookOpen :size="15" />
-                <span>{{ t('របៀបបើកសៀវភៅ', 'Book Flip View') }}</span>
+                <span>{{ t('ម្ដង ១ ទំព័រ', 'Single Page') }}</span>
               </button>
               <button
                 type="button"
@@ -509,23 +636,6 @@ onUnmounted(() => {
               >
                 <LayoutGrid :size="15" />
                 <span>{{ t('មើលទាំង ១៦ ទំព័រ', 'All 16 Pages') }}</span>
-              </button>
-            </div>
-
-            <div v-if="viewMode === 'book'" class="book-top-status">
-              <div class="book-status-copy">
-                <strong class="book-status-name">{{ t(activePage.labelKh, activePage.labelEn) }}</strong>
-                <span class="book-page-counter">
-                  {{ t(`ទំព័រទី ${activeIndex + 1} នៃ ${totalPages}`, `Page ${activeIndex + 1} / ${totalPages}`) }}
-                </span>
-              </div>
-              <button
-                type="button"
-                class="zoom-trigger"
-                @click="openLightbox(activePage.id)"
-              >
-                <ZoomIn :size="15" />
-                <span>{{ t('ពង្រីកមើល', 'Zoom') }}</span>
               </button>
             </div>
           </div>
@@ -574,28 +684,15 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- MODE 1: Interactive 3D Single-Page Book-Flip Viewer -->
+        <!-- MODE 1: Clean Single-Page Viewer (No 3D Book Frame) -->
         <div v-if="viewMode === 'book'" class="book-viewer no-print">
           <div class="book-title-bar">
             <span class="book-title-bar__hint">
-              {{ t('Scroll ឬអូសឆ្វេង-ស្ដាំដើម្បីបើកទំព័រ • ចុចកណ្ដាលដើម្បីពង្រីក', 'Scroll, drag, or swipe left/right to turn pages • Tap center to zoom') }}
+              {{ t('Scroll ឬអូសឆ្វេង-ស្ដាំដើម្បីប្ដូរទំព័រ • ចុចកណ្ដាលដើម្បីពង្រីក', 'Scroll, drag, or swipe left/right to switch pages • Tap center to zoom') }}
             </span>
           </div>
 
           <div class="book-stage-row">
-            <!-- Flanking Prev Button (Desktop) -->
-            <button
-              type="button"
-              class="book-side-btn book-side-btn--prev"
-              :disabled="isFirstPage"
-              :aria-label="t('ទំព័រមុន', 'Previous page')"
-              @click="prevPage"
-            >
-              <ChevronLeft :size="26" />
-              <span>{{ t('មុន', 'Prev') }}</span>
-            </button>
-
-            <!-- 3D Bound Book Container -->
             <div
               ref="bookOuterRef"
               class="book-outer"
@@ -606,104 +703,61 @@ onUnmounted(() => {
               @pointermove="onBookPointerMove"
             >
               <div class="book-frame">
-                <!-- Decorative Bound Spine on Left Edge -->
-                <div class="book-spine" aria-hidden="true"></div>
-
-                <!-- 3D Perspective Page Stack (Single-Cell Grid Overlay) -->
                 <div class="book-viewport">
-                  <!-- Base Layer (Revealed Page / Underneath) -->
-                  <div
-                    class="book-leaf book-leaf--base"
-                    :class="{
-                      'has-turn-shadow-in': flipState?.direction === 'next',
-                      'has-turn-shadow-out': flipState?.direction === 'prev',
-                    }"
+                  <Transition
+                    :name="slideDir === 'next' ? 'page-slide-next' : 'page-slide-prev'"
+                    mode="out-in"
                   >
                     <img
-                      :src="basePage.image"
-                      :alt="t(basePage.labelKh, basePage.labelEn)"
-                      :width="basePage.width || 2640"
-                      :height="basePage.height || 2040"
+                      :key="activePage.id"
+                      :src="activePage.image"
+                      :alt="t(activePage.labelKh, activePage.labelEn)"
+                      :width="activePage.width || 2640"
+                      :height="activePage.height || 2040"
                       class="book-img"
                       decoding="async"
                     />
-                  </div>
+                  </Transition>
 
-                  <!-- Turning 3D Leaf Overlay (Active During Flip Animation) -->
-                  <div
-                    v-if="flipState && turningPage"
-                    :key="`turn-${flipState.seq}`"
-                    class="book-leaf book-leaf--turning"
-                    :class="flipState.direction === 'next' ? 'is-flipping-next' : 'is-flipping-prev'"
-                    aria-hidden="true"
-                  >
-                    <img
-                      :src="turningPage.image"
-                      alt=""
-                      :width="turningPage.width || 2640"
-                      :height="turningPage.height || 2040"
-                      class="book-img"
-                    />
-                    <span class="book-leaf__sheen"></span>
-                  </div>
-
-                  <!-- Interactive Click Zones (Zero Text Blocking When Idle) -->
+                  <!-- Interactive Click Zones (Edge Switch & Center Zoom) -->
                   <button
                     v-if="!isFirstPage"
                     type="button"
                     class="book-zone book-zone--left"
-                    :aria-label="t('បើកទៅទំព័រមុន', 'Turn to previous page')"
+                    :aria-label="t('បើកទៅទំព័រមុន', 'Previous page')"
                     @click="onBookZoneClick('prev')"
-                  >
-                    <span class="book-zone__pill"><ChevronLeft :size="20" /></span>
-                  </button>
+                  ></button>
 
                   <button
                     type="button"
                     class="book-zone book-zone--center"
                     :aria-label="t(`ពង្រីកមើល ${activePage.labelKh}`, `Zoom ${activePage.labelEn}`)"
                     @click="onBookZoneClick('zoom')"
-                  >
-                    <span class="book-zone__pill book-zone__pill--zoom"><ZoomIn :size="18" /></span>
-                  </button>
+                  ></button>
 
                   <button
                     v-if="!isLastPage"
                     type="button"
                     class="book-zone book-zone--right"
-                    :aria-label="t('បើកទៅទំព័របន្ទាប់', 'Turn to next page')"
+                    :aria-label="t('បើកទៅទំព័របន្ទាប់', 'Next page')"
                     @click="onBookZoneClick('next')"
-                  >
-                    <span class="book-zone__pill"><ChevronRight :size="20" /></span>
-                    <span class="book-corner-curl" aria-hidden="true"></span>
-                  </button>
+                  ></button>
                 </div>
               </div>
             </div>
-
-            <!-- Flanking Next Button (Desktop) -->
-            <button
-              type="button"
-              class="book-side-btn book-side-btn--next"
-              :disabled="isLastPage"
-              :aria-label="t('ទំព័របន្ទាប់', 'Next page')"
-              @click="nextPage"
-            >
-              <span>{{ t('បន្ទាប់', 'Next') }}</span>
-              <ChevronRight :size="26" />
-            </button>
           </div>
 
-          <!-- Bottom Navigation & Progress Bar (Great on Mobile & Desktop) -->
+          <!-- Sleek Unified Bottom Navigation & Scrubber Capsule -->
           <div class="book-bottom-nav">
             <button
               type="button"
-              class="pill-btn"
+              class="nav-step-btn"
               :disabled="isFirstPage"
+              :aria-label="t('ទំព័រមុន', 'Previous page')"
               @click="prevPage"
             >
-              <ChevronLeft :size="18" />
-              <span>{{ t('ទំព័រមុន', 'Previous') }}</span>
+              <ChevronLeft :size="17" />
+              <span class="nav-step-btn__label">{{ t('មុន', 'Prev') }}</span>
             </button>
 
             <div class="book-progress-wrap">
@@ -719,18 +773,19 @@ onUnmounted(() => {
                 @input="onScrubPage"
               />
               <span class="book-progress-text">
-                {{ activeIndex + 1 }} / {{ totalPages }}
+                {{ activeIndex + 1 }}<span class="book-progress-sep">/</span>{{ totalPages }}
               </span>
             </div>
 
             <button
               type="button"
-              class="pill-btn pill-btn--primary"
+              class="nav-step-btn nav-step-btn--next"
               :disabled="isLastPage"
+              :aria-label="t('ទំព័របន្ទាប់', 'Next page')"
               @click="nextPage"
             >
-              <span>{{ t('ទំព័របន្ទាប់', 'Next') }}</span>
-              <ChevronRight :size="18" />
+              <span class="nav-step-btn__label">{{ t('បន្ទាប់', 'Next') }}</span>
+              <ChevronRight :size="17" />
             </button>
           </div>
         </div>
@@ -754,7 +809,7 @@ onUnmounted(() => {
                   @click="activeIndex = page.pageNumber - 1; viewMode = 'book'"
                 >
                   <BookOpen :size="14" />
-                  <span>{{ t('បើកជាសៀវភៅ', 'Book View') }}</span>
+                  <span>{{ t('មើល ១ ទំព័រ', 'Single View') }}</span>
                 </button>
                 <button
                   type="button"
@@ -804,10 +859,26 @@ onUnmounted(() => {
             <span>{{ lightboxIndex + 1 }} / {{ totalPages }}</span>
           </div>
           <div class="lightbox__controls">
+            <button
+              type="button"
+              class="lb-btn lb-btn--icon"
+              :disabled="zoomLevel <= 1"
+              :aria-label="t('បង្រួម', 'Zoom out')"
+              @click="zoomOut"
+            >
+              <ZoomOut :size="17" />
+            </button>
             <button type="button" class="lb-btn" @click="cycleZoom">
-              <ZoomOut v-if="zoomLevel >= 2" :size="17" />
-              <ZoomIn v-else :size="17" />
               <span>{{ Math.round(zoomLevel * 100) }}%</span>
+            </button>
+            <button
+              type="button"
+              class="lb-btn lb-btn--icon"
+              :disabled="zoomLevel >= 2.5"
+              :aria-label="t('ពង្រីក', 'Zoom in')"
+              @click="zoomIn"
+            >
+              <ZoomIn :size="17" />
             </button>
             <button type="button" class="lb-btn lb-btn--close" aria-label="Close" @click="closeLightbox">
               <X :size="20" />
@@ -824,12 +895,23 @@ onUnmounted(() => {
           <ChevronLeft :size="26" />
         </button>
 
-        <div class="lightbox__viewport" @click.self="closeLightbox">
+        <div
+          ref="lightboxViewportRef"
+          class="lightbox__viewport"
+          :class="{ 'is-zoomed': zoomLevel > 1, 'is-dragging': isLbDragging }"
+          @click.self="closeLightbox"
+          @pointerdown="onLbPointerDown"
+          @pointermove="onLbPointerMove"
+          @touchstart.passive="onLbTouchStart"
+          @touchend.passive="onLbTouchEnd"
+        >
           <img
             :src="lightboxPage.image"
             :alt="t(lightboxPage.labelKh, lightboxPage.labelEn)"
             class="lightbox__img"
-            :style="{ width: `${zoomLevel * 100}%`, maxWidth: zoomLevel === 1 ? '100%' : 'none' }"
+            :class="{ 'lightbox__img--zoomed': zoomLevel > 1 }"
+            :style="zoomedImgStyle"
+            draggable="false"
             @click="cycleZoom"
           />
         </div>
@@ -940,9 +1022,48 @@ onUnmounted(() => {
 }
 
 .orig-hero__actions {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.hero-mini-btn--gold {
+  background: #fff7eb;
+  color: #3b0e03;
+  border: 1px solid rgba(255, 214, 153, 0.6);
+  box-shadow: 0 4px 12px rgba(10, 2, 0, 0.22);
+}
+
+.hero-mini-btn--gold:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hero-mini-btn--ghost {
+  background: rgba(255, 245, 235, 0.08);
+  color: #fff3e3;
+  border: 1px solid rgba(255, 214, 153, 0.3);
+}
+
+.hero-mini-btn--ghost:hover {
+  background: rgba(247, 138, 30, 0.24);
+  border-color: var(--gold-300);
 }
 
 /* Body */
@@ -994,43 +1115,6 @@ onUnmounted(() => {
   background: linear-gradient(135deg, var(--robe-700), var(--robe-500));
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(232, 99, 10, 0.35);
-}
-
-.book-top-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 8px 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 245, 235, 0.06);
-  border: 1px solid rgba(255, 214, 153, 0.18);
-  min-width: 0;
-}
-
-.book-status-copy {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.book-status-name {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #fff6e6;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.book-page-counter {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--gold-300);
-  white-space: nowrap;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: rgba(247, 138, 30, 0.16);
 }
 
 .pill-btn {
@@ -1191,46 +1275,13 @@ onUnmounted(() => {
 
 .book-stage-row {
   width: 100%;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-}
-
-.book-side-btn {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  width: 68px;
-  height: 112px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 214, 153, 0.28);
-  background: rgba(255, 245, 235, 0.08);
-  color: #fff6e6;
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.book-side-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, rgba(155, 43, 7, 0.9), rgba(232, 99, 10, 0.85));
-  border-color: var(--gold-300);
-  transform: translateY(-2px);
-}
-
-.book-side-btn:disabled {
-  opacity: 0.28;
-  cursor: not-allowed;
+  display: block;
 }
 
 .book-outer {
   width: 100%;
-  max-width: 980px;
+  max-width: none;
   margin-inline: auto;
-  perspective: 2200px;
   touch-action: pan-y;
   overscroll-behavior-x: contain;
 }
@@ -1240,138 +1291,59 @@ onUnmounted(() => {
   cursor: grabbing !important;
 }
 
-/* Bound-Book Outer Thickness & Stacked Paper Edges */
+/* Clean Flat Calendar Frame (Matching All 16 Pages View) */
 .book-frame {
   position: relative;
-  display: flex;
-  border-radius: 6px 14px 14px 6px;
-  background: #5b2209;
-  padding: 5px 7px 7px 0;
-  box-shadow:
-    /* Stacked right/bottom paper edge illusion */
-    4px 4px 0 0 #efe4cf,
-    5px 5px 0 0 #d5c1a0,
-    9px 8px 0 0 #f6eee0,
-    10px 9px 0 0 #c9b28d,
-    14px 12px 0 0 #ede1ca,
-    /* Ambient table shadow */
-    0 28px 60px rgba(10, 2, 0, 0.62);
-}
-
-/* Left Bound Spine with Gold Foil Groove */
-.book-spine {
-  width: 18px;
-  flex-shrink: 0;
-  border-radius: 6px 0 0 6px;
-  background:
-    linear-gradient(
-      90deg,
-      #2d0b02 0%,
-      #6b2508 26%,
-      #d49b42 46%,
-      #7c2c0a 62%,
-      #2a0902 100%
-    );
-  box-shadow: inset -2px 0 6px rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 214, 153, 0.3);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 20px 48px rgba(10, 2, 0, 0.45);
 }
 
 .book-viewport {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  transform-style: preserve-3d;
-  border-radius: 0 9px 9px 0;
-  overflow: hidden;
-  background: #fffdf8;
-}
-
-.book-leaf {
-  grid-area: 1 / 1;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fffdf8;
-  transform-origin: left center;
-  backface-visibility: hidden;
-  position: relative;
+  overflow: hidden;
+  background: #ffffff;
 }
 
-.book-leaf--base {
-  z-index: 1;
+.page-slide-next-enter-active,
+.page-slide-next-leave-active,
+.page-slide-prev-enter-active,
+.page-slide-prev-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-/* Inner spine gutter shadow on every book page */
-.book-leaf--base::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: 34px;
-  background: linear-gradient(90deg, rgba(28, 10, 3, 0.22) 0%, rgba(28, 10, 3, 0.06) 45%, transparent 100%);
-  pointer-events: none;
-  z-index: 2;
+.page-slide-next-enter-from {
+  opacity: 0;
+  transform: translateX(18px);
 }
 
-.book-leaf--base.has-turn-shadow-in::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20, 6, 2, 0.42) 0%, rgba(20, 6, 2, 0.14) 38%, transparent 72%);
-  animation: shadowRevealIn 620ms ease-out forwards;
-  pointer-events: none;
-  z-index: 3;
+.page-slide-next-leave-to {
+  opacity: 0;
+  transform: translateX(-18px);
 }
 
-.book-leaf--base.has-turn-shadow-out::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20, 6, 2, 0.42) 0%, rgba(20, 6, 2, 0.14) 38%, transparent 72%);
-  animation: shadowRevealOut 620ms ease-in forwards;
-  pointer-events: none;
-  z-index: 3;
+.page-slide-prev-enter-from {
+  opacity: 0;
+  transform: translateX(-18px);
 }
 
-.book-leaf--turning {
-  z-index: 4;
-  pointer-events: none;
-  box-shadow: 0 18px 46px rgba(10, 2, 0, 0.45);
-  will-change: transform, opacity;
-}
-
-.book-leaf--turning.is-flipping-next {
-  animation: flipNextPage 620ms cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
-}
-
-.book-leaf--turning.is-flipping-prev {
-  animation: flipPrevPage 620ms cubic-bezier(0.22, 0.65, 0.24, 1) forwards;
-}
-
-.book-leaf__sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 250, 238, 0.34) 55%,
-    rgba(30, 10, 3, 0.24) 100%
-  );
-  pointer-events: none;
+.page-slide-prev-leave-to {
+  opacity: 0;
+  transform: translateX(18px);
 }
 
 .book-img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 74vh;
-  object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Interactive Click Zones on the Page */
+/* Interactive Click Zones on the Page (Completely Transparent — Zero Blocking) */
 .book-zone {
   position: absolute;
   top: 0;
@@ -1406,79 +1378,80 @@ onUnmounted(() => {
   cursor: e-resize;
 }
 
-.book-zone__pill {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(43, 12, 4, 0.72);
-  border: 1px solid rgba(255, 214, 153, 0.45);
-  color: #fff6e6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-
-.book-zone:hover .book-zone__pill,
-.book-zone:focus-visible .book-zone__pill {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Subtle Bottom-Right Paper Corner Curl Cue on Hover */
-.book-corner-curl {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 0 26px 26px;
-  border-color: transparent transparent rgba(212, 165, 92, 0.55) transparent;
-  box-shadow: -3px -3px 8px rgba(20, 6, 2, 0.22);
-  transition: border-width 0.22s ease, border-color 0.22s ease;
-  pointer-events: none;
-}
-
-.book-zone--right:hover .book-corner-curl {
-  border-width: 0 0 42px 42px;
-  border-color: transparent transparent rgba(235, 198, 126, 0.85) transparent;
-}
-
-/* Bottom Progress & Nav Bar */
+/* Bottom Unified Single-Line Capsule Bar */
 .book-bottom-nav {
   width: 100%;
-  max-width: 980px;
+  max-width: 640px;
+  margin-inline: auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 6px;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 245, 235, 0.06);
+  border: 1px solid rgba(255, 214, 153, 0.2);
+}
+
+.nav-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 214, 153, 0.24);
+  background: rgba(255, 245, 235, 0.08);
+  color: #fff5e6;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nav-step-btn:hover:not(:disabled) {
+  background: rgba(247, 138, 30, 0.26);
+  border-color: var(--gold-300);
+}
+
+.nav-step-btn--next {
+  background: linear-gradient(135deg, var(--robe-700), var(--robe-500));
+  border-color: rgba(255, 214, 153, 0.4);
+  color: #ffffff;
+}
+
+.nav-step-btn--next:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.nav-step-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
 }
 
 .book-progress-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  max-width: 380px;
+  gap: 10px;
 }
 
 .book-scrubber {
   -webkit-appearance: none;
   appearance: none;
   flex: 1;
-  height: 8px;
+  min-width: 0;
+  height: 5px;
   border-radius: 999px;
   background: linear-gradient(
     90deg,
     #f7a23b 0%,
     #e8630a var(--scrub-pct, 0%),
-    rgba(255, 240, 224, 0.16) var(--scrub-pct, 0%),
-    rgba(255, 240, 224, 0.16) 100%
+    rgba(255, 240, 224, 0.18) var(--scrub-pct, 0%),
+    rgba(255, 240, 224, 0.18) 100%
   );
   outline: none;
   cursor: pointer;
@@ -1487,75 +1460,44 @@ onUnmounted(() => {
 .book-scrubber::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
+  width: 16px;
   height: 16px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ffe2b3, #f7a23b);
-  border: 2px solid #5b2209;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  background: #ffd08a;
+  border: 2px solid #471104;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   cursor: grab;
   transition: transform 0.15s ease;
 }
 
 .book-scrubber::-webkit-slider-thumb:hover,
 .book-scrubber::-webkit-slider-thumb:active {
-  transform: scale(1.12);
+  transform: scale(1.18);
   cursor: grabbing;
 }
 
 .book-scrubber::-moz-range-thumb {
-  width: 22px;
+  width: 16px;
   height: 16px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ffe2b3, #f7a23b);
-  border: 2px solid #5b2209;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  background: #ffd08a;
+  border: 2px solid #471104;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
   cursor: grab;
 }
 
 .book-progress-text {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--gold-300);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-@keyframes flipNextPage {
-  0% {
-    transform: rotateY(0deg);
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotateY(-112deg);
-    opacity: 0;
-  }
-}
-
-@keyframes flipPrevPage {
-  0% {
-    transform: rotateY(-112deg);
-    opacity: 0.25;
-  }
-  35% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotateY(0deg);
-    opacity: 1;
-  }
-}
-
-@keyframes shadowRevealIn {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes shadowRevealOut {
-  0% { opacity: 0; }
-  100% { opacity: 0.85; }
+.book-progress-sep {
+  opacity: 0.5;
+  margin-inline: 2px;
 }
 
 /* ---------- Mode 2: Stacked 16 Pages ---------- */
@@ -1635,6 +1577,9 @@ onUnmounted(() => {
 .lightbox {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
   z-index: 1200;
   background: rgba(16, 4, 1, 0.95);
   backdrop-filter: blur(8px);
@@ -1690,28 +1635,74 @@ onUnmounted(() => {
   background: rgba(247, 138, 30, 0.3);
 }
 
+.lb-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lb-btn--icon,
 .lb-btn--close {
   padding: 7px;
 }
 
 .lightbox__viewport {
-  flex: 1;
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 20px 64px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(247, 162, 59, 0.6) rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.lightbox__viewport::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.lightbox__viewport::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lightbox__viewport::-webkit-scrollbar-thumb {
+  background: rgba(247, 162, 59, 0.58);
+  border-radius: 999px;
+}
+
+.lightbox__viewport.is-zoomed {
+  cursor: grab;
+}
+
+.lightbox__viewport.is-dragging,
+.lightbox__viewport.is-dragging .lightbox__img {
+  cursor: grabbing !important;
 }
 
 .lightbox__img {
   display: block;
+  margin: auto;
+  flex-shrink: 0;
+  width: auto;
   height: auto;
-  max-height: calc(100vh - 108px);
+  max-width: 100%;
+  max-height: calc(100dvh - 116px);
   object-fit: contain;
   border-radius: 6px;
   background: #ffffff;
   cursor: zoom-in;
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+  -webkit-user-drag: none;
+}
+
+.lightbox__img--zoomed {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  cursor: grab;
 }
 
 .lb-arrow {
@@ -1739,28 +1730,6 @@ onUnmounted(() => {
 .lb-arrow--next { right: 14px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .book-stage-row {
-    grid-template-columns: 1fr;
-  }
-
-  .book-side-btn {
-    display: none;
-  }
-
-  .book-frame {
-    padding: 3px 4px 5px 0;
-    box-shadow:
-      3px 3px 0 0 #efe4cf,
-      6px 6px 0 0 #d5c1a0,
-      0 18px 36px rgba(10, 2, 0, 0.52);
-  }
-
-  .book-spine {
-    width: 11px;
-  }
-}
-
 @media (max-width: 768px) {
   .orig-hero {
     padding-top: calc(var(--nav-height) + 28px);
@@ -1797,29 +1766,6 @@ onUnmounted(() => {
     white-space: nowrap;
   }
 
-  .book-top-status {
-    width: 100%;
-    justify-content: space-between;
-    padding: 8px 10px 8px 14px;
-    border-radius: 14px;
-  }
-
-  .book-status-copy {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
-
-  .book-status-name {
-    font-size: 0.86rem;
-    max-width: 58vw;
-  }
-
-  .book-page-counter {
-    font-size: 0.72rem;
-    padding: 1px 8px;
-  }
-
   .jump-pills-wrap {
     padding: 4px;
     border-radius: 14px;
@@ -1849,13 +1795,10 @@ onUnmounted(() => {
 
   .book-bottom-nav {
     gap: 10px;
+    padding: 5px 6px;
   }
 
-  .pill-btn {
-    padding: 8px 12px;
-    font-size: 0.8rem;
-  }
-
+  .book-frame,
   .page-card__frame {
     border-radius: 10px;
   }
@@ -1877,27 +1820,29 @@ onUnmounted(() => {
 }
 
 @media (max-width: 640px) {
-  .orig-hero__actions {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 8px;
+  .hero-mini-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-step-btn__label {
+    display: none;
   }
 
-  .orig-hero__actions .btn {
-    width: 100%;
-    justify-content: center;
-    padding: 10px 12px;
-    font-size: 0.82rem;
-    white-space: nowrap;
+  .nav-step-btn {
+    width: 36px;
+    padding: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .book-leaf--turning.is-flipping-next,
-  .book-leaf--turning.is-flipping-prev,
-  .book-leaf--base::after {
-    animation-duration: 1ms !important;
+  .page-slide-next-enter-active,
+  .page-slide-next-leave-active,
+  .page-slide-prev-enter-active,
+  .page-slide-prev-leave-active {
+    transition-duration: 1ms !important;
   }
 }
 
