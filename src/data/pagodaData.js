@@ -40,6 +40,174 @@ export const donationData = {
   ],
   honorRoll: [
     {
+      "id": "donor-73",
+      "name": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ",
+      "location": "Shakopee, Minnesota",
+      "sqm": "៨ ការ៉េ",
+      "amount": "$400",
+      "amountValue": 400,
+      "note": "ជាវដី ៨ ការ៉េ • Shakopee, Minnesota",
+      "date": "2026-12-29",
+      "dateLabel": "២៩ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-73-1.jpg",
+        "/images/donors/donor-73-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-74",
+      "name": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ",
+      "location": "Minnesota",
+      "sqm": "១១ ការ៉េ",
+      "amount": "$550",
+      "amountValue": 550,
+      "note": "ជាវដី ១១ ការ៉េ • Minnesota",
+      "date": "2026-12-27",
+      "dateLabel": "២៧ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-74-1.jpg",
+        "/images/donors/donor-74-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-62",
+      "name": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+      "location": "",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-62-1.jpg",
+        "/images/donors/donor-62-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-63",
+      "name": "លោក គង់ សុខឃី និងអ្នកស្រី ឌុំ ស៊ាងអ៊ីម ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-64",
+      "name": "លោកស្រី សុត្ថា ម៉ាគូនេល និងស្វាមី ម៉ៃខល ព្រមទាំងកូន",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-65",
+      "name": "ឧបាសិកា សួម ផេង និងលោកស្រី រ៉ា គួន ព្រមទាំងកូនចៅ",
+      "location": "",
+      "sqm": "៥ ការ៉េ",
+      "amount": "$250",
+      "amountValue": 250,
+      "note": "ជាវដី ៥ ការ៉េ",
+      "date": "2026-12-23",
+      "dateLabel": "២៣ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-66",
+      "name": "លោក អុឹង លីមហ៊ី និងភរិយា",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": [
+        "/images/donors/donor-66-1.jpg",
+        "/images/donors/donor-66-2.jpg"
+      ]
+    },
+    {
+      "id": "donor-67",
+      "name": "អ្នកស្រី អុឹង សៀកឆេង និងស្វាមី",
+      "location": "",
+      "sqm": "៤ ការ៉េ",
+      "amount": "$200",
+      "amountValue": 200,
+      "note": "ជាវដី ៤ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-68",
+      "name": "លោក អុឹង ឆាយស្រ៊ុន និងភរិយា",
+      "location": "",
+      "sqm": "",
+      "amount": "$40",
+      "amountValue": 40,
+      "note": "ជាវដីធ្វើវត្តថ្មី",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-69",
+      "name": "លោក អុឹង គាហ៊ួ និងភរិយា",
+      "location": "",
+      "sqm": "៣ ការ៉េ",
+      "amount": "$150",
+      "amountValue": 150,
+      "note": "ជាវដី ៣ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-70",
+      "name": "អ្នកស្រី អុឹង ខេងហ៊ួ និងស្វាមី",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-71",
+      "name": "អុឹង លីម៉េង",
+      "location": "",
+      "sqm": "១ ការ៉េ",
+      "amount": "$50",
+      "amountValue": 50,
+      "note": "ជាវដី ១ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
+      "id": "donor-72",
+      "name": "អ្នកស្រី អុឹង ង៉ី ឆេង និងស្វាមី",
+      "location": "",
+      "sqm": "២ ការ៉េ",
+      "amount": "$100",
+      "amountValue": 100,
+      "note": "ជាវដី ២ ការ៉េ",
+      "date": "2026-12-19",
+      "dateLabel": "១៩ ធ្នូ ២០២៦",
+      "photos": []
+    },
+    {
       "id": "donor-62",
       "name": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
       "location": "",
@@ -1765,6 +1933,134 @@ export const festivals = [
  * អ្នកអាចបន្ថែមរូបភាពច្រើនសន្លឹកចូលក្នុងអាល់ប៊ុមនីមួយៗតាមរយៈ photos: [ ... ]
  */
 export const galleryItems = [
+  {
+    "id": "album-donor-73",
+    "date": "2026-12-29",
+    "dateLabel": "២៩ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 29, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $400 • ៨ ការ៉េ",
+    "eventEn": "Donated $400 • Shakopee, Minnesota",
+    "title": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ",
+    "titleEn": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-73-1.jpg",
+    "description": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ (Shakopee, Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $400 • ៨ ការ៉េ នៅថ្ងៃទី ២៩ ធ្នូ ២០២៦។",
+    "descriptionEn": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ • Shakopee, Minnesota contributed $400 (8 m²) toward the new Watt Mahasanghadhipati land fund on Dec 29, 2026.",
+    "photos": [
+      {
+        "id": "donor-73-1",
+        "src": "/images/donors/donor-73-1.jpg",
+        "caption": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ (Shakopee, Minnesota) — ឧបត្ថម្ភ $400 • ៨ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ • Shakopee, Minnesota — Donated $400 (Photo 1)"
+      },
+      {
+        "id": "donor-73-2",
+        "src": "/images/donors/donor-73-2.jpg",
+        "caption": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ (Shakopee, Minnesota) — ឧបត្ថម្ភ $400 • ៨ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧបាសិកា ជា តេង ព្រមទាំងកូនចៅ • Shakopee, Minnesota — Donated $400 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-74",
+    "date": "2026-12-27",
+    "dateLabel": "២៧ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 27, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $550 • ១១ ការ៉េ",
+    "eventEn": "Donated $550 • Minnesota",
+    "title": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ",
+    "titleEn": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-74-1.jpg",
+    "description": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ (Minnesota) បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $550 • ១១ ការ៉េ នៅថ្ងៃទី ២៧ ធ្នូ ២០២៦។",
+    "descriptionEn": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ • Minnesota contributed $550 (11 m²) toward the new Watt Mahasanghadhipati land fund on Dec 27, 2026.",
+    "photos": [
+      {
+        "id": "donor-74-1",
+        "src": "/images/donors/donor-74-1.jpg",
+        "caption": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ (Minnesota) — ឧបត្ថម្ភ $550 • ១១ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ • Minnesota — Donated $550 (Photo 1)"
+      },
+      {
+        "id": "donor-74-2",
+        "src": "/images/donors/donor-74-2.jpg",
+        "caption": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ (Minnesota) — ឧបត្ថម្ភ $550 • ១១ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧបាសក ក្លិន គ្រឹស្នា និងឧបាសិកា សុន សុភី និងកូនចៅ • Minnesota — Donated $550 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-62",
+    "date": "2026-12-23",
+    "dateLabel": "២៣ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 23, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $150 • ៣ ការ៉េ",
+    "eventEn": "Donated $150 • 3 m²",
+    "title": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+    "titleEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-62-1.jpg",
+    "description": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $150 • ៣ ការ៉េ នៅថ្ងៃទី ២៣ ធ្នូ ២០២៦ (រួមជាមួយគ្រួសារសប្បុរសជន ៣ គ្រួសារផ្សេងទៀតក្នុងថ្ងៃតែមួយ សរុប $550)។",
+    "descriptionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ contributed $150 (3 m²) toward the new Watt Mahasanghadhipati land fund on Dec 23, 2026.",
+    "photos": [
+      {
+        "id": "donor-62-1",
+        "src": "/images/donors/donor-62-1.jpg",
+        "caption": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — ឧបត្ថម្ភ $150 • ៣ ការ៉េ (រូបទី ១)",
+        "captionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — Donated $150 (Photo 1)"
+      },
+      {
+        "id": "donor-62-2",
+        "src": "/images/donors/donor-62-2.jpg",
+        "caption": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — ឧបត្ថម្ភ $150 • ៣ ការ៉េ (រូបទី ២)",
+        "captionEn": "ឧបាសិកា គង់ សុខឃីម និងកូនចៅ — Donated $150 (Photo 2)"
+      }
+    ]
+  },
+  {
+    "id": "album-donor-66",
+    "date": "2026-12-19",
+    "dateLabel": "១៩ ធ្នូ ២០២៦",
+    "dateLabelEn": "Dec 19, 2026",
+    "monthKey": "2026-12",
+    "monthLabel": "ខែធ្នូ ២០២៦",
+    "monthLabelEn": "December 2026",
+    "event": "ឧបត្ថម្ភ $100 • ២ ការ៉េ",
+    "eventEn": "Donated $100 • 2 m²",
+    "title": "លោក អុឹង លីមហ៊ី និងភរិយា",
+    "titleEn": "លោក អុឹង លីមហ៊ី និងភរិយា",
+    "category": "អ្នកចូលរួមកសាង",
+    "categoryEn": "Contributors",
+    "src": "/images/donors/donor-66-1.jpg",
+    "description": "លោក អុឹង លីមហ៊ី និងភរិយា បានចូលរួមបច្ច័យជាវដីកសាងវត្តមហាសង្ឃាធិបតី ចំនួន $100 • ២ ការ៉េ នៅថ្ងៃទី ១៩ ធ្នូ ២០២៦ (រួមជាមួយគ្រួសារត្រកូលអុឹង ៦ គ្រួសារផ្សេងទៀត សរុប $740)។",
+    "descriptionEn": "លោក អុឹង លីមហ៊ី និងភរិយា contributed $100 (2 m²) toward the new Watt Mahasanghadhipati land fund on Dec 19, 2026 (together with 6 related families totaling $740).",
+    "photos": [
+      {
+        "id": "donor-66-1",
+        "src": "/images/donors/donor-66-1.jpg",
+        "caption": "លោក អុឹង លីមហ៊ី និងភរិយា — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ១)",
+        "captionEn": "លោក អុឹង លីមហ៊ី និងភរិយា — Donated $100 (Photo 1)"
+      },
+      {
+        "id": "donor-66-2",
+        "src": "/images/donors/donor-66-2.jpg",
+        "caption": "លោក អុឹង លីមហ៊ី និងភរិយា — ឧបត្ថម្ភ $100 • ២ ការ៉េ (រូបទី ២)",
+        "captionEn": "លោក អុឹង លីមហ៊ី និងភរិយា — Donated $100 (Photo 2)"
+      }
+    ]
+  },
   {
     "id": "album-donor-62",
     "date": "2026-12-23",
